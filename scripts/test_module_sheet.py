@@ -173,7 +173,7 @@ class ValidatorRuleTest(Base):
                                         "words": ["Good", "mornin"], "answer": 1, "correction": "evening"}, "is not a line side")
         self.files["zinnen"]["items"].pop()
         self.add("zinnen", {"type": "find-error", "prompt": "Welk Engels woord is fout geschreven?",
-                            "words": ["Good", "mornin!"], "answer": 1, "correction": "morning!",
+                            "words": ["Good", "mornin!"], "answer": 1, "correction": "morning",
                             "explain": "Het goede woord is morning. Op het blad staat: Good morning! = Goedemorgen!"})
         self.assertEqual(self.validate()[0], 0)
 
@@ -193,6 +193,91 @@ class ValidatorRuleTest(Base):
         v = ms.load_validator()
         self.assertIn("Wat betekent '{X}'?", v.PROMPT_WRAPPERS)
         self.assertIn("Welk Engels woord is fout geschreven?", v.PROMPT_WRAPPERS)
+
+    # Review round rules: exact apostrophes, no doubled end marks, lesson order, visible errors.
+    def test_straight_apostrophe_must_match_the_sheet(self):
+        self.assert_rejected("dieren", {"type": "choice", "prompt": "Wat is het Engels van 'Het is een kat.'",
+                                        "options": ["It's a cat.", "dog"], "answer": 0}, "is not a line side")
+
+    def test_straight_apostrophe_in_a_prompt_quote_is_rejected(self):
+        self.assert_rejected("dieren", {"type": "choice", "prompt": "Wat betekent 'It's a cat.'",
+                                        "options": ["Het is een kat.", "hond"], "answer": 0}, "is not a line side")
+
+    def test_typed_answer_may_use_either_apostrophe(self):
+        self.add("dieren", {"type": "type", "prompt": "Schrijf in het Engels: 'Het is een kat.'",
+                            "answer": ["It’s a cat.", "It's a cat."],
+                            "explain": "Op het blad staat: It’s a cat. = Het is een kat. Let op elke letter."})
+        self.assertEqual(self.validate()[0], 0, self.validate()[1])
+
+    def test_doubled_end_mark_after_the_quote_is_rejected(self):
+        self.assert_rejected("zinnen", {"type": "choice", "prompt": "Wat betekent 'Where is it?'?",
+                                        "options": ["Waar is het?", "Wat is dat?"], "answer": 0,
+                                        "explain": "Op het blad staat: Where is it? = Waar is het?"}, "doubled end mark")
+
+    def test_wrapper_without_its_mark_is_fine_when_the_quote_has_one(self):
+        self.add("zinnen", {"type": "choice", "prompt": "Wat betekent 'Where is it?'",
+                            "options": ["Waar is het?", "Wat is dat?"], "answer": 0,
+                            "explain": "Op het blad staat: Where is it? = Waar is het?"})
+        self.assertEqual(self.validate()[0], 0, self.validate()[1])
+
+    def test_wrapper_without_its_mark_is_refused_when_the_quote_has_none(self):
+        self.assert_rejected("dieren", {"type": "choice", "prompt": "Wat betekent 'cat'",
+                                        "options": ["kat", "hond"], "answer": 0}, "not one of the fixed wrappers")
+
+    def test_generator_does_not_double_the_end_mark(self):
+        self.assertEqual(ms.wrap_prompt("Wat betekent '{a}'?", a="Where is it?"), "Wat betekent 'Where is it?'")
+        self.assertEqual(ms.wrap_prompt("Wat betekent '{a}'?", a="cat"), "Wat betekent 'cat'?")
+        prompts = [i["prompt"] for i in self.files["zinnen"]["items"]]
+        self.assertIn("Wat is het Nederlands van 'Where is it?'", prompts)
+        self.assertFalse([p for p in prompts if "?'?" in p or ".'." in p or ".'?" in p])
+
+    def test_lesson_example_must_keep_the_sheet_order(self):
+        self.files["dieren"]["lesson"]["pages"][0]["examples"].append({"good": "kat = cat"})
+        self.save("dieren")
+        code, out = self.validate()
+        self.assertEqual(code, 1, out)
+        self.assertIn("in BRON.md order", out)
+
+    def test_find_error_wrong_word_must_not_be_a_real_word(self):
+        self.assert_rejected("zinnen", {"type": "find-error", "prompt": "Welk Engels woord is fout geschreven?",
+                                        "words": ["Wear", "is", "it?"], "answer": 0, "correction": "Where",
+                                        "explain": "Het goede woord is Where. Op het blad staat: Where is it? = Waar is het?"},
+                             "real English word")
+
+    def test_find_error_wrong_word_must_not_be_a_sheet_word(self):
+        self.assert_rejected("zinnen", {"type": "find-error", "prompt": "Welk Engels woord is fout geschreven?",
+                                        "words": ["Thank", "is", "that?"], "answer": 0, "correction": "What",
+                                        "explain": "Het goede woord is What. Op het blad staat: What is that? = Wat is dat?"},
+                             "is a word of BRON.md")
+
+    def test_find_error_non_word_is_fine(self):
+        self.add("zinnen", {"type": "find-error", "prompt": "Welk Engels woord is fout geschreven?",
+                            "words": ["Wher", "is", "it?"], "answer": 0, "correction": "Where",
+                            "explain": "Het goede woord is Where. Op het blad staat: Where is it? = Waar is het?"})
+        self.assertEqual(self.validate()[0], 0, self.validate()[1])
+
+    def test_find_error_correction_has_no_end_mark(self):
+        self.assert_rejected("zinnen", {"type": "find-error", "prompt": "Welk Engels woord is fout geschreven?",
+                                        "words": ["What", "is", "thta?"], "answer": 2, "correction": "that?",
+                                        "explain": "Het goede woord is that. Op het blad staat: What is that? = Wat is dat?"},
+                             "carries an end mark")
+
+    def test_find_error_correction_must_be_the_sheet_word_at_that_place(self):
+        self.assert_rejected("zinnen", {"type": "find-error", "prompt": "Welk Engels woord is fout geschreven?",
+                                        "words": ["Where", "is", "wht", "it?"], "answer": 2, "correction": "the",
+                                        "explain": "Het goede woord is the. Op het blad staat: Where is it? = Waar is het?"},
+                             "is not a line side")
+
+    def test_confusable_list_is_explicit(self):
+        v = ms.load_validator()
+        for w in ("your", "you're", "wear", "where", "posh", "its", "it's"):
+            self.assertIn(w, v.CONFUSABLE_WORDS)
+
+    def test_four_dots_are_refused(self):
+        self.assert_rejected("dieren", {"type": "choice", "prompt": "Welk woord past op de stippen?",
+                                        "sentence": "It’s a ....", "options": ["cat", "dog"], "answer": 0,
+                                        "explain": "Het ontbrekende woord is cat. Op het blad staat: It’s a cat. = Het is een kat."},
+                             "four dots")
 
     # Decision 154: explains and lesson prose are fixed wrappers around sheet text.
     def explain_item(self, explain, **kw):

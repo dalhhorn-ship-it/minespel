@@ -52,7 +52,7 @@
       "type": "choice",
       "level": "M6",
       "skill": "aanmoedigen-betekenis",
-      "prompt": "Wat betekent 'Keep going!'?",
+      "prompt": "Wat betekent 'Keep going!'",
       "options": [
         "Ga door!",
         "energie",
@@ -67,7 +67,7 @@
       "type": "choice",
       "level": "M6",
       "skill": "aanmoedigen-betekenis",
-      "prompt": "Wat betekent 'You can do it!'?",
+      "prompt": "Wat betekent 'You can do it!'",
       "options": [
         "uitdaging",
         "Je bent in goede conditie.",
@@ -82,7 +82,7 @@
       "type": "choice",
       "level": "M6",
       "skill": "aanmoedigen-betekenis",
-      "prompt": "Wat betekent 'Don't stress.'?",
+      "prompt": "Wat betekent 'Don't stress.'",
       "options": [
         "Ik weet niet zeker of ik het kan.",
         "Maak je niet druk.",
@@ -97,7 +97,7 @@
       "type": "choice",
       "level": "M6",
       "skill": "aanmoedigen-betekenis",
-      "prompt": "Wat betekent 'Let's push on.'?",
+      "prompt": "Wat betekent 'Let's push on.'",
       "options": [
         "Ga door!",
         "evenwicht",
@@ -112,7 +112,7 @@
       "type": "choice",
       "level": "M6",
       "skill": "aanmoedigen-betekenis",
-      "prompt": "Wat betekent 'Go for it!'?",
+      "prompt": "Wat betekent 'Go for it!'",
       "options": [
         "Ga ervoor!",
         "Je moet alleen de moed hebben.",
@@ -225,7 +225,7 @@
       "type": "type",
       "level": "E6",
       "skill": "aanmoedigen-engels",
-      "prompt": "Typ het Engels van 'Ga door!'.",
+      "prompt": "Typ het Engels van 'Ga door!'",
       "answer": [
         "Keep going!",
         "Keep going",
@@ -239,7 +239,7 @@
       "type": "type",
       "level": "E6",
       "skill": "aanmoedigen-engels",
-      "prompt": "Typ het Engels van 'Je kunt het!'.",
+      "prompt": "Typ het Engels van 'Je kunt het!'",
       "answer": [
         "You can do it!",
         "You can do it",
@@ -253,7 +253,7 @@
       "type": "type",
       "level": "E6",
       "skill": "aanmoedigen-engels",
-      "prompt": "Typ het Engels van 'Maak je niet druk.'.",
+      "prompt": "Typ het Engels van 'Maak je niet druk.'",
       "answer": [
         "Don't stress.",
         "Don't stress",
@@ -272,7 +272,7 @@
       "level": "E6",
       "skill": "aanmoedigen-engels",
       "prompt": "Welk woord past op de stippen? Het betekent: Maak je niet druk.",
-      "sentence": "Don't ....",
+      "sentence": "Don't ... .",
       "options": [
         "let's",
         "going",
@@ -293,7 +293,7 @@
         "goin!"
       ],
       "answer": 1,
-      "correction": "going!",
+      "correction": "going",
       "explain": "Het goede woord is going. Op het blad staat: Keep going! = Ga door!"
     },
     {
@@ -304,7 +304,7 @@
       "prompt": "Welk Engels woord is fout geschreven?",
       "words": [
         "Let's",
-        "posh",
+        "pusj",
         "on."
       ],
       "answer": 1,

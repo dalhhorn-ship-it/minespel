@@ -60,7 +60,7 @@
       "type": "choice",
       "level": "M6",
       "skill": "zin-betekenis",
-      "prompt": "Wat betekent 'I want to try rafting.'?",
+      "prompt": "Wat betekent 'I want to try rafting.'",
       "options": [
         "Ik wil raften proberen.",
         "Ga door!",
@@ -75,7 +75,7 @@
       "type": "choice",
       "level": "M6",
       "skill": "zin-betekenis",
-      "prompt": "Wat betekent 'I'm not sure I can do it.'?",
+      "prompt": "Wat betekent 'I'm not sure I can do it.'",
       "options": [
         "Je kunt het!",
         "Ik weet niet zeker of ik het kan.",
@@ -90,7 +90,7 @@
       "type": "choice",
       "level": "M6",
       "skill": "zin-betekenis",
-      "prompt": "Wat betekent 'You are in good shape.'?",
+      "prompt": "Wat betekent 'You are in good shape.'",
       "options": [
         "buiten",
         "Je bent in goede conditie.",
@@ -105,7 +105,7 @@
       "type": "choice",
       "level": "M6",
       "skill": "zin-betekenis",
-      "prompt": "Wat betekent 'You just need the courage.'?",
+      "prompt": "Wat betekent 'You just need the courage.'",
       "options": [
         "Maak je niet druk.",
         "moed",
@@ -167,7 +167,7 @@
       "skill": "zin-engels",
       "prompt": "Welk Engels woord is fout geschreven?",
       "words": [
-        "Your",
+        "Yuo",
         "are",
         "in",
         "good",
@@ -287,7 +287,7 @@
       "level": "E6",
       "skill": "zin-afmaken",
       "prompt": "Welk woord past op de stippen? Het betekent: Ik wil raften proberen.",
-      "sentence": "I want to try ....",
+      "sentence": "I want to try ... .",
       "options": [
         "try",
         "just",
@@ -307,12 +307,12 @@
         "You",
         "just",
         "need",
-        "cuorage",
-        "courage."
+        "the",
+        "cuorage."
       ],
-      "answer": 3,
-      "correction": "the",
-      "explain": "Het goede woord is the. Op het blad staat: You just need the courage. = Je moet alleen de moed hebben."
+      "answer": 4,
+      "correction": "courage",
+      "explain": "Het goede woord is courage. Op het blad staat: You just need the courage. = Je moet alleen de moed hebben."
     },
     {
       "id": "bp-zi-022",
@@ -328,7 +328,7 @@
         "shap."
       ],
       "answer": 4,
-      "correction": "shape.",
+      "correction": "shape",
       "explain": "Het goede woord is shape. Op het blad staat: You are in good shape. = Je bent in goede conditie."
     },
     {

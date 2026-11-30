@@ -535,7 +535,7 @@
       "type": "choice",
       "level": "M6",
       "skill": "blad-zin-betekenis",
-      "prompt": "Wat betekent 'Can you spell it for me, please?'?",
+      "prompt": "Wat betekent 'Can you spell it for me, please?'",
       "options": [
         "Hoe ziet het eruit?",
         "Kun je het spellen voor me, a.u.b.?",
@@ -579,7 +579,7 @@
       "type": "choice",
       "level": "M6",
       "skill": "blad-zin-betekenis",
-      "prompt": "Wat betekent 'What does it look like?'?",
+      "prompt": "Wat betekent 'What does it look like?'",
       "options": [
         "Hoe ziet het eruit?",
         "Het is een grote, blauwe vrachtwagen.",
@@ -623,7 +623,7 @@
       "type": "choice",
       "level": "M6",
       "skill": "blad-zin-betekenis",
-      "prompt": "Wat betekent 'It’s a big, blue truck.'?",
+      "prompt": "Wat betekent 'It’s a big, blue truck.'",
       "options": [
         "Er staat een logo op de zijkant.",
         "Het heeft blauwe en zilveren letters op de zijkant.",
@@ -671,7 +671,7 @@
       "type": "choice",
       "level": "M6",
       "skill": "blad-zin-betekenis",
-      "prompt": "Wat betekent 'There’s a logo on the side.'?",
+      "prompt": "Wat betekent 'There’s a logo on the side.'",
       "options": [
         "Het heeft blauwe en zilveren letters op de zijkant.",
         "Waar komt het vandaan?",
@@ -719,7 +719,7 @@
       "type": "choice",
       "level": "M6",
       "skill": "blad-zin-betekenis",
-      "prompt": "Wat betekent 'It has blue and silver letters on the side.'?",
+      "prompt": "Wat betekent 'It has blue and silver letters on the side.'",
       "options": [
         "Waar komt het vandaan?",
         "Het heeft blauwe en zilveren letters op de zijkant.",
@@ -763,7 +763,7 @@
       "type": "choice",
       "level": "M6",
       "skill": "blad-zin-betekenis",
-      "prompt": "Wat betekent 'Where is it from?'?",
+      "prompt": "Wat betekent 'Where is it from?'",
       "options": [
         "Waar komt het vandaan?",
         "Kun je het spellen voor me, a.u.b.?",

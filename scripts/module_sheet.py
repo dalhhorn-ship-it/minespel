@@ -83,6 +83,15 @@ def variants(text):
     return out
 
 
+def wrap_prompt(template, **kw):
+    """Fill a prompt wrapper. When the quoted sheet text already ends in . ? or !, the
+    wrapper's own end mark after the closing quote is dropped (no \"X?'?\")."""
+    out = template.format(**kw)
+    if re.search(r"[.?!]['’][.?!]$", out):
+        out = out[:-1]
+    return out
+
+
 def explain_end(text):
     return text if text[-1:] in END_MARKS else text + "."
 
@@ -261,15 +270,15 @@ class Builder:
 
         for i, (a, b) in enumerate(pairs):
             opts, ans = shuffle_options(b, self.distractors(pairs, i, 1), f"nl|{topic}|{a}")
-            add("nl-choice", self.lo, "betekenis", prompts["nl-choice"].format(a=a), a, b, type="choice", options=opts, answer=ans)
+            add("nl-choice", self.lo, "betekenis", wrap_prompt(prompts["nl-choice"], a=a), a, b, type="choice", options=opts, answer=ans)
         for i, (a, b) in enumerate(pairs):
             opts, ans = shuffle_options(a, self.distractors(pairs, i, 0), f"en|{topic}|{a}")
-            add("en-choice", self.lo, "engels", prompts["en-choice"].format(b=b), a, b, type="choice", options=opts, answer=ans)
+            add("en-choice", self.lo, "engels", wrap_prompt(prompts["en-choice"], b=b), a, b, type="choice", options=opts, answer=ans)
         for a, b in pairs:
-            add("en-type", self.hi, "schrijven", prompts["en-type"].format(b=b), a, b, type="type", answer=variants(a))
+            add("en-type", self.hi, "schrijven", wrap_prompt(prompts["en-type"], b=b), a, b, type="type", answer=variants(a))
         if not blad:
             for a, b in pairs:
-                add("nl-type", self.hi, "vertalen", prompts["nl-type"].format(a=a), a, b, type="type", answer=variants(b))
+                add("nl-type", self.hi, "vertalen", wrap_prompt(prompts["nl-type"], a=a), a, b, type="type", answer=variants(b))
         return items
 
     def oefen_item(self, part, spec, pairs):

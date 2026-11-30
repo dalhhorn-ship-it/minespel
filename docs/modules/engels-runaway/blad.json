@@ -69,16 +69,16 @@
             "good": "You’re welcome. = Graag gedaan."
           },
           {
-            "good": "eleven o’clock = 11:00"
+            "good": "11:00 = eleven o’clock"
           },
           {
-            "good": "a quarter past eleven = 11:15"
+            "good": "11:15 = a quarter past eleven"
           },
           {
-            "good": "half past eleven = 11:30"
+            "good": "11:30 = half past eleven"
           },
           {
-            "good": "a quarter to twelve = 11:45"
+            "good": "11:45 = a quarter to twelve"
           }
         ],
         "tip": "Dek het Nederlands af en zeg wat het Engels betekent. Dan andersom."
@@ -595,7 +595,7 @@
       "type": "choice",
       "level": "M6",
       "skill": "blad-zin-betekenis",
-      "prompt": "Wat betekent 'Excuse me.'?",
+      "prompt": "Wat betekent 'Excuse me.'",
       "options": [
         "Sorry.",
         "Wanneer vertrekt de trein naar Oxford?",
@@ -639,7 +639,7 @@
       "type": "choice",
       "level": "M6",
       "skill": "blad-zin-betekenis",
-      "prompt": "Wat betekent 'When does the train to Oxford leave?'?",
+      "prompt": "Wat betekent 'When does the train to Oxford leave?'",
       "options": [
         "De trein vertrekt om twaalf uur.",
         "Wanneer vertrekt de trein naar Oxford?",
@@ -683,7 +683,7 @@
       "type": "choice",
       "level": "M6",
       "skill": "blad-zin-betekenis",
-      "prompt": "Wat betekent 'The train leaves at twelve o’clock.'?",
+      "prompt": "Wat betekent 'The train leaves at twelve o’clock.'",
       "options": [
         "Van welk perron?",
         "Hij vertrekt van perron 10.",
@@ -716,12 +716,12 @@
       "prompt": "Schrijf in het Engels, precies zoals op het blad: 'De trein vertrekt om twaalf uur.'",
       "answer": [
         "The train leaves at twelve o’clock.",
-        "The train leaves at twelve o'clock.",
         "the train leaves at twelve o’clock.",
-        "the train leaves at twelve o'clock.",
         "The train leaves at twelve o’clock",
-        "The train leaves at twelve o'clock",
         "the train leaves at twelve o’clock",
+        "The train leaves at twelve o'clock.",
+        "the train leaves at twelve o'clock.",
+        "The train leaves at twelve o'clock",
         "the train leaves at twelve o'clock"
       ],
       "explain": "Op het blad staat: The train leaves at twelve o’clock. = De trein vertrekt om twaalf uur. Let op elke letter."
@@ -731,7 +731,7 @@
       "type": "choice",
       "level": "M6",
       "skill": "blad-zin-betekenis",
-      "prompt": "Wat betekent 'From which platform?'?",
+      "prompt": "Wat betekent 'From which platform?'",
       "options": [
         "Hij vertrekt van perron 10.",
         "Dankjewel.",
@@ -775,7 +775,7 @@
       "type": "choice",
       "level": "M6",
       "skill": "blad-zin-betekenis",
-      "prompt": "Wat betekent 'It leaves from platform 10.'?",
+      "prompt": "Wat betekent 'It leaves from platform 10.'",
       "options": [
         "Hij vertrekt van perron 10.",
         "Dankjewel.",
@@ -819,7 +819,7 @@
       "type": "choice",
       "level": "M6",
       "skill": "blad-zin-betekenis",
-      "prompt": "Wat betekent 'Thank you.'?",
+      "prompt": "Wat betekent 'Thank you.'",
       "options": [
         "Graag gedaan.",
         "Dankjewel.",
@@ -863,7 +863,7 @@
       "type": "choice",
       "level": "M6",
       "skill": "blad-zin-betekenis",
-      "prompt": "Wat betekent 'You’re welcome.'?",
+      "prompt": "Wat betekent 'You’re welcome.'",
       "options": [
         "Sorry.",
         "Wanneer vertrekt de trein naar Oxford?",
@@ -896,12 +896,12 @@
       "prompt": "Schrijf in het Engels, precies zoals op het blad: 'Graag gedaan.'",
       "answer": [
         "You’re welcome.",
-        "You're welcome.",
         "you’re welcome.",
-        "you're welcome.",
         "You’re welcome",
-        "You're welcome",
         "you’re welcome",
+        "You're welcome.",
+        "you're welcome.",
+        "You're welcome",
         "you're welcome"
       ],
       "explain": "Op het blad staat: You’re welcome. = Graag gedaan. Let op elke letter."
@@ -944,8 +944,8 @@
       "prompt": "Schrijf in het Engels, precies zoals op het blad: '11:00'",
       "answer": [
         "eleven o’clock",
-        "eleven o'clock",
         "Eleven o’clock",
+        "eleven o'clock",
         "Eleven o'clock"
       ],
       "explain": "Op het blad staat: 11:00 = eleven o’clock. Let op elke letter."

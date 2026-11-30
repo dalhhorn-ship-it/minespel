@@ -70,6 +70,9 @@ def check_item(where, it, levels):
         return
     if it.get("level") not in levels:
         err(where, f"level {it.get('level')!r} is not one of the module levels")
+    for txt in texts_of(it):
+        if "...." in txt:
+            err(where, f"sentence {txt!r} has four dots: write the gap as '... ' and the full stop apart ('... .')")
     limit = MAX_WORDS.get(it.get("level"))
     n_words = max((len(t.split()) for t in texts_of(it)), default=0)
     if limit and n_words > limit:
@@ -197,19 +200,37 @@ LESSON_PAGE_KEYS = {"title", "text", "tip", "scenario", "examples", "skill"}
 
 
 def wrapper_regexes():
+    """(regex, needs_end_mark) per wrapper. A wrapper that ends with a quote and a mark
+    also exists without that mark, for a quoted text that already ends in . ? or !."""
     out = []
     for w in PROMPT_WRAPPERS:
-        out.append(re.compile("^" + re.escape(w).replace(re.escape("{X}"), "(.+)") + "$"))
+        out.append((re.compile("^" + re.escape(w).replace(re.escape("{X}"), "(.+)") + "$"), False))
+        if re.search(r"\{X\}'[.?!]$", w):
+            out.append((re.compile("^" + re.escape(w[:-1]).replace(re.escape("{X}"), "(.+)") + "$"), True))
     return out
 
 
 WRAPPER_RES = wrapper_regexes()
+DOUBLE_MARK = re.compile(r"[.?!]['\u2019][.?!]")
 
 
-def sheet_norm(text):
-    """Compare sheet text loosely only where typed answers allow it: the
-    straight or curly apostrophe, the end mark, and a capital first letter."""
-    t = " ".join(str(text).split()).replace("\u2019", "'").rstrip(".!?")
+def match_prompt(base):
+    """(ok, quoted text or None) for a prompt without its 'Het betekent' tail."""
+    for r, short in WRAPPER_RES:
+        m = r.match(base)
+        if m and (not short or m.group(1)[-1:] in ".?!"):
+            return True, (m.group(1) if m.groups() else None)
+    return False, None
+
+
+def sheet_norm(text, loose=False):
+    """Compare sheet text. Apostrophes must match BRON.md exactly (a straight ' is not a
+    curly one), only the end mark and a capital first letter are ignored. loose=True also
+    accepts either apostrophe: for typed answers only, where a kid may type either."""
+    t = " ".join(str(text).split())
+    if loose:
+        t = t.replace("\u2019", "'")
+    t = t.rstrip(".!?")
     return t[:1].lower() + t[1:]
 
 
@@ -236,15 +257,30 @@ class Sheet:
         self.lines = sheet_lines(folder)
         self.headings = sheet_headings(folder)
         self.sides = {}  # normalised side -> set of normalised partner sides
+        self.loose = set()  # sides with either apostrophe, for typed answers
+        self.loose_original = {}  # same, ignoring the apostrophe kind
+        self.original = {}  # normalised side -> the side as written in BRON.md
         text = []
         for a, b in self.lines:
             self.sides.setdefault(sheet_norm(a), set()).add(sheet_norm(b))
             self.sides.setdefault(sheet_norm(b), set()).add(sheet_norm(a))
             text += [sheet_norm(a), sheet_norm(b)]
+            for x in (a, b):
+                self.loose.add(sheet_norm(x, True))
+                self.original.setdefault(sheet_norm(x), x)
+                self.loose_original.setdefault(sheet_norm(x, True), x)
         self.text = text
+        words = set()
+        for a, b in self.lines:
+            for x in (a, b):
+                words |= {w.strip(".,!?;:\"").lower() for w in re.split(r"[\s=]+", x.replace("\u2019", "'"))}
+        self.words = words  # every word of BRON.md, lower case, for the find-error check
 
     def has(self, t):
         return sheet_norm(t) in self.sides
+
+    def has_loose(self, t):
+        return sheet_norm(t, True) in self.loose
 
     def partners(self, t):
         return self.sides.get(sheet_norm(t), set())
@@ -281,11 +317,11 @@ def fill_gap(sentence, answer):
     return re.sub(r"\s+([.,!?])", r"\1", t)
 
 
-def gap_fill_ok(sheet, sentence, answer):
+def gap_fill_ok(sheet, sentence, answer, loose=False):
     """Filling the gap with the answer must give a sheet line side. A capital first
     letter on the answer is ignored when the gap is not at the start."""
     for a in (answer, answer[:1].lower() + answer[1:]):
-        if sheet.has(fill_gap(sentence, a)):
+        if (sheet.has_loose if loose else sheet.has)(fill_gap(sentence, a)):
             return fill_gap(sentence, a)
     return None
 
@@ -328,11 +364,7 @@ def item_parts(sheet, it):
         return "fix", sentence, None, c if isinstance(c, str) else None
     quoted = None
     prompt = it.get("prompt") if is_text(it.get("prompt")) else ""
-    for r in WRAPPER_RES:
-        m = r.match(prompt.split(MEANING, 1)[0])
-        if m and m.groups():
-            quoted = m.group(1)
-            break
+    quoted = match_prompt(prompt.split(MEANING, 1)[0])[1]
     if sentence is not None:
         return "pair", sentence, quoted, None
     ans = None
@@ -454,10 +486,50 @@ def lesson_prose_ok(sheet, text):
     return False
 
 
+# Real English words kids confuse: never a wrong word in a find-error item, because the
+# kid could not see the error (the item looks like good English).
+CONFUSABLE_WORDS = {
+    "your", "you're", "wear", "where", "were", "their", "there", "posh", "to", "too", "two",
+    "its", "it's", "then", "than", "of", "off", "no", "know", "by", "buy",
+}
+
+
+def end_strip(w):
+    return w.rstrip(".!?")
+
+
+def check_find_error(sheet, it):
+    """A wrong word must look wrong: not a real word, and the correction must be the
+    BRON.md word at that place, without an end mark."""
+    problems = []
+    words, a, c = it.get("words"), it.get("answer"), it.get("correction")
+    if it.get("type") != "find-error" or not isinstance(words, list) or len(words) < 2 \
+            or not isinstance(a, int) or not 0 <= a < len(words) or not isinstance(c, str):
+        return problems
+    wrong = words[a]
+    if c[-1:] in ".!?":
+        problems.append(f"correction {c!r} carries an end mark: write the word without it")
+    key = end_strip(wrong).strip(",;:").lower().replace("\u2019", "'")
+    if key in CONFUSABLE_WORDS:
+        problems.append(f"wrong word {wrong!r} is a real English word kids confuse (CONFUSABLE_WORDS), so the error is not visible: use a misspelling that is no word")
+    elif key in sheet.words:
+        problems.append(f"wrong word {wrong!r} is a word of BRON.md, so the error is not visible: use a misspelling that is no word")
+    fixed = shown_sentence(it)
+    orig = sheet.original.get(sheet_norm(fixed)) if fixed else None
+    if orig is not None:
+        ow = orig.split()
+        if len(ow) == len(words):
+            if end_strip(ow[a]) != end_strip(c):
+                problems.append(f"correction {c!r} is not the BRON.md word at that place ({end_strip(ow[a])!r})")
+        else:
+            problems.append(f"the words do not line up with the BRON.md sentence {orig!r}")
+    return problems
+
+
 def check_sheet_item(sheet, where, it):
     """Every problem with one item of a sheet module, as 'where: message' strings."""
     t = it.get("type")
-    problems = []
+    problems = check_find_error(sheet, it)
     sentence = shown_sentence(it)
     gap = sentence is not None and "..." in sentence
     partner_of = None  # the sheet line the item is about, for 'Het betekent'
@@ -485,11 +557,11 @@ def check_sheet_item(sheet, where, it):
             elif t == "type" and isinstance(it.get("answer"), list):
                 answers = [x for x in it["answer"] if isinstance(x, str)]
             for ans in answers:
-                got = gap_fill_ok(sheet, sentence, ans)
+                got = gap_fill_ok(sheet, sentence, ans, loose=(t == "type"))  # typed: either apostrophe
                 if got is None:
                     problems.append(f"{fill_gap(sentence, ans)!r} (the gap filled with {ans!r}) is not a line side of BRON.md")
                 else:
-                    partner_of = got
+                    partner_of = sheet.loose_original.get(sheet_norm(got, True), got)
 
     # Options and typed answers.
     if t == "choice" and isinstance(it.get("options"), list):
@@ -503,7 +575,7 @@ def check_sheet_item(sheet, where, it):
                 problems.append(f"option {o!r} is not a line side of BRON.md")
     if t == "type" and isinstance(it.get("answer"), list) and not gap:
         for a in it["answer"]:
-            if isinstance(a, str) and not sheet.has(a):
+            if isinstance(a, str) and not sheet.has_loose(a):
                 problems.append(f"typed answer {a!r} is not a line side of BRON.md")
 
     # The prompt: a fixed wrapper around sheet text.
@@ -513,16 +585,13 @@ def check_sheet_item(sheet, where, it):
         base = prompt
         if MEANING in prompt:
             base, meaning = prompt.split(MEANING, 1)
-        if not any(r.match(base) for r in WRAPPER_RES):
+        ok, q = match_prompt(base)
+        if DOUBLE_MARK.search(base):
+            problems.append(f"prompt {prompt!r} has a doubled end mark after the closing quote: the quoted text already ends in a mark, so the wrapper must not add one")
+        elif not ok:
             problems.append(f"prompt {prompt!r} is not one of the fixed wrappers (PROMPT_WRAPPERS in validate.py)")
-        else:
-            for r in WRAPPER_RES:
-                m = r.match(base)
-                if m and m.groups():
-                    q = m.group(1)
-                    if not sheet.has(q):
-                        problems.append(f"prompt text {q!r} is not a line side of BRON.md")
-                    break
+        elif q is not None and not sheet.has(q):
+            problems.append(f"prompt text {q!r} is not a line side of BRON.md")
         if meaning is not None:
             if not sheet.has(meaning):
                 problems.append(f"'Het betekent: {meaning}' is not a line side of BRON.md")
@@ -535,13 +604,22 @@ def check_sheet_item(sheet, where, it):
 def check_sheet_lesson(sheet, where, lesson):
     for n, page in enumerate((lesson or {}).get("pages") or []):
         errors.extend(check_sheet_page(sheet, where, n, page))
+        reverse_ok = str(page.get("text", "")).startswith("Nu andersom.")
         for ex in page.get("examples") or []:
             for key in ("good", "bad"):
                 if key not in ex:
                     continue
-                for side in str(ex.get(key, "")).split(" = "):
+                text = str(ex.get(key, ""))
+                for side in text.split(" = "):
                     if not sheet.has(side):
                         err(f"{where} lesson page {n}", f"example {key} {side!r} is not a line side of BRON.md")
+                if " = " in text:
+                    a, b = text.split(" = ", 1)
+                    pairs = [(sheet_norm(x), sheet_norm(y)) for x, y in sheet.lines]
+                    if reverse_ok:  # only the 'Nu andersom' page may show Nederlands = Engels
+                        pairs += [(y, x) for x, y in pairs]
+                    if (sheet_norm(a), sheet_norm(b)) not in pairs:
+                        err(f"{where} lesson page {n}", f"example {key} {text!r} is not a BRON.md line in BRON.md order (English = Nederlands, as on the sheet)")
 
 
 def check_sheet_topic(folder, name, data, sheet):

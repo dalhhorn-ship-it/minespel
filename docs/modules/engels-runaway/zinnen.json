@@ -19,7 +19,7 @@
             "good": "From which platform? = Van welk perron?"
           },
           {
-            "good": "You're welcome. = Graag gedaan."
+            "good": "You’re welcome. = Graag gedaan."
           }
         ],
         "tip": "Op het blad staat: Excuse me. = Sorry."
@@ -30,7 +30,7 @@
         "text": "Nu andersom. Je ziet het Nederlands en schrijft het Engels, precies zoals op het blad.",
         "examples": [
           {
-            "good": "De trein vertrekt om twaalf uur. = The train leaves at twelve o'clock."
+            "good": "De trein vertrekt om twaalf uur. = The train leaves at twelve o’clock."
           },
           {
             "good": "Hij vertrekt van perron 10. = It leaves from platform 10."
@@ -50,7 +50,7 @@
             "good": "It leaves from platform 10."
           },
           {
-            "good": "You're welcome."
+            "good": "You’re welcome."
           }
         ],
         "tip": "Op het blad staat: When does the train to Oxford leave? = Wanneer vertrekt de trein naar Oxford?"
@@ -63,7 +63,7 @@
       "type": "choice",
       "level": "M6",
       "skill": "zin-betekenis",
-      "prompt": "Wat betekent 'Excuse me.'?",
+      "prompt": "Wat betekent 'Excuse me.'",
       "options": [
         "Sorry.",
         "Dankjewel.",
@@ -78,7 +78,7 @@
       "type": "choice",
       "level": "M6",
       "skill": "zin-betekenis",
-      "prompt": "Wat betekent 'Thank you.'?",
+      "prompt": "Wat betekent 'Thank you.'",
       "options": [
         "Graag gedaan.",
         "Van welk perron?",
@@ -93,7 +93,7 @@
       "type": "choice",
       "level": "M6",
       "skill": "zin-betekenis",
-      "prompt": "Wat betekent 'You're welcome.'?",
+      "prompt": "Wat betekent 'You’re welcome.'",
       "options": [
         "eleven o’clock",
         "Graag gedaan.",
@@ -108,7 +108,7 @@
       "type": "choice",
       "level": "M6",
       "skill": "zin-betekenis",
-      "prompt": "Wat betekent 'From which platform?'?",
+      "prompt": "Wat betekent 'From which platform?'",
       "options": [
         "Van welk perron?",
         "Hij vertrekt van perron 10.",
@@ -123,7 +123,7 @@
       "type": "choice",
       "level": "M6",
       "skill": "zin-betekenis",
-      "prompt": "Wat betekent 'When does the train to Oxford leave?'?",
+      "prompt": "Wat betekent 'When does the train to Oxford leave?'",
       "options": [
         "ondergoed",
         "station",
@@ -140,7 +140,7 @@
       "skill": "zin-engels",
       "prompt": "Hoe zeg je 'Dankjewel.' in het Engels?",
       "options": [
-        "You're welcome.",
+        "You’re welcome.",
         "Thank you.",
         "Excuse me.",
         "From which platform?"
@@ -170,7 +170,7 @@
       "skill": "zin-engels",
       "prompt": "Hoe zeg je 'De trein vertrekt om twaalf uur.' in het Engels?",
       "options": [
-        "The train leaves at twelve o'clock.",
+        "The train leaves at twelve o’clock.",
         "From which platform?",
         "station",
         "Thank you."
@@ -198,7 +198,7 @@
       "level": "M6",
       "skill": "zin-afmaken",
       "prompt": "Schrijf het woord dat ontbreekt. Het betekent: Graag gedaan.",
-      "sentence": "You're ... .",
+      "sentence": "You’re ... .",
       "answer": [
         "welcome",
         "Welcome"
@@ -239,12 +239,12 @@
       "prompt": "Schrijf het woord dat ontbreekt. Het betekent: De trein vertrekt om twaalf uur.",
       "sentence": "The train leaves at twelve ... .",
       "answer": [
-        "o'clock",
-        "O'clock",
         "o’clock",
-        "O’clock"
+        "O’clock",
+        "o'clock",
+        "O'clock"
       ],
-      "explain": "Het ontbrekende woord is o'clock. Op het blad staat: The train leaves at twelve o’clock. = De trein vertrekt om twaalf uur."
+      "explain": "Het ontbrekende woord is o’clock. Op het blad staat: The train leaves at twelve o’clock. = De trein vertrekt om twaalf uur."
     },
     {
       "id": "rw-zi-019",
@@ -303,7 +303,7 @@
         "leafs",
         "at",
         "twelve",
-        "o'clock."
+        "o’clock."
       ],
       "answer": 2,
       "correction": "leaves",
@@ -334,12 +334,12 @@
       "skill": "zin-afmaken",
       "prompt": "Welk Engels woord is fout geschreven?",
       "words": [
-        "Your",
+        "Yuo’re",
         "welcome."
       ],
       "answer": 0,
-      "correction": "You're",
-      "explain": "Het goede woord is You're. Op het blad staat: You’re welcome. = Graag gedaan."
+      "correction": "You’re",
+      "explain": "Het goede woord is You’re. Op het blad staat: You’re welcome. = Graag gedaan."
     }
   ]
 }
