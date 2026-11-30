@@ -116,6 +116,7 @@ async function startTimedBreak(page: Page, early = false): Promise<void> {
 }
 
 async function startPractice(page: Page): Promise<void> {
+  await onlyRekenen(page);
   await readState(page, 'openPractice');
   await page.locator('[data-practice-topic$=":optellen"]').tap();
   await page.locator('.break-screen').waitFor();
