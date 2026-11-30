@@ -10,7 +10,7 @@
       {
         "title": "Wat betekent het Engelse woord?",
         "skill": "woord-betekenis",
-        "text": "Dit zijn de woorden van het liedje Beautiful People. Ze gaan over sport en jezelf uitdagen. Leer ze in paren: eerst het Engelse woord, dan het Nederlandse.",
+        "text": "Dit staat op het blad. Kijk naar het Engels en zeg wat het Nederlands is.",
         "examples": [
           {
             "good": "courage = moed"
@@ -25,12 +25,12 @@
             "good": "push yourself = jezelf uitdagen"
           }
         ],
-        "tip": "Energy en energie lijken op elkaar, net als balance en balans. Zo onthoud je ze snel."
+        "tip": "Op het blad staat: courage = moed."
       },
       {
         "title": "Van Nederlands naar Engels",
         "skill": "woord-engels",
-        "text": "Nu andersom. Je denkt aan het Nederlandse woord en zoekt het Engelse. Zeg het woord hardop in het Engels, dat helpt.",
+        "text": "Nu andersom. Je ziet het Nederlands en schrijft het Engels, precies zoals op het blad.",
         "examples": [
           {
             "good": "uitdaging = challenge"
@@ -42,12 +42,12 @@
             "good": "rennen = running"
           }
         ],
-        "tip": "Maak kaartjes: Nederlands op de voorkant, Engels op de achterkant."
+        "tip": "Op het blad staat: challenge = uitdaging."
       },
       {
         "title": "Engelse woorden spellen",
         "skill": "woord-spellen",
-        "text": "Engelse woorden schrijf je anders dan je ze zegt. Let op de lastige letters: running heeft twee keer n, challenge heeft twee keer l.",
+        "text": "Kijk goed naar de letters. Schrijf elk woord precies zoals op het blad.",
         "examples": [
           {
             "good": "running"
@@ -59,7 +59,7 @@
             "good": "courage"
           }
         ],
-        "tip": "Energy eindigt op een y, niet op ie zoals energie."
+        "tip": "Op het blad staat: running = rennen."
       }
     ]
   },
@@ -77,7 +77,7 @@
         "energie"
       ],
       "answer": 2,
-      "explain": "Courage betekent moed. Je durft iets spannends te doen."
+      "explain": "Op het blad staat: courage = moed."
     },
     {
       "id": "bp-wo-002",
@@ -92,7 +92,7 @@
         "buiten"
       ],
       "answer": 3,
-      "explain": "Outdoors betekent buiten. Out lijkt op uit: naar buiten."
+      "explain": "Op het blad staat: outdoors = buiten."
     },
     {
       "id": "bp-wo-003",
@@ -107,7 +107,7 @@
         "jezelf uitdagen"
       ],
       "answer": 1,
-      "explain": "Running betekent rennen. Run is ren."
+      "explain": "Op het blad staat: running = rennen."
     },
     {
       "id": "bp-wo-004",
@@ -122,7 +122,7 @@
         "uitdaging"
       ],
       "answer": 2,
-      "explain": "Balance betekent evenwicht. Het lijkt op balans."
+      "explain": "Op het blad staat: balance = evenwicht."
     },
     {
       "id": "bp-wo-005",
@@ -137,7 +137,7 @@
         "Ik weet niet zeker of ik het kan."
       ],
       "answer": 1,
-      "explain": "Push yourself betekent jezelf uitdagen: iets moeilijks proberen. Niet jezelf duwen."
+      "explain": "Op het blad staat: push yourself = jezelf uitdagen."
     },
     {
       "id": "bp-wo-006",
@@ -152,7 +152,7 @@
         "evenwicht"
       ],
       "answer": 2,
-      "explain": "Challenge betekent uitdaging: iets wat moeilijk is om te doen."
+      "explain": "Op het blad staat: challenge = uitdaging."
     },
     {
       "id": "bp-wo-007",
@@ -167,7 +167,7 @@
         "power"
       ],
       "answer": 3,
-      "explain": "Kracht is power in het Engels."
+      "explain": "Op het blad staat: power = kracht."
     },
     {
       "id": "bp-wo-008",
@@ -182,7 +182,7 @@
         "technique"
       ],
       "answer": 1,
-      "explain": "Uitdaging is challenge in het Engels."
+      "explain": "Op het blad staat: challenge = uitdaging."
     },
     {
       "id": "bp-wo-009",
@@ -197,7 +197,7 @@
         "courage"
       ],
       "answer": 2,
-      "explain": "Energie is energy in het Engels. Het lijkt erop, maar eindigt op y."
+      "explain": "Op het blad staat: energy = energie."
     },
     {
       "id": "bp-wo-010",
@@ -209,7 +209,7 @@
         "technique",
         "Technique"
       ],
-      "explain": "Techniek is technique in het Engels. Het eindigt op que."
+      "explain": "Op het blad staat: technique = techniek. Let op elke letter."
     },
     {
       "id": "bp-wo-011",
@@ -221,7 +221,7 @@
         "kracht",
         "Kracht"
       ],
-      "explain": "Power betekent kracht."
+      "explain": "Op het blad staat: power = kracht. Let op elke letter."
     },
     {
       "id": "bp-wo-012",
@@ -236,7 +236,7 @@
         "running"
       ],
       "answer": 3,
-      "explain": "Rennen is running. Raining is regenen, rowing is roeien en riding is rijden."
+      "explain": "Op het blad staat: running = rennen."
     },
     {
       "id": "bp-wo-019",
@@ -248,7 +248,7 @@
         "courage",
         "Courage"
       ],
-      "explain": "Moed is courage in het Engels."
+      "explain": "Op het blad staat: courage = moed. Let op elke letter."
     },
     {
       "id": "bp-wo-020",
@@ -260,7 +260,7 @@
         "balance",
         "Balance"
       ],
-      "explain": "Evenwicht is balance in het Engels. Met een c, niet met een s."
+      "explain": "Op het blad staat: balance = evenwicht. Let op elke letter."
     },
     {
       "id": "bp-wo-021",
@@ -272,7 +272,7 @@
         "outdoors",
         "Outdoors"
       ],
-      "explain": "Buiten is outdoors in het Engels. Outside mag ook."
+      "explain": "Op het blad staat: outdoors = buiten. Let op elke letter."
     },
     {
       "id": "bp-wo-022",
@@ -284,7 +284,7 @@
         "push yourself",
         "Push yourself"
       ],
-      "explain": "Jezelf uitdagen is push yourself."
+      "explain": "Op het blad staat: push yourself = jezelf uitdagen. Let op elke letter."
     },
     {
       "id": "bp-wo-026",

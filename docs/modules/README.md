@@ -31,7 +31,7 @@ For every module made from a school sheet, a workbook page or a test:
   * "Het betekent: X" in a prompt: X is the Dutch side of the line the item shows.
   * No situation questions ("Je wilt weten ... Wat vraag je?"), no new example sentences, no clock times or numbers that are not on the sheet.
   * The prompt is one of the fixed wrappers in `PROMPT_WRAPPERS` in `validate.py`, with a quoted sheet text: `Wat betekent '...'?`, `Hoe zeg je '...' in het Engels?`, `Wat is het Nederlands van '...'?`, `Wat is het Engels van '...'?`, `Typ het Engels van '...'.`, `Typ het Nederlands van '...'.`, `Schrijf in het Engels, precies zoals op het blad: '...'`, `Schrijf in het Engels: '...'`, `Schrijf in het Nederlands: '...'`, `Welk woord past op de stippen?`, `Schrijf het woord dat ontbreekt.`, `Welk Engels woord is fout geschreven?`. The last three may end with ` Het betekent: ...`. Any other prompt text fails.
-  * Free teacher text, not checked: `explain`, lesson `text`, `tip` and `title`. They may explain a rule. Lesson examples (`good`, and `bad` when present) are checked: sheet text only, so a sheet lesson has no `bad` example.
+  * Explains and lesson prose are fixed wrappers too (decision 154). An `explain` is `Op het blad staat: <A> = <B>` (one `BRON.md` line, a full stop added only when the line has no end mark), optionally after a lead: `Het ontbrekende woord is <answer>.` (gap items), `Het goede woord is <correction>.` (find-error with a mistake) or `In deze zin staat geen fout.`, and a typed item may end with ` Let op elke letter.` The quoted line must be the line the item is about. A lesson `text`, `tip` or `scenario` is one of the fixed sentences in `LESSON_WRAPPERS` in `validate.py` (for example `Op het blad staat: <A> = <B>` or `Dek het Nederlands af en zeg wat het Engels betekent. Dan andersom.`). No other text field is allowed on a lesson page. Only the `title` is free. Lesson examples (`good`, and `bad` when present) are sheet text, so a sheet lesson has no `bad` example. A rule or a hint that is not on the sheet has no place here.
   * The only loose matching is the straight or curly apostrophe, the end mark and a capital first letter. The app's `validate.ts` does not have this rule, because `BRON.md` is not part of a module bundle.
 * The topic `blad` (Precies van het blad) and its exam "Toets: precies van het blad" are the plain form of the same rule: one question per sheet line, both ways and typed.
 * Practice topics make the sheet sentences harder (a gap, a misspelled word, typed), never longer or newer. A word on the sheet is practised inside the sheet phrase that holds it, not in a sentence of our own.
@@ -58,7 +58,7 @@ Plain text, one thing per line. Blank lines and lines starting with `//` are ign
 @prefix hp                        the same keys can be passed as flags: --title "..." --prefix hp
 
 # Words to know = woorden | Words to know | wo | woord      a part: BRON.md heading = topic id | title | id prefix | skill name
-tip: Een truck is groot.          optional lesson tip; also text: and title: replace the lesson page text and title
+tip: Zeg de woorden hardop. Dat helpt.  optional lesson tip; also text: and title:. Tip and text must be a fixed sentence from LESSON_WRAPPERS in validate.py
 g: It’s a big, blue ... . | Het is een grote, blauwe vrachtwagen. | truck / van / roof
 t E6: There’s a ... on the side. | Er staat een logo op de zijkant. | logo
 f: *Wear* is it from? | Where | Waar komt het vandaan?
@@ -242,7 +242,7 @@ Besides the fields and types above, it fails on:
 * a sentence over 15 words at M6 or E6, or over 20 words at M7 or E7;
 * an empty lesson page `skill`;
 * a `blad` topic without `BRON.md`;
-* in a folder with `BRON.md`, in every topic: an option, typed answer, gap sentence, find-error sentence, "Het betekent" meaning or lesson example that is not a line side of `BRON.md`, a distractor off the sheet, or a prompt that is not one of the fixed wrappers (decisions 127 and 153, see "Sheet modules");
+* in a folder with `BRON.md`, in every topic: an option, typed answer, gap sentence, find-error sentence, "Het betekent" meaning or lesson example that is not a line side of `BRON.md`, a distractor off the sheet, or a prompt, explain, lesson text, tip or scenario that is not one of the fixed wrappers (decisions 127, 153 and 154, see "Sheet modules");
 * too few items per level, an exam that asks for more items than exist, duplicate ids.
 
 ## Rules for writing content

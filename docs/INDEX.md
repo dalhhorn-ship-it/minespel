@@ -48,7 +48,7 @@
 
 | File | Lines | Summary |
 |---|---:|---|
-| CHANGELOG.md | 293 | Written so kids can read it too. Sections: Unreleased:5, 0.17.0:12, 0.16.0:24, 0.15.0:35, 0.14.0:45, 0.13.0:56, 0.12.0:68, 0.11.0:80, 0.10.0:90, 0.9.0:102, 0.8.0:116, 0.7.0:128, 0.6.0 (2026-11-15):145, 0.5.0 (2026-10-24):188, 0.4.0 (2026-10-24):201, 0.3.0 (2026-10-22):211, 0.2.0 (2026-10-19):219, 0.1.0 (2026-10-19):241 |
+| CHANGELOG.md | 294 | Written so kids can read it too. Sections: Unreleased:5, 0.17.0:13, 0.16.0:25, 0.15.0:36, 0.14.0:46, 0.13.0:57, 0.12.0:69, 0.11.0:81, 0.10.0:91, 0.9.0:103, 0.8.0:117, 0.7.0:129, 0.6.0 (2026-11-15):146, 0.5.0 (2026-10-24):189, 0.4.0 (2026-10-24):202, 0.3.0 (2026-10-22):212, 0.2.0 (2026-10-19):220, 0.1.0 (2026-10-19):242 |
 | CLAUDE.md | 71 | A free 3D block world with dinos and short learning breaks (Dutch: taal, rekenen,… |
 | README.md | 78 | Dino Blokwereld is a free 3D block world for kids, played in Dutch on an iPad. Walk… |
 | docs/ARCHITECTURE.md | 409 | Written by the architect after PRD signoff (2026-10-17). Source of truth for how Dino… Sections: Stack and why:5, Folder structure:27, Modules and data flow:190, How modules are loaded:246, State and storage:287, Security and kid safety in…:317, How to run:326, How to test:339, How to deploy:372, Conventions for developers:381, Risks:395 |
@@ -56,9 +56,9 @@
 | docs/DECISIONS.md | 76 | Every notable decision. Founder decisions are marked NEEDS FOUNDER until answered, then… |
 | docs/DISCUSSION.md | 164 | Review rounds between agents. Newest at the bottom. Keep it short: who said what, what… Sections: v11 Dorp: architect…:7, MONSTERS_PRD review round 1…:99 |
 | docs/FACTORY.md | 113 | Moved out of CLAUDE.md on 2026-10-26 (decision 104) so it is read only when needed. The… |
-| docs/FRICTION.md | 68 | The operator adds a line whenever something goes wrong or feels slow, so /retro has real… |
+| docs/FRICTION.md | 69 | The operator adds a line whenever something goes wrong or feels slow, so /retro has real… |
 | docs/GAME_LOOP_PRD.md | 349 | Status: Draft, not signed. Each release moves into docs/PRD.md section 12 and is signed… Sections: 1. The game loop:13, 2. v12 Dino-Hoed:53, 3. v13 Dino-Eten:134, 4. v14 Bouw-Opdracht:214, 5. Order and dependencies:332, 6. Not picked yet:338 |
-| docs/HANDOFF.md | 31 | Ship v22 Duidelijke mol en kompas (0.13.0), v23 Lavakip-bar (0.14.0) and v24 Geluid… |
+| docs/HANDOFF.md | 26 | Founder: "Qua zinnen gebruik alleen de zinnen van het blad, verzin geen nieuwe stof… |
 | docs/IDEA.md | 81 | "Create a 3D minecraft education kind of game but then also with dinosaurs, and every 5… |
 | docs/MONSTERS_PRD.md | 494 | Status: DRAFT, revised after review round 1 (2026-11-15). Not signed. The founder… Sections: 1. How it fits the game today:25, 2. v17 Ridders (ships after…:126, 3. v18 Zwarte bubbel (ships…:201, 4. v16 Monstermol (ships…:278, 5. v19 Ridderuitrusting:340, 6. v20 Diepe edelstenen:401, 7. v21 Meer uitrusting…:447, 8. Founder questions:473 |
 | docs/PLAN.md | 78 | Task graph written by the architect on 2026-10-17 from the signed PRD. The operator… |

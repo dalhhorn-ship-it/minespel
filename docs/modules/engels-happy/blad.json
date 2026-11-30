@@ -96,7 +96,7 @@
         "side"
       ],
       "answer": 1,
-      "explain": "Op het blad staat: ramen = windows."
+      "explain": "Op het blad staat: windows = ramen."
     },
     {
       "id": "hp-bl-003",
@@ -108,7 +108,7 @@
         "windows",
         "Windows"
       ],
-      "explain": "Op het blad staat: ramen = windows. Let op elke letter."
+      "explain": "Op het blad staat: windows = ramen. Let op elke letter."
     },
     {
       "id": "hp-bl-004",
@@ -138,7 +138,7 @@
         "bumper"
       ],
       "answer": 0,
-      "explain": "Op het blad staat: bestelbus = van."
+      "explain": "Op het blad staat: van = bestelbus."
     },
     {
       "id": "hp-bl-006",
@@ -150,7 +150,7 @@
         "van",
         "Van"
       ],
-      "explain": "Op het blad staat: bestelbus = van. Let op elke letter."
+      "explain": "Op het blad staat: van = bestelbus. Let op elke letter."
     },
     {
       "id": "hp-bl-007",
@@ -180,7 +180,7 @@
         "truck"
       ],
       "answer": 3,
-      "explain": "Op het blad staat: vrachtwagen = truck."
+      "explain": "Op het blad staat: truck = vrachtwagen."
     },
     {
       "id": "hp-bl-009",
@@ -192,7 +192,7 @@
         "truck",
         "Truck"
       ],
-      "explain": "Op het blad staat: vrachtwagen = truck. Let op elke letter."
+      "explain": "Op het blad staat: truck = vrachtwagen. Let op elke letter."
     },
     {
       "id": "hp-bl-010",
@@ -222,7 +222,7 @@
         "ladder"
       ],
       "answer": 2,
-      "explain": "Op het blad staat: zijkant = side."
+      "explain": "Op het blad staat: side = zijkant."
     },
     {
       "id": "hp-bl-012",
@@ -234,7 +234,7 @@
         "side",
         "Side"
       ],
-      "explain": "Op het blad staat: zijkant = side. Let op elke letter."
+      "explain": "Op het blad staat: side = zijkant. Let op elke letter."
     },
     {
       "id": "hp-bl-013",
@@ -306,7 +306,7 @@
         "number plate"
       ],
       "answer": 0,
-      "explain": "Op het blad staat: dak = roof."
+      "explain": "Op het blad staat: roof = dak."
     },
     {
       "id": "hp-bl-018",
@@ -318,7 +318,7 @@
         "roof",
         "Roof"
       ],
-      "explain": "Op het blad staat: dak = roof. Let op elke letter."
+      "explain": "Op het blad staat: roof = dak. Let op elke letter."
     },
     {
       "id": "hp-bl-019",
@@ -390,7 +390,7 @@
         "passenger"
       ],
       "answer": 2,
-      "explain": "Op het blad staat: elektrische auto = electric car."
+      "explain": "Op het blad staat: electric car = elektrische auto."
     },
     {
       "id": "hp-bl-024",
@@ -402,7 +402,7 @@
         "electric car",
         "Electric car"
       ],
-      "explain": "Op het blad staat: elektrische auto = electric car. Let op elke letter."
+      "explain": "Op het blad staat: electric car = elektrische auto. Let op elke letter."
     },
     {
       "id": "hp-bl-025",
@@ -432,7 +432,7 @@
         "windows"
       ],
       "answer": 1,
-      "explain": "Op het blad staat: nummerbord = number plate."
+      "explain": "Op het blad staat: number plate = nummerbord."
     },
     {
       "id": "hp-bl-027",
@@ -444,7 +444,7 @@
         "number plate",
         "Number plate"
       ],
-      "explain": "Op het blad staat: nummerbord = number plate. Let op elke letter."
+      "explain": "Op het blad staat: number plate = nummerbord. Let op elke letter."
     },
     {
       "id": "hp-bl-028",
@@ -474,7 +474,7 @@
         "van"
       ],
       "answer": 0,
-      "explain": "Op het blad staat: ruimte = space."
+      "explain": "Op het blad staat: space = ruimte."
     },
     {
       "id": "hp-bl-030",
@@ -486,7 +486,7 @@
         "space",
         "Space"
       ],
-      "explain": "Op het blad staat: ruimte = space. Let op elke letter."
+      "explain": "Op het blad staat: space = ruimte. Let op elke letter."
     },
     {
       "id": "hp-bl-031",
@@ -516,7 +516,7 @@
         "passenger"
       ],
       "answer": 3,
-      "explain": "Op het blad staat: passagier = passenger."
+      "explain": "Op het blad staat: passenger = passagier."
     },
     {
       "id": "hp-bl-033",
@@ -528,7 +528,7 @@
         "passenger",
         "Passenger"
       ],
-      "explain": "Op het blad staat: passagier = passenger. Let op elke letter."
+      "explain": "Op het blad staat: passenger = passagier. Let op elke letter."
     },
     {
       "id": "hp-bl-034",
@@ -543,7 +543,7 @@
         "Er staat een logo op de zijkant."
       ],
       "answer": 1,
-      "explain": "Op het blad staat: Can you spell it for me, please? = Kun je het spellen voor me, a.u.b.?."
+      "explain": "Op het blad staat: Can you spell it for me, please? = Kun je het spellen voor me, a.u.b.?"
     },
     {
       "id": "hp-bl-035",
@@ -558,7 +558,7 @@
         "There’s a logo on the side."
       ],
       "answer": 2,
-      "explain": "Op het blad staat: Kun je het spellen voor me, a.u.b.? = Can you spell it for me, please?."
+      "explain": "Op het blad staat: Can you spell it for me, please? = Kun je het spellen voor me, a.u.b.?"
     },
     {
       "id": "hp-bl-036",
@@ -572,7 +572,7 @@
         "can you spell it for me, please?",
         "can you spell it for me, please"
       ],
-      "explain": "Op het blad staat: Kun je het spellen voor me, a.u.b.? = Can you spell it for me, please?. Let op elke letter."
+      "explain": "Op het blad staat: Can you spell it for me, please? = Kun je het spellen voor me, a.u.b.? Let op elke letter."
     },
     {
       "id": "hp-bl-037",
@@ -587,7 +587,7 @@
         "Het heeft blauwe en zilveren letters op de zijkant."
       ],
       "answer": 0,
-      "explain": "Op het blad staat: What does it look like? = Hoe ziet het eruit?."
+      "explain": "Op het blad staat: What does it look like? = Hoe ziet het eruit?"
     },
     {
       "id": "hp-bl-038",
@@ -602,7 +602,7 @@
         "It has blue and silver letters on the side."
       ],
       "answer": 1,
-      "explain": "Op het blad staat: Hoe ziet het eruit? = What does it look like?."
+      "explain": "Op het blad staat: What does it look like? = Hoe ziet het eruit?"
     },
     {
       "id": "hp-bl-039",
@@ -616,7 +616,7 @@
         "what does it look like?",
         "what does it look like"
       ],
-      "explain": "Op het blad staat: Hoe ziet het eruit? = What does it look like?. Let op elke letter."
+      "explain": "Op het blad staat: What does it look like? = Hoe ziet het eruit? Let op elke letter."
     },
     {
       "id": "hp-bl-040",
@@ -631,7 +631,7 @@
         "Het is een grote, blauwe vrachtwagen."
       ],
       "answer": 3,
-      "explain": "Op het blad staat: It’s a big, blue truck. = Het is een grote, blauwe vrachtwagen.."
+      "explain": "Op het blad staat: It’s a big, blue truck. = Het is een grote, blauwe vrachtwagen."
     },
     {
       "id": "hp-bl-041",
@@ -646,7 +646,7 @@
         "Where is it from?"
       ],
       "answer": 0,
-      "explain": "Op het blad staat: Het is een grote, blauwe vrachtwagen. = It’s a big, blue truck.."
+      "explain": "Op het blad staat: It’s a big, blue truck. = Het is een grote, blauwe vrachtwagen."
     },
     {
       "id": "hp-bl-042",
@@ -664,7 +664,7 @@
         "it's a big, blue truck.",
         "it's a big, blue truck"
       ],
-      "explain": "Op het blad staat: Het is een grote, blauwe vrachtwagen. = It’s a big, blue truck.. Let op elke letter."
+      "explain": "Op het blad staat: It’s a big, blue truck. = Het is een grote, blauwe vrachtwagen. Let op elke letter."
     },
     {
       "id": "hp-bl-043",
@@ -679,7 +679,7 @@
         "Kun je het spellen voor me, a.u.b.?"
       ],
       "answer": 2,
-      "explain": "Op het blad staat: There’s a logo on the side. = Er staat een logo op de zijkant.."
+      "explain": "Op het blad staat: There’s a logo on the side. = Er staat een logo op de zijkant."
     },
     {
       "id": "hp-bl-044",
@@ -694,7 +694,7 @@
         "There’s a logo on the side."
       ],
       "answer": 3,
-      "explain": "Op het blad staat: Er staat een logo op de zijkant. = There’s a logo on the side.."
+      "explain": "Op het blad staat: There’s a logo on the side. = Er staat een logo op de zijkant."
     },
     {
       "id": "hp-bl-045",
@@ -712,7 +712,7 @@
         "there's a logo on the side.",
         "there's a logo on the side"
       ],
-      "explain": "Op het blad staat: Er staat een logo op de zijkant. = There’s a logo on the side.. Let op elke letter."
+      "explain": "Op het blad staat: There’s a logo on the side. = Er staat een logo op de zijkant. Let op elke letter."
     },
     {
       "id": "hp-bl-046",
@@ -727,7 +727,7 @@
         "Hoe ziet het eruit?"
       ],
       "answer": 1,
-      "explain": "Op het blad staat: It has blue and silver letters on the side. = Het heeft blauwe en zilveren letters op de zijkant.."
+      "explain": "Op het blad staat: It has blue and silver letters on the side. = Het heeft blauwe en zilveren letters op de zijkant."
     },
     {
       "id": "hp-bl-047",
@@ -742,7 +742,7 @@
         "What does it look like?"
       ],
       "answer": 2,
-      "explain": "Op het blad staat: Het heeft blauwe en zilveren letters op de zijkant. = It has blue and silver letters on the side.."
+      "explain": "Op het blad staat: It has blue and silver letters on the side. = Het heeft blauwe en zilveren letters op de zijkant."
     },
     {
       "id": "hp-bl-048",
@@ -756,7 +756,7 @@
         "it has blue and silver letters on the side.",
         "it has blue and silver letters on the side"
       ],
-      "explain": "Op het blad staat: Het heeft blauwe en zilveren letters op de zijkant. = It has blue and silver letters on the side.. Let op elke letter."
+      "explain": "Op het blad staat: It has blue and silver letters on the side. = Het heeft blauwe en zilveren letters op de zijkant. Let op elke letter."
     },
     {
       "id": "hp-bl-049",
@@ -771,7 +771,7 @@
         "Het is een grote, blauwe vrachtwagen."
       ],
       "answer": 0,
-      "explain": "Op het blad staat: Where is it from? = Waar komt het vandaan?."
+      "explain": "Op het blad staat: Where is it from? = Waar komt het vandaan?"
     },
     {
       "id": "hp-bl-050",
@@ -786,7 +786,7 @@
         "It’s a big, blue truck."
       ],
       "answer": 1,
-      "explain": "Op het blad staat: Waar komt het vandaan? = Where is it from?."
+      "explain": "Op het blad staat: Where is it from? = Waar komt het vandaan?"
     },
     {
       "id": "hp-bl-051",
@@ -800,7 +800,7 @@
         "where is it from?",
         "where is it from"
       ],
-      "explain": "Op het blad staat: Waar komt het vandaan? = Where is it from?. Let op elke letter."
+      "explain": "Op het blad staat: Where is it from? = Waar komt het vandaan? Let op elke letter."
     }
   ]
 }

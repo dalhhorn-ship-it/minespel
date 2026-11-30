@@ -10,7 +10,7 @@
       {
         "title": "Wat betekent het Engelse woord?",
         "skill": "woord-betekenis",
-        "text": "Dit zijn de woorden van het liedje Runaway. Ze gaan over op reis gaan: hoe je reist en wat je meeneemt. Leer ze in paren: eerst Engels, dan Nederlands.",
+        "text": "Dit staat op het blad. Kijk naar het Engels en zeg wat het Nederlands is.",
         "examples": [
           {
             "good": "plane = vliegtuig"
@@ -25,12 +25,12 @@
             "good": "time = tijd"
           }
         ],
-        "tip": "Bus en station zijn in het Engels en het Nederlands hetzelfde woord."
+        "tip": "Op het blad staat: plane = vliegtuig."
       },
       {
         "title": "Van Nederlands naar Engels",
         "skill": "woord-engels",
-        "text": "Nu andersom. Je denkt aan het Nederlandse woord en zoekt het Engelse. Zeg het woord hardop, dat helpt.",
+        "text": "Nu andersom. Je ziet het Nederlands en schrijft het Engels, precies zoals op het blad.",
         "examples": [
           {
             "good": "fiets = bike"
@@ -42,12 +42,12 @@
             "good": "motor = motorbike"
           }
         ],
-        "tip": "Motorbike is een bike met een motor."
+        "tip": "Op het blad staat: bike = fiets."
       },
       {
         "title": "Schrijf het woord goed",
         "skill": "woord-spellen",
-        "text": "Sommige woorden schrijf je anders dan je ze zegt. Kijk goed naar de letters.",
+        "text": "Kijk goed naar de letters. Schrijf elk woord precies zoals op het blad.",
         "examples": [
           {
             "good": "train"
@@ -56,7 +56,7 @@
             "good": "socks"
           }
         ],
-        "tip": "Lange woorden zijn vaak twee korte woorden aan elkaar."
+        "tip": "Op het blad staat: train = trein."
       }
     ]
   },
@@ -74,7 +74,7 @@
         "trein"
       ],
       "answer": 1,
-      "explain": "Plane betekent vliegtuig. Een plane vliegt door de lucht."
+      "explain": "Op het blad staat: plane = vliegtuig."
     },
     {
       "id": "rw-wo-002",
@@ -89,7 +89,7 @@
         "sokken"
       ],
       "answer": 0,
-      "explain": "Charger betekent oplader. Daarmee laad je een tablet of telefoon op."
+      "explain": "Op het blad staat: charger = oplader."
     },
     {
       "id": "rw-wo-003",
@@ -104,7 +104,7 @@
         "tijd"
       ],
       "answer": 2,
-      "explain": "Toothbrush betekent tandenborstel. Tooth is tand, brush is borstel."
+      "explain": "Op het blad staat: toothbrush = tandenborstel."
     },
     {
       "id": "rw-wo-004",
@@ -119,7 +119,7 @@
         "boot"
       ],
       "answer": 1,
-      "explain": "Underwear betekent ondergoed. Under is onder, wear is dragen."
+      "explain": "Op het blad staat: underwear = ondergoed."
     },
     {
       "id": "rw-wo-005",
@@ -134,7 +134,7 @@
         "plane"
       ],
       "answer": 2,
-      "explain": "Fiets is bike in het Engels."
+      "explain": "Op het blad staat: bike = fiets."
     },
     {
       "id": "rw-wo-006",
@@ -149,7 +149,7 @@
         "time"
       ],
       "answer": 1,
-      "explain": "Sokken is socks in het Engels. Shoes zijn schoenen."
+      "explain": "Op het blad staat: socks = sokken."
     },
     {
       "id": "rw-wo-007",
@@ -164,7 +164,7 @@
         "boat"
       ],
       "answer": 0,
-      "explain": "Trein is train in het Engels. Je schrijft ai."
+      "explain": "Op het blad staat: train = trein."
     },
     {
       "id": "rw-wo-008",
@@ -179,7 +179,7 @@
         "train"
       ],
       "answer": 1,
-      "explain": "Een motor om op te rijden heet motorbike: een fiets met een motor."
+      "explain": "Op het blad staat: motorbike = motor."
     },
     {
       "id": "rw-wo-009",
@@ -191,7 +191,7 @@
         "boot",
         "Boot"
       ],
-      "explain": "Boat betekent boot."
+      "explain": "Op het blad staat: boat = boot. Let op elke letter."
     },
     {
       "id": "rw-wo-010",
@@ -203,7 +203,7 @@
         "time",
         "Time"
       ],
-      "explain": "Tijd is time in het Engels. Het eindigt op een e."
+      "explain": "Op het blad staat: time = tijd. Let op elke letter."
     },
     {
       "id": "rw-wo-011",
@@ -215,7 +215,7 @@
         "train",
         "Train"
       ],
-      "explain": "Trein is train in het Engels, met ai."
+      "explain": "Op het blad staat: train = trein. Let op elke letter."
     },
     {
       "id": "rw-wo-012",
@@ -230,7 +230,7 @@
         "motor"
       ],
       "answer": 1,
-      "explain": "Time betekent tijd. What time is it? = Hoe laat is het?"
+      "explain": "Op het blad staat: time = tijd."
     },
     {
       "id": "rw-wo-019",
@@ -242,7 +242,7 @@
         "toothbrush",
         "Toothbrush"
       ],
-      "explain": "Tandenborstel is toothbrush: tooth (tand) en brush (borstel) aan elkaar."
+      "explain": "Op het blad staat: toothbrush = tandenborstel. Let op elke letter."
     },
     {
       "id": "rw-wo-020",
@@ -254,7 +254,7 @@
         "underwear",
         "Underwear"
       ],
-      "explain": "Ondergoed is underwear: under (onder) en wear (dragen) aan elkaar."
+      "explain": "Op het blad staat: underwear = ondergoed. Let op elke letter."
     },
     {
       "id": "rw-wo-021",
@@ -266,7 +266,7 @@
         "charger",
         "Charger"
       ],
-      "explain": "Oplader is charger. Let op de g in het midden."
+      "explain": "Op het blad staat: charger = oplader. Let op elke letter."
     },
     {
       "id": "rw-wo-022",
@@ -278,7 +278,7 @@
         "plane",
         "Plane"
       ],
-      "explain": "Vliegtuig is plane. Het eindigt op een e."
+      "explain": "Op het blad staat: plane = vliegtuig. Let op elke letter."
     },
     {
       "id": "rw-wo-027",

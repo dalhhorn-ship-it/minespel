@@ -51,7 +51,7 @@ class ParseTest(Base):
         self.assertEqual(parts[0]["skill"], "dier")
         self.assertEqual(parts[1]["skill"], "zinnen")
         self.assertEqual([i["kind"] for i in parts[0]["items"]], ["g", "t", "f", "f"])
-        self.assertEqual(parts[0]["lesson"]["tip"], "Een cat is een kat.")
+        self.assertEqual(parts[0]["lesson"]["tip"], "Zeg de woorden hardop. Dat helpt.")
 
     def test_variants_cover_capital_apostrophe_and_end_mark(self):
         v = ms.variants("It’s a cat.")
@@ -127,7 +127,7 @@ class ValidatorRuleTest(Base):
         return r.returncode, r.stdout
 
     def add(self, topic, item):
-        base = {"id": f"x-{len(self.files[topic]['items'])}", "level": "M6", "skill": "s", "explain": "e"}
+        base = {"id": f"x-{len(self.files[topic]['items'])}", "level": "M6", "skill": "s", "explain": "Op het blad staat: Good morning! = Goedemorgen!"}
         self.files[topic]["items"].append({**base, **item})
         self.save(topic)
 
@@ -159,7 +159,8 @@ class ValidatorRuleTest(Base):
 
     def test_gap_sentence_on_the_sheet_is_fine(self):
         self.add("zinnen", {"type": "choice", "prompt": "Welk woord past op de stippen?",
-                            "sentence": "Good ... !", "options": ["morning", "later"], "answer": 0})
+                            "sentence": "Good ... !", "options": ["morning", "later"], "answer": 0,
+                            "explain": "Het ontbrekende woord is morning. Op het blad staat: Good morning! = Goedemorgen!"})
         code, out = self.validate()
         self.assertEqual(code, 0, out)
 
@@ -172,7 +173,8 @@ class ValidatorRuleTest(Base):
                                         "words": ["Good", "mornin"], "answer": 1, "correction": "evening"}, "is not a line side")
         self.files["zinnen"]["items"].pop()
         self.add("zinnen", {"type": "find-error", "prompt": "Welk Engels woord is fout geschreven?",
-                            "words": ["Good", "mornin!"], "answer": 1, "correction": "morning!"})
+                            "words": ["Good", "mornin!"], "answer": 1, "correction": "morning!",
+                            "explain": "Het goede woord is morning. Op het blad staat: Good morning! = Goedemorgen!"})
         self.assertEqual(self.validate()[0], 0)
 
     def test_typed_answer_must_be_a_line_side(self):
@@ -191,6 +193,90 @@ class ValidatorRuleTest(Base):
         v = ms.load_validator()
         self.assertIn("Wat betekent '{X}'?", v.PROMPT_WRAPPERS)
         self.assertIn("Welk Engels woord is fout geschreven?", v.PROMPT_WRAPPERS)
+
+    # Decision 154: explains and lesson prose are fixed wrappers around sheet text.
+    def explain_item(self, explain, **kw):
+        item = {"type": "choice", "prompt": "Wat betekent 'cat'?", "options": ["kat", "hond"], "answer": 0, "explain": explain}
+        item.update(kw)
+        return item
+
+    def test_explain_fixed_wrapper_passes(self):
+        self.add("dieren", self.explain_item("Op het blad staat: cat = kat."))
+        self.assertEqual(self.validate()[0], 0)
+
+    def test_explain_invented_text_is_rejected(self):
+        self.assert_rejected("dieren", self.explain_item("Wear betekent iets anders: kleren dragen."), "must say 'Op het blad staat")
+
+    def test_explain_invented_text_next_to_a_sheet_line_is_rejected(self):
+        self.assert_rejected("dieren", self.explain_item("Op het blad staat: cat = kat. Een cat is een huisdier."), "not a BRON.md line")
+
+    def test_explain_line_not_on_sheet_is_rejected(self):
+        self.assert_rejected("dieren", self.explain_item("Op het blad staat: cat = poes."), "not a BRON.md line")
+
+    def test_explain_must_be_about_this_item(self):
+        self.assert_rejected("dieren", self.explain_item("Op het blad staat: dog = hond."), "not the line this item is about")
+
+    def test_explain_doubled_end_mark_is_rejected(self):
+        self.assert_rejected("zinnen", self.explain_item("Op het blad staat: Thank you. = Dank je..", prompt="Wat betekent 'Thank you.'?",
+                                                         options=["Dank je.", "Tot straks."]), "not a BRON.md line")
+
+    def test_explain_gap_needs_its_lead_and_the_answer(self):
+        gap = {"type": "choice", "prompt": "Welk woord past op de stippen?", "sentence": "Good ... !",
+               "options": ["morning", "later"], "answer": 0}
+        self.assert_rejected("zinnen", {**gap, "explain": "Op het blad staat: Good morning! = Goedemorgen!"}, "must start with the fixed lead")
+        self.files["zinnen"]["items"].pop()
+        self.assert_rejected("zinnen", {**gap, "explain": "Het ontbrekende woord is later. Op het blad staat: Good morning! = Goedemorgen!"},
+                             "not the answer of the item")
+
+    def test_explain_correction_must_be_a_sheet_word(self):
+        item = {"type": "find-error", "prompt": "Welk Engels woord is fout geschreven?", "words": ["Good", "mornin!"],
+                "answer": 1, "correction": "morning!"}
+        self.assert_rejected("zinnen", {**item, "explain": "Het goede woord is wear. Op het blad staat: Good morning! = Goedemorgen!"},
+                             "not text from BRON.md")
+
+    def test_build_explain_has_no_doubled_end_mark(self):
+        v = ms.load_validator()
+        sheet = v.Sheet(self.dir)
+        it = {"type": "choice", "prompt": "Wat betekent 'Thank you.'?", "options": ["Dank je.", "Tot straks."], "answer": 0}
+        self.assertEqual(v.build_explain(sheet, it), "Op het blad staat: Thank you. = Dank je.")
+        it = {"type": "choice", "prompt": "Wat betekent 'Where is it?'?", "options": ["Waar is het?", "Wat is dat?"], "answer": 0}
+        self.assertEqual(v.build_explain(sheet, it), "Op het blad staat: Where is it? = Waar is het?")
+
+    def test_lesson_tip_invented_is_rejected(self):
+        self.files["dieren"]["lesson"]["pages"][0]["tip"] = "Een cat is een kat."
+        self.save("dieren")
+        code, out = self.validate()
+        self.assertEqual(code, 1, out)
+        self.assertIn("tip 'Een cat is een kat.' is not one of the fixed lesson sentences", out)
+
+    def test_lesson_scenario_and_text_are_checked(self):
+        page = self.files["zinnen"]["lesson"]["pages"][0]
+        page["scenario"] = "Een kind kijkt naar een auto op straat."
+        page["text"] = "Op de zijkant is on the side."
+        self.save("zinnen")
+        code, out = self.validate()
+        self.assertEqual(code, 1, out)
+        self.assertIn("scenario", out)
+        self.assertIn("text 'Op de zijkant is on the side.'", out)
+
+    def test_lesson_wrappers_with_sheet_text_pass(self):
+        page = self.files["dieren"]["lesson"]["pages"][0]
+        page["tip"] = "Op het blad staat: cat = kat."
+        page["text"] = "Dit staat op het blad bij 'Dieren'. Leer eerst het Engels, dan het Nederlands."
+        self.save("dieren")
+        self.assertEqual(self.validate()[0], 0)
+
+    def test_lesson_page_may_not_have_other_text_fields(self):
+        self.files["dieren"]["lesson"]["pages"][0]["story"] = "Er was eens een kat."
+        self.save("dieren")
+        code, out = self.validate()
+        self.assertEqual(code, 1, out)
+        self.assertIn("'story' is not allowed", out)
+
+    def test_explain_wrapper_lists_are_explicit(self):
+        v = ms.load_validator()
+        self.assertIn("Op het blad staat: {L}", v.LESSON_WRAPPERS)
+        self.assertEqual((v.LEAD_GAP, v.LEAD_FIX, v.LEAD_NONE), ("Het ontbrekende woord is ", "Het goede woord is ", "In deze zin staat geen fout."))
 
 
 class IdTest(Base):
@@ -287,6 +373,16 @@ class ErrorTest(Base):
 
     def test_find_error_sentence_not_on_sheet(self):
         self.bad("f: The *hors* runs fast. | horse | Het paard rent snel.", "not sheet text")
+
+    def test_free_explain_text_is_refused(self):
+        self.bad("g: It’s a ... . | Het is een kat. | cat / dog | Een cat is een kat.", "no explain text")
+
+    def test_lesson_text_not_a_wrapper_is_refused(self):
+        path = self.dir / "OEFEN.txt"
+        path.write_text(path.read_text(encoding="utf-8").replace("tip: Zeg de woorden hardop. Dat helpt.", "tip: Een cat is een kat."), encoding="utf-8")
+        with self.assertRaises(ms.SheetError) as cm:
+            self.run_gen()
+        self.assertIn("fixed lesson sentences", str(cm.exception))
 
     def test_cli_exit_code(self):
         path = self.dir / "OEFEN.txt"

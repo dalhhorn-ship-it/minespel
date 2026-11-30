@@ -8,6 +8,7 @@ Written so kids can read it too.
 
 * The English lessons now only ask what is on the school sheet. Every word, phrase and sentence in a question comes from the sheet, and so do the wrong answers. The questions that made up new sentences and little stories are gone, and the clock lesson only uses the four times from the sheet.
 * There are new questions for H.A.P.P.Y, Runaway and Beautiful People, made only from the sheet words and phrases.
+* The answer feedback and the lesson texts in the English lessons also use only the sheet. Each feedback says what is on the sheet, and made up tips and little stories are gone.
 
 ## 0.17.0
 

@@ -10,29 +10,29 @@
       {
         "title": "Een heel uur",
         "skill": "klok-heel-uur",
-        "text": "Is het precies een heel uur? Zeg dan het getal en o'clock.",
+        "text": "Dit staat op het blad. Leer het Engels en het Nederlands bij elkaar.",
         "examples": [
           {
             "good": "11:00 = eleven o'clock"
           }
         ],
-        "tip": "O'clock zeg je alleen bij een heel uur."
+        "tip": "Op het blad staat: 11:00 = eleven o’clock."
       },
       {
         "title": "Half",
         "skill": "klok-half",
-        "text": "Bij half zeg je half past en het uur dat net voorbij is. Past betekent over. Let op: in het Nederlands tel je naar het volgende uur.",
+        "text": "Dit staat op het blad. Leer het Engels en het Nederlands bij elkaar.",
         "examples": [
           {
             "good": "11:30 = half past eleven"
           }
         ],
-        "tip": "Half past: je kijkt naar het uur dat al geweest is."
+        "tip": "Op het blad staat: 11:30 = half past eleven."
       },
       {
         "title": "Kwart over en kwart voor",
         "skill": "klok-kwart",
-        "text": "Kwart over is a quarter past. Kwart voor is a quarter to.",
+        "text": "Dit staat op het blad. Leer het Engels en het Nederlands bij elkaar.",
         "examples": [
           {
             "good": "11:15 = a quarter past eleven"
@@ -41,7 +41,7 @@
             "good": "11:45 = a quarter to twelve"
           }
         ],
-        "tip": "Past = over, to = voor. Net als in het Nederlands."
+        "tip": "Op het blad staat: 11:15 = a quarter past eleven."
       }
     ]
   },
@@ -99,7 +99,7 @@
       "answer": [
         "11:00"
       ],
-      "explain": "Op het blad staat: 11:00 = eleven o’clock."
+      "explain": "Op het blad staat: 11:00 = eleven o’clock. Let op elke letter."
     },
     {
       "id": "rw-kl-024",
@@ -152,7 +152,7 @@
       "answer": [
         "11:30"
       ],
-      "explain": "Op het blad staat: 11:30 = half past eleven."
+      "explain": "Op het blad staat: 11:30 = half past eleven. Let op elke letter."
     },
     {
       "id": "rw-kl-028",
@@ -205,7 +205,7 @@
       "answer": [
         "11:15"
       ],
-      "explain": "Op het blad staat: 11:15 = a quarter past eleven."
+      "explain": "Op het blad staat: 11:15 = a quarter past eleven. Let op elke letter."
     },
     {
       "id": "rw-kl-032",
@@ -258,7 +258,7 @@
       "answer": [
         "11:45"
       ],
-      "explain": "Op het blad staat: 11:45 = a quarter to twelve."
+      "explain": "Op het blad staat: 11:45 = a quarter to twelve. Let op elke letter."
     },
     {
       "id": "rw-kl-036",

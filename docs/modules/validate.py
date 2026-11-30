@@ -4,7 +4,8 @@
 Usage: python3 docs/modules/validate.py docs/modules/<module-id>
 A folder with a BRON.md is a sheet module: in every topic every text a kid sees as
 content must be a line side of BRON.md, prompts may only be the fixed wrappers
-(decisions 127 and 153). A `blad` topic needs BRON.md.
+(decisions 127 and 153). Item explains and lesson text, tip and scenario are fixed
+wrappers around BRON.md text too (decision 154). A `blad` topic needs BRON.md.
 Prints every problem found and exits with 1 if there are any.
 """
 import json
@@ -142,8 +143,8 @@ def check_lesson(where, lesson):
 
 # Decisions 127 and 153: a sheet module (a folder with BRON.md) keeps the sheet's
 # text in BRON.md, and every English or Dutch text a kid sees as content, in every
-# topic, must be a line side of BRON.md. Only fixed prompt wrappers and free teacher
-# text (explain, lesson text, tip, title) may be anything else.
+# topic, must be a line side of BRON.md. Only fixed prompt wrappers, the fixed explain
+# and lesson wrappers (decision 154) and titles may be anything else.
 SHEET_TOPIC = "blad"
 
 # The only prompt texts a sheet module may use. {X} is a quoted sheet text, in single
@@ -165,6 +166,35 @@ PROMPT_WRAPPERS = [
 ]
 MEANING = " Het betekent: "
 
+# Decision 154: item explains are only these fixed wrappers around BRON.md text.
+#   [lead] "Op het blad staat: <A> = <B>" [" Let op elke letter."]
+# The lead is "Het ontbrekende woord is <word>." for a gap item (the word is the answer),
+# "Het goede woord is <word>." for a find-error item with a mistake (the correction) and
+# "In deze zin staat geen fout." for one without. <A> = <B> is one BRON.md line, as written
+# there, with a full stop added when the line has no end mark. The tail is for typed items.
+LEAD_GAP = "Het ontbrekende woord is "
+LEAD_FIX = "Het goede woord is "
+LEAD_NONE = "In deze zin staat geen fout."
+EXPLAIN_LINE = "Op het blad staat: "
+EXPLAIN_TAIL = " Let op elke letter."
+
+# Decision 154: lesson text, tip and scenario are only these fixed sentences. {H} is a
+# `## ` heading of BRON.md, {L} is a BRON.md line "A = B" (end mark as in explains).
+LESSON_WRAPPERS = [
+    "Dit staat op het blad. Leer de woorden en zinnen precies zoals ze hier staan: eerst het Engels, dan het Nederlands. In deze toets komt alleen wat op het blad staat.",
+    "Dit staat op het blad bij '{H}'. Leer eerst het Engels, dan het Nederlands.",
+    "Dit staat op het blad. Kijk naar het Engels en zeg wat het Nederlands is.",
+    "Dit staat op het blad. Leer het Engels en het Nederlands bij elkaar.",
+    "Nu andersom. Je ziet het Nederlands en schrijft het Engels, precies zoals op het blad.",
+    "Kijk goed naar de letters. Schrijf elk woord precies zoals op het blad.",
+    "Er mist een woord. Ken je de hele zin van het blad? Dan weet je welk woord er mist.",
+    "Dek het Nederlands af en zeg wat het Engels betekent. Dan andersom.",
+    "Zeg de woorden hardop. Dat helpt.",
+    "Op het blad staat: {L}",
+]
+LESSON_PROSE = ("text", "tip", "scenario")
+LESSON_PAGE_KEYS = {"title", "text", "tip", "scenario", "examples", "skill"}
+
 
 def wrapper_regexes():
     out = []
@@ -183,6 +213,14 @@ def sheet_norm(text):
     return t[:1].lower() + t[1:]
 
 
+def sheet_headings(folder):
+    return [line[3:].strip() for line in (folder / "BRON.md").read_text(encoding="utf-8").splitlines() if line.startswith("## ")]
+
+
+def end_mark(text):
+    return text if text[-1:] in ".!?" else text + "."
+
+
 def sheet_lines(folder):
     """[(english, dutch)] from every '- English = Nederlands' line in BRON.md."""
     out = []
@@ -196,6 +234,7 @@ def sheet_lines(folder):
 class Sheet:
     def __init__(self, folder):
         self.lines = sheet_lines(folder)
+        self.headings = sheet_headings(folder)
         self.sides = {}  # normalised side -> set of normalised partner sides
         text = []
         for a, b in self.lines:
@@ -209,6 +248,25 @@ class Sheet:
 
     def partners(self, t):
         return self.sides.get(sheet_norm(t), set())
+
+    def find_line(self, subject, other=None):
+        """The first BRON.md line that has `subject` as a side (and `other` as the other side)."""
+        n = sheet_norm(subject)
+        for a, b in self.lines:
+            for x, y in ((a, b), (b, a)):
+                if sheet_norm(x) == n and (other is None or sheet_norm(y) == sheet_norm(other)):
+                    return (a, b)
+        return None
+
+    def line_text(self, line):
+        """The text after 'Op het blad staat: ' for a line: 'A = B' plus a full stop if needed."""
+        return end_mark(f"{line[0]} = {line[1]}")
+
+    def line_of_text(self, text):
+        for line in self.lines:
+            if self.line_text(line) == text:
+                return line
+        return None
 
     def has_fragment(self, t):
         """A gap option: a line side, or whole words inside a line side."""
@@ -245,6 +303,155 @@ def shown_sentence(it):
             w[a] = it["correction"]
         return " ".join(w)
     return None
+
+
+def item_parts(sheet, it):
+    """(kind, subject, other, word) of an item: kind is gap, fix, none or pair. subject is the
+    sheet text the item is about, other the text it is asked from (pair items), word the
+    answer word of a gap or the correction of a find-error."""
+    t = it.get("type")
+    sentence = shown_sentence(it)
+    if sentence is not None and "..." in sentence and sentence.count("...") == 1:
+        ans = None
+        if t == "choice" and isinstance(it.get("options"), list) and isinstance(it.get("answer"), int) \
+                and 0 <= it["answer"] < len(it["options"]):
+            ans = it["options"][it["answer"]]
+        elif t == "type" and isinstance(it.get("answer"), list) and it["answer"]:
+            ans = it["answer"][0]
+        if isinstance(ans, str):
+            return "gap", gap_fill_ok(sheet, sentence, ans) or fill_gap(sentence, ans), None, ans
+        return "gap", None, None, None
+    if t == "find-error":
+        if it.get("answer") == -1:
+            return "none", sentence, None, None
+        c = it.get("correction")
+        return "fix", sentence, None, c if isinstance(c, str) else None
+    quoted = None
+    prompt = it.get("prompt") if is_text(it.get("prompt")) else ""
+    for r in WRAPPER_RES:
+        m = r.match(prompt.split(MEANING, 1)[0])
+        if m and m.groups():
+            quoted = m.group(1)
+            break
+    if sentence is not None:
+        return "pair", sentence, quoted, None
+    ans = None
+    if t == "choice" and isinstance(it.get("options"), list) and isinstance(it.get("answer"), int) \
+            and 0 <= it["answer"] < len(it["options"]):
+        ans = it["options"][it["answer"]]
+    elif t == "type" and isinstance(it.get("answer"), list) and it["answer"]:
+        ans = it["answer"][0]
+    return "pair", ans if isinstance(ans, str) else None, quoted, None
+
+
+def build_explain(sheet, it):
+    """The explain for an item, made only of the fixed wrappers and one BRON.md line.
+    Returns None when the item is not about a BRON.md line."""
+    kind, subject, other, word = item_parts(sheet, it)
+    if subject is None:
+        return None
+    line = sheet.find_line(subject, other) or sheet.find_line(subject)
+    if line is None:
+        return None
+    lead = ""
+    if kind == "gap" and word:
+        lead = f"{LEAD_GAP}{word}. "
+    elif kind == "fix" and word:
+        lead = f"{LEAD_FIX}{word.rstrip('.!?')}. "
+    elif kind == "none":
+        lead = LEAD_NONE + " "
+    elif kind in ("gap", "fix"):
+        return None
+    tail = EXPLAIN_TAIL if it.get("type") == "type" and kind == "pair" else ""
+    return f"{lead}{EXPLAIN_LINE}{sheet.line_text(line)}{tail}"
+
+
+def check_sheet_explain(sheet, it):
+    """Problems with the explain of one item (decision 154)."""
+    e = it.get("explain")
+    if not is_text(e):
+        return []
+    rest = " ".join(e.split())
+    kind, subject, other, word = item_parts(sheet, it)
+    bad = lambda why: [f"explain {e!r} {why}"]  # noqa: E731
+    lead = None
+    if rest.startswith(LEAD_NONE):
+        lead, rest = ("none", None), rest[len(LEAD_NONE):].lstrip()
+    else:
+        for p, k in ((LEAD_GAP, "gap"), (LEAD_FIX, "fix")):
+            if rest.startswith(p):
+                body = rest[len(p):]
+                i = body.find(". " + EXPLAIN_LINE)
+                if i >= 0:
+                    lead, rest = (k, body[:i]), body[i + 2:]
+                elif body.endswith(".") and EXPLAIN_LINE not in body:
+                    lead, rest = (k, body[:-1]), ""
+                else:
+                    return bad("is not a fixed explain wrapper (see EXPLAIN in validate.py)")
+                break
+    if lead is not None:
+        if lead[0] != kind:
+            return bad(f"has the wrong lead for this item (a {kind} item)")
+        if lead[1] is not None:
+            w = lead[1]
+            if not sheet.has_fragment(w):
+                return bad(f"names {w!r}, which is not text from BRON.md")
+            want = None
+            if kind == "gap":
+                want = [word] if t_is(it, "choice") else [x for x in (it.get("answer") or []) if isinstance(x, str)]
+            elif kind == "fix":
+                want = [word]
+            if want is not None and sheet_norm(w) not in [sheet_norm(x) for x in want if isinstance(x, str)]:
+                return bad(f"names {w!r}, which is not the {'answer' if kind == 'gap' else 'correction'} of the item")
+    elif kind in ("gap", "fix", "none"):
+        return bad("must start with the fixed lead for this item (Het ontbrekende woord is ... / Het goede woord is ... / In deze zin staat geen fout.)")
+    if not rest.startswith(EXPLAIN_LINE):
+        return bad("must say 'Op het blad staat: <A> = <B>' with one BRON.md line")
+    r = rest[len(EXPLAIN_LINE):]
+    if r.endswith(EXPLAIN_TAIL):
+        r = r[:-len(EXPLAIN_TAIL)]
+    line = sheet.line_of_text(r)
+    if line is None:
+        return bad(f"quotes {r!r}, which is not a BRON.md line (A = B, end mark as on the sheet)")
+    if subject is not None:
+        ok = any(sheet_norm(subject) == sheet_norm(x) for x in line)
+        if not ok:
+            return bad(f"quotes the line {r!r}, which is not the line this item is about")
+    return []
+
+
+def t_is(it, t):
+    return it.get("type") == t
+
+
+def check_sheet_page(sheet, where, n, page):
+    """Problems with the prose and keys of one lesson page (decision 154)."""
+    out = []
+    for key in page:
+        if key not in LESSON_PAGE_KEYS:
+            out.append(f"{where} page {n}: field {key!r} is not allowed in a sheet module")
+    for key in LESSON_PROSE:
+        if key in page and not lesson_prose_ok(sheet, page[key]):
+            out.append(f"{where} page {n}: {key} {page[key]!r} is not one of the fixed lesson sentences (LESSON_WRAPPERS in validate.py)")
+    return out
+
+
+def lesson_prose_ok(sheet, text):
+    t = " ".join(str(text).split())
+    for w in LESSON_WRAPPERS:
+        if "{" not in w:
+            if t == w:
+                return True
+            continue
+        pre, rest = w.split("{", 1)
+        kind, post = rest.split("}", 1)
+        if t.startswith(pre) and t.endswith(post) and len(t) >= len(pre) + len(post):
+            x = t[len(pre):len(t) - len(post)]
+            if kind == "H" and x in sheet.headings:
+                return True
+            if kind == "L" and sheet.line_of_text(x) is not None:
+                return True
+    return False
 
 
 def check_sheet_item(sheet, where, it):
@@ -321,11 +528,13 @@ def check_sheet_item(sheet, where, it):
                 problems.append(f"'Het betekent: {meaning}' is not a line side of BRON.md")
             elif partner_of is not None and sheet_norm(meaning) not in sheet.partners(partner_of):
                 problems.append(f"'Het betekent: {meaning}' is not the sheet meaning of {partner_of!r}")
+    problems += check_sheet_explain(sheet, it)
     return [f"{where}: {p}" for p in problems]
 
 
 def check_sheet_lesson(sheet, where, lesson):
     for n, page in enumerate((lesson or {}).get("pages") or []):
+        errors.extend(check_sheet_page(sheet, where, n, page))
         for ex in page.get("examples") or []:
             for key in ("good", "bad"):
                 if key not in ex:

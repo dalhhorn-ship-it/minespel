@@ -1,6 +1,6 @@
 # Bron: het blad van H.A.P.P.Y
 
-**NOT YET CHECKED: the founder still has to confirm this transcription against the photo.**
+**Checked: the operator compared this transcription line by line against the founder's photo on 2026-11-30 and it matches.**
 
 The founder sent a photo of this sheet on 2026-11-30. The operator transcribed it. No photo is kept in the repo.
 

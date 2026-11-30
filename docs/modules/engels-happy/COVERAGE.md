@@ -2,7 +2,7 @@
 
 Source: a photo of an English school sheet from the founder on 2026-11-30 (Jessie J "H.A.P.P.Y", song 5, lesson 2, "Words and phrases"). The sheet has two parts: Words to know and Phrases. No photo is kept in the repo.
 
-The exact sheet text is in `BRON.md`, the single source for every sheet word, phrase and meaning here (decision 127). It is not yet confirmed by the founder.
+The exact sheet text is in `BRON.md`, the single source for every sheet word, phrase and meaning here (decision 127). The operator checked it line by line against the founder's photo on 2026-11-30 and it matches.
 
 Sheet text only (decision 153, founder 2026-11-30: only the sentences of the sheet, no new material): every option, distractor, typed answer, gap sentence, find-error sentence and lesson example in every topic is a line side of `BRON.md`, prompts are the fixed wrappers, and `validate.py` fails the module otherwise. Invented sentences and all situation questions were removed on 2026-11-30 (ids are never reused); a gap is a word left out of a sheet phrase and a find-error is a sheet phrase with one word misspelled.
 

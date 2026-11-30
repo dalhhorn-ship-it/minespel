@@ -10,7 +10,7 @@
       {
         "title": "Wat betekent het Engelse woord?",
         "skill": "woord-betekenis",
-        "text": "Dit zijn de woorden van het liedje H.A.P.P.Y. Ze gaan over auto's en vrachtwagens: wat voor auto het is en hoe hij eruitziet. Leer ze in paren: eerst Engels, dan Nederlands.",
+        "text": "Dit staat op het blad. Kijk naar het Engels en zeg wat het Nederlands is.",
         "examples": [
           {
             "good": "truck = vrachtwagen"
@@ -25,12 +25,12 @@
             "good": "passenger = passagier"
           }
         ],
-        "tip": "Bumper en ladder zijn in het Engels en het Nederlands hetzelfde woord."
+        "tip": "Op het blad staat: truck = vrachtwagen."
       },
       {
         "title": "Van Nederlands naar Engels",
         "skill": "woord-engels",
-        "text": "Nu andersom. Je denkt aan het Nederlandse woord en zoekt het Engelse. Zeg het woord hardop, dat helpt.",
+        "text": "Nu andersom. Je ziet het Nederlands en schrijft het Engels, precies zoals op het blad.",
         "examples": [
           {
             "good": "zijkant = side"
@@ -42,18 +42,18 @@
             "good": "bestelbus = van"
           }
         ],
-        "tip": "Een van is klein, een truck is groot."
+        "tip": "Op het blad staat: side = zijkant."
       },
       {
         "title": "Schrijf het woord goed",
         "skill": "woord-spellen",
-        "text": "Sommige woorden schrijf je anders dan je ze zegt. Kijk goed naar de letters.",
+        "text": "Kijk goed naar de letters. Schrijf elk woord precies zoals op het blad.",
         "examples": [
           {
             "good": "passenger"
           }
         ],
-        "tip": "Number plate en electric car zijn twee woorden."
+        "tip": "Op het blad staat: passenger = passagier."
       }
     ]
   },
@@ -71,7 +71,7 @@
         "passagier"
       ],
       "answer": 1,
-      "explain": "Truck betekent vrachtwagen. Een truck is groot en vervoert veel spullen."
+      "explain": "Op het blad staat: truck = vrachtwagen."
     },
     {
       "id": "hp-wo-002",
@@ -86,7 +86,7 @@
         "dak"
       ],
       "answer": 2,
-      "explain": "Van betekent bestelbus. Een van is kleiner dan een truck."
+      "explain": "Op het blad staat: van = bestelbus."
     },
     {
       "id": "hp-wo-003",
@@ -101,7 +101,7 @@
         "ruimte"
       ],
       "answer": 0,
-      "explain": "Roof betekent dak. Het dak zit bovenop."
+      "explain": "Op het blad staat: roof = dak."
     },
     {
       "id": "hp-wo-004",
@@ -116,7 +116,7 @@
         "passagier"
       ],
       "answer": 1,
-      "explain": "Number plate betekent nummerbord: number is nummer, plate is plaat of bord."
+      "explain": "Op het blad staat: number plate = nummerbord."
     },
     {
       "id": "hp-wo-005",
@@ -131,7 +131,7 @@
         "dak"
       ],
       "answer": 0,
-      "explain": "Passenger betekent passagier: iemand die meerijdt."
+      "explain": "Op het blad staat: passenger = passagier."
     },
     {
       "id": "hp-wo-006",
@@ -146,7 +146,7 @@
         "ladder"
       ],
       "answer": 2,
-      "explain": "Space betekent ruimte."
+      "explain": "Op het blad staat: space = ruimte."
     },
     {
       "id": "hp-wo-007",
@@ -161,7 +161,7 @@
         "van"
       ],
       "answer": 1,
-      "explain": "Ramen is windows. Eén raam is een window, meer ramen zijn windows."
+      "explain": "Op het blad staat: windows = ramen."
     },
     {
       "id": "hp-wo-008",
@@ -176,7 +176,7 @@
         "bumper"
       ],
       "answer": 0,
-      "explain": "Zijkant is side."
+      "explain": "Op het blad staat: side = zijkant."
     },
     {
       "id": "hp-wo-009",
@@ -191,7 +191,7 @@
         "passenger"
       ],
       "answer": 2,
-      "explain": "Elektrische auto is electric car. Electric lijkt op elektrisch, car is auto."
+      "explain": "Op het blad staat: electric car = elektrische auto."
     },
     {
       "id": "hp-wo-010",
@@ -203,7 +203,7 @@
         "dak",
         "Dak"
       ],
-      "explain": "Roof betekent dak."
+      "explain": "Op het blad staat: roof = dak. Let op elke letter."
     },
     {
       "id": "hp-wo-011",
@@ -215,7 +215,7 @@
         "ladder",
         "Ladder"
       ],
-      "explain": "Ladder betekent ladder. In het Engels en het Nederlands is het hetzelfde woord."
+      "explain": "Op het blad staat: ladder = ladder. Let op elke letter."
     },
     {
       "id": "hp-wo-012",
@@ -227,7 +227,7 @@
         "ramen",
         "Ramen"
       ],
-      "explain": "Windows betekent ramen."
+      "explain": "Op het blad staat: windows = ramen. Let op elke letter."
     },
     {
       "id": "hp-wo-019",
@@ -239,7 +239,7 @@
         "truck",
         "Truck"
       ],
-      "explain": "Vrachtwagen is truck. Aan het eind staat ck."
+      "explain": "Op het blad staat: truck = vrachtwagen. Let op elke letter."
     },
     {
       "id": "hp-wo-020",
@@ -251,7 +251,7 @@
         "passenger",
         "Passenger"
       ],
-      "explain": "Passagier is passenger. In het Engels schrijf je e-n-g-e-r aan het eind."
+      "explain": "Op het blad staat: passenger = passagier. Let op elke letter."
     },
     {
       "id": "hp-wo-021",
@@ -263,7 +263,7 @@
         "number plate",
         "Number plate"
       ],
-      "explain": "Nummerbord is number plate: twee woorden, number en plate."
+      "explain": "Op het blad staat: number plate = nummerbord. Let op elke letter."
     },
     {
       "id": "hp-wo-022",
@@ -275,7 +275,7 @@
         "windows",
         "Windows"
       ],
-      "explain": "Ramen is windows: window met een s erachter."
+      "explain": "Op het blad staat: windows = ramen. Let op elke letter."
     },
     {
       "id": "hp-wo-027",

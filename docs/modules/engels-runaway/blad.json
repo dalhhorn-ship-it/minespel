@@ -114,7 +114,7 @@
         "time"
       ],
       "answer": 0,
-      "explain": "Op het blad staat: vliegtuig = plane."
+      "explain": "Op het blad staat: plane = vliegtuig."
     },
     {
       "id": "rw-bl-003",
@@ -126,7 +126,7 @@
         "plane",
         "Plane"
       ],
-      "explain": "Op het blad staat: vliegtuig = plane. Let op elke letter."
+      "explain": "Op het blad staat: plane = vliegtuig. Let op elke letter."
     },
     {
       "id": "rw-bl-004",
@@ -156,7 +156,7 @@
         "bike"
       ],
       "answer": 1,
-      "explain": "Op het blad staat: boot = boat."
+      "explain": "Op het blad staat: boat = boot."
     },
     {
       "id": "rw-bl-006",
@@ -168,7 +168,7 @@
         "boat",
         "Boat"
       ],
-      "explain": "Op het blad staat: boot = boat. Let op elke letter."
+      "explain": "Op het blad staat: boat = boot. Let op elke letter."
     },
     {
       "id": "rw-bl-007",
@@ -198,7 +198,7 @@
         "train"
       ],
       "answer": 2,
-      "explain": "Op het blad staat: oplader = charger."
+      "explain": "Op het blad staat: charger = oplader."
     },
     {
       "id": "rw-bl-009",
@@ -210,7 +210,7 @@
         "charger",
         "Charger"
       ],
-      "explain": "Op het blad staat: oplader = charger. Let op elke letter."
+      "explain": "Op het blad staat: charger = oplader. Let op elke letter."
     },
     {
       "id": "rw-bl-010",
@@ -240,7 +240,7 @@
         "time"
       ],
       "answer": 3,
-      "explain": "Op het blad staat: tijd = time."
+      "explain": "Op het blad staat: time = tijd."
     },
     {
       "id": "rw-bl-012",
@@ -252,7 +252,7 @@
         "time",
         "Time"
       ],
-      "explain": "Op het blad staat: tijd = time. Let op elke letter."
+      "explain": "Op het blad staat: time = tijd. Let op elke letter."
     },
     {
       "id": "rw-bl-013",
@@ -282,7 +282,7 @@
         "bus"
       ],
       "answer": 0,
-      "explain": "Op het blad staat: fiets = bike."
+      "explain": "Op het blad staat: bike = fiets."
     },
     {
       "id": "rw-bl-015",
@@ -294,7 +294,7 @@
         "bike",
         "Bike"
       ],
-      "explain": "Op het blad staat: fiets = bike. Let op elke letter."
+      "explain": "Op het blad staat: bike = fiets. Let op elke letter."
     },
     {
       "id": "rw-bl-016",
@@ -324,7 +324,7 @@
         "station"
       ],
       "answer": 1,
-      "explain": "Op het blad staat: trein = train."
+      "explain": "Op het blad staat: train = trein."
     },
     {
       "id": "rw-bl-018",
@@ -336,7 +336,7 @@
         "train",
         "Train"
       ],
-      "explain": "Op het blad staat: trein = train. Let op elke letter."
+      "explain": "Op het blad staat: train = trein. Let op elke letter."
     },
     {
       "id": "rw-bl-019",
@@ -366,7 +366,7 @@
         "toothbrush"
       ],
       "answer": 2,
-      "explain": "Op het blad staat: motor = motorbike."
+      "explain": "Op het blad staat: motorbike = motor."
     },
     {
       "id": "rw-bl-021",
@@ -378,7 +378,7 @@
         "motorbike",
         "Motorbike"
       ],
-      "explain": "Op het blad staat: motor = motorbike. Let op elke letter."
+      "explain": "Op het blad staat: motorbike = motor. Let op elke letter."
     },
     {
       "id": "rw-bl-022",
@@ -492,7 +492,7 @@
         "plane"
       ],
       "answer": 1,
-      "explain": "Op het blad staat: tandenborstel = toothbrush."
+      "explain": "Op het blad staat: toothbrush = tandenborstel."
     },
     {
       "id": "rw-bl-030",
@@ -504,7 +504,7 @@
         "toothbrush",
         "Toothbrush"
       ],
-      "explain": "Op het blad staat: tandenborstel = toothbrush. Let op elke letter."
+      "explain": "Op het blad staat: toothbrush = tandenborstel. Let op elke letter."
     },
     {
       "id": "rw-bl-031",
@@ -534,7 +534,7 @@
         "boat"
       ],
       "answer": 2,
-      "explain": "Op het blad staat: ondergoed = underwear."
+      "explain": "Op het blad staat: underwear = ondergoed."
     },
     {
       "id": "rw-bl-033",
@@ -546,7 +546,7 @@
         "underwear",
         "Underwear"
       ],
-      "explain": "Op het blad staat: ondergoed = underwear. Let op elke letter."
+      "explain": "Op het blad staat: underwear = ondergoed. Let op elke letter."
     },
     {
       "id": "rw-bl-034",
@@ -576,7 +576,7 @@
         "socks"
       ],
       "answer": 3,
-      "explain": "Op het blad staat: sokken = socks."
+      "explain": "Op het blad staat: socks = sokken."
     },
     {
       "id": "rw-bl-036",
@@ -588,7 +588,7 @@
         "socks",
         "Socks"
       ],
-      "explain": "Op het blad staat: sokken = socks. Let op elke letter."
+      "explain": "Op het blad staat: socks = sokken. Let op elke letter."
     },
     {
       "id": "rw-bl-037",
@@ -618,7 +618,7 @@
         "From which platform?"
       ],
       "answer": 0,
-      "explain": "Op het blad staat: Sorry. = Excuse me."
+      "explain": "Op het blad staat: Excuse me. = Sorry."
     },
     {
       "id": "rw-bl-039",
@@ -632,7 +632,7 @@
         "Excuse me",
         "excuse me"
       ],
-      "explain": "Op het blad staat: Sorry. = Excuse me. Let op elke letter."
+      "explain": "Op het blad staat: Excuse me. = Sorry. Let op elke letter."
     },
     {
       "id": "rw-bl-040",
@@ -662,7 +662,7 @@
         "It leaves from platform 10."
       ],
       "answer": 1,
-      "explain": "Op het blad staat: Wanneer vertrekt de trein naar Oxford? = When does the train to Oxford leave?"
+      "explain": "Op het blad staat: When does the train to Oxford leave? = Wanneer vertrekt de trein naar Oxford?"
     },
     {
       "id": "rw-bl-042",
@@ -676,7 +676,7 @@
         "When does the train to Oxford leave",
         "when does the train to Oxford leave"
       ],
-      "explain": "Op het blad staat: Wanneer vertrekt de trein naar Oxford? = When does the train to Oxford leave? Let op elke letter."
+      "explain": "Op het blad staat: When does the train to Oxford leave? = Wanneer vertrekt de trein naar Oxford? Let op elke letter."
     },
     {
       "id": "rw-bl-043",
@@ -706,7 +706,7 @@
         "Thank you."
       ],
       "answer": 2,
-      "explain": "Op het blad staat: De trein vertrekt om twaalf uur. = The train leaves at twelve o’clock."
+      "explain": "Op het blad staat: The train leaves at twelve o’clock. = De trein vertrekt om twaalf uur."
     },
     {
       "id": "rw-bl-045",
@@ -724,7 +724,7 @@
         "the train leaves at twelve o’clock",
         "the train leaves at twelve o'clock"
       ],
-      "explain": "Op het blad staat: De trein vertrekt om twaalf uur. = The train leaves at twelve o’clock. Let op elke letter."
+      "explain": "Op het blad staat: The train leaves at twelve o’clock. = De trein vertrekt om twaalf uur. Let op elke letter."
     },
     {
       "id": "rw-bl-046",
@@ -754,7 +754,7 @@
         "From which platform?"
       ],
       "answer": 3,
-      "explain": "Op het blad staat: Van welk perron? = From which platform?"
+      "explain": "Op het blad staat: From which platform? = Van welk perron?"
     },
     {
       "id": "rw-bl-048",
@@ -768,7 +768,7 @@
         "From which platform",
         "from which platform"
       ],
-      "explain": "Op het blad staat: Van welk perron? = From which platform? Let op elke letter."
+      "explain": "Op het blad staat: From which platform? = Van welk perron? Let op elke letter."
     },
     {
       "id": "rw-bl-049",
@@ -798,7 +798,7 @@
         "Excuse me."
       ],
       "answer": 0,
-      "explain": "Op het blad staat: Hij vertrekt van perron 10. = It leaves from platform 10."
+      "explain": "Op het blad staat: It leaves from platform 10. = Hij vertrekt van perron 10."
     },
     {
       "id": "rw-bl-051",
@@ -812,7 +812,7 @@
         "It leaves from platform 10",
         "it leaves from platform 10"
       ],
-      "explain": "Op het blad staat: Hij vertrekt van perron 10. = It leaves from platform 10. Let op elke letter."
+      "explain": "Op het blad staat: It leaves from platform 10. = Hij vertrekt van perron 10. Let op elke letter."
     },
     {
       "id": "rw-bl-052",
@@ -842,7 +842,7 @@
         "When does the train to Oxford leave?"
       ],
       "answer": 1,
-      "explain": "Op het blad staat: Dankjewel. = Thank you."
+      "explain": "Op het blad staat: Thank you. = Dankjewel."
     },
     {
       "id": "rw-bl-054",
@@ -856,7 +856,7 @@
         "Thank you",
         "thank you"
       ],
-      "explain": "Op het blad staat: Dankjewel. = Thank you. Let op elke letter."
+      "explain": "Op het blad staat: Thank you. = Dankjewel. Let op elke letter."
     },
     {
       "id": "rw-bl-055",
@@ -886,7 +886,7 @@
         "The train leaves at twelve o’clock."
       ],
       "answer": 2,
-      "explain": "Op het blad staat: Graag gedaan. = You’re welcome."
+      "explain": "Op het blad staat: You’re welcome. = Graag gedaan."
     },
     {
       "id": "rw-bl-057",
@@ -904,7 +904,7 @@
         "you’re welcome",
         "you're welcome"
       ],
-      "explain": "Op het blad staat: Graag gedaan. = You’re welcome. Let op elke letter."
+      "explain": "Op het blad staat: You’re welcome. = Graag gedaan. Let op elke letter."
     },
     {
       "id": "rw-bl-058",
@@ -934,7 +934,7 @@
         "11:45"
       ],
       "answer": 0,
-      "explain": "Op het blad staat: eleven o’clock = 11:00."
+      "explain": "Op het blad staat: 11:00 = eleven o’clock."
     },
     {
       "id": "rw-bl-060",
@@ -948,7 +948,7 @@
         "Eleven o’clock",
         "Eleven o'clock"
       ],
-      "explain": "Op het blad staat: 11:00 = eleven o’clock."
+      "explain": "Op het blad staat: 11:00 = eleven o’clock. Let op elke letter."
     },
     {
       "id": "rw-bl-061",
@@ -978,7 +978,7 @@
         "11:00"
       ],
       "answer": 1,
-      "explain": "Op het blad staat: a quarter past eleven = 11:15."
+      "explain": "Op het blad staat: 11:15 = a quarter past eleven."
     },
     {
       "id": "rw-bl-063",
@@ -990,7 +990,7 @@
         "a quarter past eleven",
         "A quarter past eleven"
       ],
-      "explain": "Op het blad staat: 11:15 = a quarter past eleven."
+      "explain": "Op het blad staat: 11:15 = a quarter past eleven. Let op elke letter."
     },
     {
       "id": "rw-bl-064",
@@ -1020,7 +1020,7 @@
         "11:15"
       ],
       "answer": 2,
-      "explain": "Op het blad staat: half past eleven = 11:30."
+      "explain": "Op het blad staat: 11:30 = half past eleven."
     },
     {
       "id": "rw-bl-066",
@@ -1032,7 +1032,7 @@
         "half past eleven",
         "Half past eleven"
       ],
-      "explain": "Op het blad staat: 11:30 = half past eleven."
+      "explain": "Op het blad staat: 11:30 = half past eleven. Let op elke letter."
     },
     {
       "id": "rw-bl-067",
@@ -1062,7 +1062,7 @@
         "11:45"
       ],
       "answer": 3,
-      "explain": "Op het blad staat: a quarter to twelve = 11:45."
+      "explain": "Op het blad staat: 11:45 = a quarter to twelve."
     },
     {
       "id": "rw-bl-069",
@@ -1074,7 +1074,7 @@
         "a quarter to twelve",
         "A quarter to twelve"
       ],
-      "explain": "Op het blad staat: 11:45 = a quarter to twelve."
+      "explain": "Op het blad staat: 11:45 = a quarter to twelve. Let op elke letter."
     }
   ]
 }

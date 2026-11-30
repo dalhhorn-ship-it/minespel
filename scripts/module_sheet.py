@@ -13,10 +13,12 @@ Output (all generated, never edit by hand): module.json, blad.json, one <topic>.
 ids.json (the lock file with every shipped item id). Re-running gives identical files.
 Stdlib only. Runs docs/modules/validate.py at the end.
 
-Hard rule (decision 153): every English or Dutch text a kid sees as content is a line side
-of BRON.md. A hand written item (g, t, f) whose sentence, options or meaning are not
-sheet text is refused with its OEFEN.txt line number. Only the fixed prompt wrappers
-listed in validate.py are used.
+Hard rule (decisions 153 and 154): every English or Dutch text a kid sees as content is a
+line side of BRON.md. A hand written item (g, t, f) whose sentence, options or meaning are
+not sheet text is refused with its OEFEN.txt line number. Prompts, explains and lesson
+text, tip and scenario are only the fixed wrappers listed in validate.py (PROMPT_WRAPPERS,
+the explain wrappers and LESSON_WRAPPERS). Explains are built from the sheet line, never
+written by hand, so a fourth field on a g or t line is refused.
 """
 import argparse
 import hashlib
@@ -224,7 +226,6 @@ class Builder:
         self.lo, self.hi = self.levels[0], self.levels[-1]
         self.by_heading = {p["heading"]: p for p in oefen_parts}
         self.all_pairs = [pair for _, pairs in bron for pair in pairs]
-        self.by_en = {norm(a): (a, b) for a, b in self.all_pairs}
 
     def new_id(self, key, tprefix):
         return self.lock.get(key, self.meta["prefix"], tprefix)
@@ -249,7 +250,7 @@ class Builder:
 
     def pair_items(self, topic, tprefix, skill, pairs, prompts, blad):
         """Automatic items: meaning choice and English choice at the low level, typed at the high level."""
-        ex = "Op het blad staat: {a} = {b}" if blad else "{a} = {b}"
+        ex = "Op het blad staat: {a} = {b}"
         items = []
 
         def add(kind, level, sk, prompt, a, b, **fields):
@@ -279,10 +280,6 @@ class Builder:
         topic, tprefix, skill = part["topic"], part["prefix"], part["skill"]
         key = f"{topic}|{kind}|{f[0]}"
 
-        def sheet_note(answer):
-            hit = self.by_en.get(norm(answer))
-            return " Op het blad staat: " + explain_end(f"{hit[0]} = {hit[1]}") if hit else ""
-
         def need(n, what):
             if len(f) < n or not all(f[:n]):
                 raise SheetError(f"{where}: a '{kind}' line needs {what}")
@@ -291,7 +288,8 @@ class Builder:
             need(3, "'sentence with ... | Dutch meaning | answer(s)'")
             if "..." not in f[0]:
                 raise SheetError(f"{where}: the sentence needs '...' where the word is missing")
-            extra = f[3] if len(f) > 3 else ""
+            if len(f) > 3 and f[3]:
+                raise SheetError(f"{where}: no explain text on a '{kind}' line (decision 154): the explain is built from the sheet line")
             if kind == "g":
                 opts = split_options(f[2])
                 if not 2 <= len(opts) <= 4 or len(set(opts)) != len(opts):
@@ -306,7 +304,6 @@ class Builder:
                 base = {"type": "type", "prompt": f"Schrijf het woord dat ontbreekt. Het betekent: {f[1]}",
                         "sentence": f[0], "answer": [v for a in answers for v in variants(a)]}
                 base["answer"] = list(dict.fromkeys(base["answer"]))
-            base["explain"] = (extra or f"Het ontbrekende woord is {right}. {f[0].replace('...', right)}") + sheet_note(right)
             sk = "invullen"
         else:
             need(1, "'sentence' with the wrong word between stars, like *blu*")
@@ -322,14 +319,18 @@ class Builder:
                 if f[1] == clean[marked[0]]:
                     raise SheetError(f"{where}: the correction is the same as the wrong word")
                 base = {"type": "find-error", "prompt": "Welk Engels woord is fout geschreven?" + meaning, "words": clean,
-                        "answer": marked[0], "correction": f[1], "explain": f"Het goede woord is {f[1]}." + sheet_note(f[1])}
+                        "answer": marked[0], "correction": f[1]}
             else:
                 base = {"type": "find-error", "prompt": "Welk Engels woord is fout geschreven?" + meaning, "words": clean,
-                        "answer": -1, "correction": None, "explain": "In deze zin staat geen fout."}
+                        "answer": -1, "correction": None}
             sk = "fout-zoeken"
         item = {"id": self.new_id(key, tprefix), "type": base.pop("type"), "level": level, "skill": f"{skill}-{sk}"}
         item.update(base)
-        if self.sheet is not None:  # decision 153: nothing the kid sees may be off the sheet
+        if self.sheet is not None:  # decisions 153 and 154: nothing the kid sees may be off the sheet
+            explain = self.validator.build_explain(self.sheet, item)
+            if explain is None:
+                raise SheetError(f"{where}: not sheet text (decision 153): no BRON.md line matches this item, so no explain can be built")
+            item["explain"] = explain
             problems = self.validator.check_sheet_item(self.sheet, "item", item)
             if problems:
                 raise SheetError(f"{where}: not sheet text (decision 153): " + "; ".join(p.split(": ", 1)[1] for p in problems))
@@ -388,6 +389,18 @@ class Builder:
         files["module"] = {"id": meta["id"], "title": meta["title"], "subject": meta["subject"], "version": 1,
                            "language": "nl", "description": meta["description"], "levels": self.levels,
                            "topics": topics, "exams": exams}
+        if self.sheet is not None:  # decision 154: lesson text, tip and scenario are fixed wrappers
+            for name, data in files.items():
+                if name == "module":
+                    continue
+                for it in data["items"]:
+                    problems = self.validator.check_sheet_item(self.sheet, f"{name} item {it['id']}", it)
+                    if problems:
+                        raise SheetError("not sheet text (decision 154): " + "; ".join(problems))
+                for n, page in enumerate(data["lesson"]["pages"]):
+                    problems = self.validator.check_sheet_page(self.sheet, name, n, page)
+                    if problems:
+                        raise SheetError("not sheet text (decision 154): " + "; ".join(problems))
         return files, summary
 
 

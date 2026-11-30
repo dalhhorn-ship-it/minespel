@@ -10,7 +10,7 @@
       {
         "title": "Wat betekent de Engelse zin?",
         "skill": "zin-betekenis",
-        "text": "Een Engelse zin vertaal je niet altijd woord voor woord. Kijk wat de hele zin wil zeggen.",
+        "text": "Dit staat op het blad. Kijk naar het Engels en zeg wat het Nederlands is.",
         "examples": [
           {
             "good": "I want to try rafting. = Ik wil raften proberen."
@@ -25,23 +25,23 @@
             "good": "You just need the courage. = Je moet alleen de moed hebben."
           }
         ],
-        "tip": "Raften is met een rubberboot over een wilde rivier varen."
+        "tip": "Op het blad staat: I want to try rafting. = Ik wil raften proberen."
       },
       {
         "title": "Van Nederlands naar Engels",
         "skill": "zin-engels",
-        "text": "Nu andersom. Let op de kleine woorden. Not maakt de zin ontkennend: niet. I'm is kort voor I am.",
+        "text": "Nu andersom. Je ziet het Nederlands en schrijft het Engels, precies zoals op het blad.",
         "examples": [
           {
             "good": "Ik weet niet zeker of ik het kan. = I'm not sure I can do it."
           }
         ],
-        "tip": "I'm = I am. De apostrof staat op de plek van de weggelaten a."
+        "tip": "Op het blad staat: I'm not sure I can do it. = Ik weet niet zeker of ik het kan."
       },
       {
         "title": "Maak de zin af",
         "skill": "zin-afmaken",
-        "text": "Er mist een woord in de zin. Ken je de hele zin uit je hoofd? Dan weet je welk woord er mist.",
+        "text": "Er mist een woord. Ken je de hele zin van het blad? Dan weet je welk woord er mist.",
         "examples": [
           {
             "good": "You are in good shape."
@@ -50,7 +50,7 @@
             "good": "I want to try rafting."
           }
         ],
-        "tip": "Zeg de zin een paar keer hardop, net als een stukje van een liedje."
+        "tip": "Op het blad staat: You are in good shape. = Je bent in goede conditie."
       }
     ]
   },
@@ -68,7 +68,7 @@
         "energie"
       ],
       "answer": 0,
-      "explain": "I want to try = ik wil proberen. Dus: ik wil raften proberen."
+      "explain": "Op het blad staat: I want to try rafting. = Ik wil raften proberen."
     },
     {
       "id": "bp-zi-002",
@@ -83,7 +83,7 @@
         "Je moet alleen de moed hebben."
       ],
       "answer": 1,
-      "explain": "Not sure = niet zeker. Ik weet niet zeker of ik het kan."
+      "explain": "Op het blad staat: I'm not sure I can do it. = Ik weet niet zeker of ik het kan."
     },
     {
       "id": "bp-zi-003",
@@ -98,7 +98,7 @@
         "Ga door!"
       ],
       "answer": 1,
-      "explain": "In good shape betekent fit en sterk: in goede conditie."
+      "explain": "Op het blad staat: You are in good shape. = Je bent in goede conditie."
     },
     {
       "id": "bp-zi-004",
@@ -113,7 +113,7 @@
         "Je moet alleen de moed hebben."
       ],
       "answer": 3,
-      "explain": "Courage is moed. Just need = alleen nodig hebben."
+      "explain": "Op het blad staat: You just need the courage. = Je moet alleen de moed hebben."
     },
     {
       "id": "bp-zi-005",
@@ -128,7 +128,7 @@
         "challenge"
       ],
       "answer": 0,
-      "explain": "Ik wil proberen = I want to try. Dus: I want to try rafting."
+      "explain": "Op het blad staat: I want to try rafting. = Ik wil raften proberen."
     },
     {
       "id": "bp-zi-006",
@@ -143,7 +143,7 @@
         "push yourself"
       ],
       "answer": 1,
-      "explain": "In goede conditie = in good shape. You are in good shape."
+      "explain": "Op het blad staat: You are in good shape. = Je bent in goede conditie."
     },
     {
       "id": "bp-zi-007",
@@ -158,7 +158,7 @@
         "I'm not sure I can do it."
       ],
       "answer": 3,
-      "explain": "Niet zeker = not sure. I'm not sure I can do it."
+      "explain": "Op het blad staat: I'm not sure I can do it. = Ik weet niet zeker of ik het kan."
     },
     {
       "id": "bp-zi-008",
@@ -175,7 +175,7 @@
       ],
       "answer": 0,
       "correction": "You",
-      "explain": "Je bent = you are. Your betekent jouw."
+      "explain": "Het goede woord is You. Op het blad staat: You are in good shape. = Je bent in goede conditie."
     },
     {
       "id": "bp-zi-013",
@@ -188,7 +188,7 @@
         "courage",
         "Courage"
       ],
-      "explain": "You just need the courage: je moet alleen de moed hebben."
+      "explain": "Het ontbrekende woord is courage. Op het blad staat: You just need the courage. = Je moet alleen de moed hebben."
     },
     {
       "id": "bp-zi-014",
@@ -201,7 +201,7 @@
         "shape",
         "Shape"
       ],
-      "explain": "You are in good shape: je bent in goede conditie."
+      "explain": "Het ontbrekende woord is shape. Op het blad staat: You are in good shape. = Je bent in goede conditie."
     },
     {
       "id": "bp-zi-015",
@@ -214,7 +214,7 @@
         "try",
         "Try"
       ],
-      "explain": "I want to try rafting: ik wil raften proberen. Try is proberen."
+      "explain": "Het ontbrekende woord is try. Op het blad staat: I want to try rafting. = Ik wil raften proberen."
     },
     {
       "id": "bp-zi-016",
@@ -227,7 +227,7 @@
         "sure",
         "Sure"
       ],
-      "explain": "I'm not sure I can do it: ik weet niet zeker of ik het kan. Sure is zeker."
+      "explain": "Het ontbrekende woord is sure. Op het blad staat: I'm not sure I can do it. = Ik weet niet zeker of ik het kan."
     },
     {
       "id": "bp-zi-017",
@@ -244,7 +244,7 @@
       ],
       "answer": 3,
       "correction": "try",
-      "explain": "Proberen is try, met een y aan het eind."
+      "explain": "Het goede woord is try. Op het blad staat: I want to try rafting. = Ik wil raften proberen."
     },
     {
       "id": "bp-zi-018",
@@ -263,7 +263,7 @@
       ],
       "answer": -1,
       "correction": null,
-      "explain": "Geen fout. I'm is kort voor I am, met een apostrof."
+      "explain": "In deze zin staat geen fout. Op het blad staat: I'm not sure I can do it. = Ik weet niet zeker of ik het kan."
     },
     {
       "id": "bp-zi-019",

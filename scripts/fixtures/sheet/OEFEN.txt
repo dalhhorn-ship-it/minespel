@@ -5,7 +5,7 @@
 @description Fixture.
 
 # Dieren = dieren | Dieren | di | dier
-tip: Een cat is een kat.
+tip: Zeg de woorden hardop. Dat helpt.
 g: It’s a ... . | Het is een kat. | cat / dog / fish
 t: It’s a ... . | Het is een kat. | cat
 f: *hors* | horse | paard

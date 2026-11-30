@@ -10,7 +10,7 @@
       {
         "title": "Iemand aanmoedigen in het Engels",
         "skill": "aanmoedigen-betekenis",
-        "text": "Met deze korte zinnen moedig je iemand aan. Je zegt ze als iemand iets moeilijks doet. Ze maken iemand blij en sterk.",
+        "text": "Dit staat op het blad. Kijk naar het Engels en zeg wat het Nederlands is.",
         "examples": [
           {
             "good": "Keep going! = Ga door!"
@@ -28,12 +28,12 @@
             "good": "Go for it! = Ga ervoor!"
           }
         ],
-        "tip": "Een ! achter de zin betekent: je roept het blij en hard."
+        "tip": "Op het blad staat: Keep going! = Ga door!"
       },
       {
         "title": "Van Nederlands naar Engels",
         "skill": "aanmoedigen-engels",
-        "text": "Nu andersom. Don't betekent niet of niet doen. Let's betekent laten we. Beide hebben een apostrof.",
+        "text": "Nu andersom. Je ziet het Nederlands en schrijft het Engels, precies zoals op het blad.",
         "examples": [
           {
             "good": "Don't stress."
@@ -42,7 +42,7 @@
             "good": "You can do it!"
           }
         ],
-        "tip": "Let's = let us: laten we."
+        "tip": "Op het blad staat: Don't stress. = Maak je niet druk."
       }
     ]
   },
@@ -60,7 +60,7 @@
         "Ik wil raften proberen."
       ],
       "answer": 0,
-      "explain": "Keep going! betekent Ga door! Je stopt niet."
+      "explain": "Op het blad staat: Keep going! = Ga door!"
     },
     {
       "id": "bp-am-002",
@@ -75,7 +75,7 @@
         "Je kunt het!"
       ],
       "answer": 3,
-      "explain": "You can do it! betekent Je kunt het! Can is kunnen."
+      "explain": "Op het blad staat: You can do it! = Je kunt het!"
     },
     {
       "id": "bp-am-003",
@@ -90,7 +90,7 @@
         "evenwicht"
       ],
       "answer": 1,
-      "explain": "Don't stress. betekent Maak je niet druk."
+      "explain": "Op het blad staat: Don't stress. = Maak je niet druk."
     },
     {
       "id": "bp-am-004",
@@ -105,7 +105,7 @@
         "Laten we doorgaan."
       ],
       "answer": 3,
-      "explain": "Let's push on. betekent Laten we doorgaan, ook als het zwaar is."
+      "explain": "Op het blad staat: Let's push on. = Laten we doorgaan."
     },
     {
       "id": "bp-am-005",
@@ -120,7 +120,7 @@
         "Je bent in goede conditie."
       ],
       "answer": 0,
-      "explain": "Go for it! betekent Ga ervoor! Doe het gewoon."
+      "explain": "Op het blad staat: Go for it! = Ga ervoor!"
     },
     {
       "id": "bp-am-006",
@@ -135,7 +135,7 @@
         "I want to try rafting."
       ],
       "answer": 2,
-      "explain": "Je kunt het! is You can do it! Can't betekent juist niet kunnen."
+      "explain": "Op het blad staat: You can do it! = Je kunt het!"
     },
     {
       "id": "bp-am-007",
@@ -150,7 +150,7 @@
         "You are in good shape."
       ],
       "answer": 2,
-      "explain": "Ga door! is Keep going!"
+      "explain": "Op het blad staat: Keep going! = Ga door!"
     },
     {
       "id": "bp-am-008",
@@ -165,7 +165,7 @@
         "balance"
       ],
       "answer": 2,
-      "explain": "Maak je niet druk. is Don't stress."
+      "explain": "Op het blad staat: Don't stress. = Maak je niet druk."
     },
     {
       "id": "bp-am-013",
@@ -179,7 +179,7 @@
         "go for it!",
         "go for it"
       ],
-      "explain": "Ga ervoor! is Go for it!"
+      "explain": "Op het blad staat: Go for it! = Ga ervoor! Let op elke letter."
     },
     {
       "id": "bp-am-014",
@@ -192,7 +192,7 @@
         "going",
         "Going"
       ],
-      "explain": "Ga door! is Keep going!"
+      "explain": "Het ontbrekende woord is going. Op het blad staat: Keep going! = Ga door!"
     },
     {
       "id": "bp-am-015",
@@ -205,7 +205,7 @@
         "do",
         "Do"
       ],
-      "explain": "Je kunt het! is You can do it!"
+      "explain": "Het ontbrekende woord is do. Op het blad staat: You can do it! = Je kunt het!"
     },
     {
       "id": "bp-am-016",
@@ -218,7 +218,7 @@
         "on",
         "On"
       ],
-      "explain": "Laten we doorgaan. is Let's push on."
+      "explain": "Het ontbrekende woord is on. Op het blad staat: Let's push on. = Laten we doorgaan."
     },
     {
       "id": "bp-am-021",
