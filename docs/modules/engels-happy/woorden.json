@@ -383,7 +383,7 @@
       "prompt": "Welk Engels woord is fout geschreven?",
       "words": [
         "number",
-        "plat"
+        "plaet"
       ],
       "answer": 1,
       "correction": "plate",

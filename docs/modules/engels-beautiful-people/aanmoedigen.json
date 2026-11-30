@@ -56,7 +56,7 @@
       "options": [
         "Ga door!",
         "energie",
-        "Laten we doorgaan.",
+        "Je bent in goede conditie.",
         "Ik wil raften proberen."
       ],
       "answer": 0,
@@ -99,7 +99,7 @@
       "skill": "aanmoedigen-betekenis",
       "prompt": "Wat betekent 'Let's push on.'",
       "options": [
-        "Ga door!",
+        "Je kunt het!",
         "evenwicht",
         "energie",
         "Laten we doorgaan."
@@ -290,7 +290,7 @@
       "prompt": "Welk Engels woord is fout geschreven?",
       "words": [
         "Keep",
-        "goin!"
+        "goeing!"
       ],
       "answer": 1,
       "correction": "going",

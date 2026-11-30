@@ -270,7 +270,7 @@ class ValidatorRuleTest(Base):
 
     def test_confusable_list_is_explicit(self):
         v = ms.load_validator()
-        for w in ("your", "you're", "wear", "where", "posh", "its", "it's"):
+        for w in ("your", "you're", "wear", "where", "posh", "its", "it's", "plat", "spel", "leafs", "goin"):
             self.assertIn(w, v.CONFUSABLE_WORDS)
 
     def test_four_dots_are_refused(self):

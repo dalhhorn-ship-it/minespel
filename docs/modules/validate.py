@@ -491,6 +491,7 @@ def lesson_prose_ok(sheet, text):
 CONFUSABLE_WORDS = {
     "your", "you're", "wear", "where", "were", "their", "there", "posh", "to", "too", "two",
     "its", "it's", "then", "than", "of", "off", "no", "know", "by", "buy",
+    "plat", "spel", "leafs", "goin",
 }
 
 
