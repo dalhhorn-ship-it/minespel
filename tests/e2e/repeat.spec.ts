@@ -1,17 +1,11 @@
 import { expect, test, type Page } from '@playwright/test';
 import { killApp, openApp, readState } from './helpers/app';
+import { REKENEN_MODULE, setSwitches } from './helpers/switches';
 
 // Release v25 Nog een keer (0.16.0): a question that ended in a teach moment comes back after the last normal
 // question of a break or of Extra oefenen. AC338 to AC348 played with real finger taps on Rekenen sums
 // (the number pad), so the right and wrong answers are known from the screen.
 // The villager card is in village-repeat.spec.ts.
-
-interface Fs {
-  existsSync(p: string): boolean;
-  readFileSync(p: string, enc: string): string;
-  readdirSync(p: string, o: { withFileTypes: true }): Array<{ name: string; isDirectory(): boolean }>;
-}
-const fs = (globalThis as unknown as { process: { getBuiltinModule(n: string): unknown } }).process.getBuiltinModule('node:fs') as Fs;
 
 interface RepeatShape {
   phase: string;
@@ -88,41 +82,7 @@ async function skipLessonIfShown(page: Page): Promise<void> {
 }
 
 async function onlyRekenen(page: Page): Promise<void> {
-  const others = [
-    ...new Set(
-      fs
-        .readdirSync('docs/modules', { withFileTypes: true })
-        .filter((d) => d.isDirectory() && fs.existsSync(`docs/modules/${d.name}/module.json`))
-        .map((d) => String((JSON.parse(fs.readFileSync(`docs/modules/${d.name}/module.json`, 'utf8')) as { subject?: string }).subject ?? '').toLowerCase())
-        .filter((id) => id && id !== 'rekenen'),
-    ),
-  ];
-  await page.evaluate(
-    (others) =>
-      new Promise<void>((resolve, reject) => {
-        const open = indexedDB.open('dino-blokwereld');
-        open.onerror = () => reject(open.error);
-        open.onsuccess = () => {
-          const db = open.result;
-          const tx = db.transaction('kv', 'readwrite');
-          const store = tx.objectStore('kv');
-          const get = store.get('switches');
-          get.onsuccess = () => {
-            const cur = (get.result ?? { modules: {} }) as { modules?: unknown; subjects?: Record<string, boolean> };
-            const subjects: Record<string, boolean> = { ...(cur.subjects ?? {}) };
-            for (const id of others) subjects[id] = false;
-            subjects.rekenen = true;
-            store.put({ ...cur, modules: cur.modules ?? {}, subjects }, 'switches');
-          };
-          tx.oncomplete = () => {
-            db.close();
-            resolve();
-          };
-          tx.onerror = () => reject(tx.error);
-        };
-      }),
-    others,
-  );
+  await setSwitches(page, { modules: [REKENEN_MODULE] });
 }
 
 async function setSettings(page: Page, patch: Record<string, unknown>): Promise<void> {

@@ -1,17 +1,12 @@
 import { expect, test, type Page } from '@playwright/test';
 import { killApp, openApp, readState } from './helpers/app';
+import { REKENEN_MODULE, setSwitches } from './helpers/switches';
 import { loginAsParent, setupPin } from './helpers/gate';
 
 // Release v9 Eerlijke punten (0.3.0) and v10 Punten voor elke ronde (0.4.0), played with real finger taps.
 // v10 replaced the day limit and the no minus rule of v9 (AC166 to AC168, AC170) with AC172 to AC176.
 // AC169 (the egg hint) still holds. AC177 (version and changelog) is checked in tests/unit.
 
-interface Fs {
-  existsSync(p: string): boolean;
-  readFileSync(p: string, enc: string): string;
-  readdirSync(p: string, o: { withFileTypes: true }): Array<{ name: string; isDirectory(): boolean }>;
-}
-const fs = (globalThis as unknown as { process: { getBuiltinModule(n: string): unknown } }).process.getBuiltinModule('node:fs') as Fs;
 
 type How = 'right' | 'retry' | 'teach';
 
@@ -118,39 +113,9 @@ async function playRound(page: Page, plan: How[]): Promise<string[]> {
   return banners;
 }
 
-/** Allow list: every subject but Rekenen is switched off, so every break asks Rekenen sums (the number pad). New subjects never leak in. */
+/** Allow list: only the Rekenen module is on (and the focus id is saved), so every break asks Rekenen sums (the number pad). New modules never leak in. */
 async function onlyRekenen(page: Page): Promise<void> {
-  // Every subject the shipped modules use, read from disk, so a new module never leaks in.
-  const others = [...new Set(fs.readdirSync('docs/modules', { withFileTypes: true })
-    .filter((d) => d.isDirectory() && fs.existsSync(`docs/modules/${d.name}/module.json`))
-    .map((d) => String((JSON.parse(fs.readFileSync(`docs/modules/${d.name}/module.json`, 'utf8')) as { subject?: string }).subject ?? '').toLowerCase())
-    .filter((id) => id && id !== 'rekenen'))];
-  await page.evaluate(
-    (others) =>
-      new Promise<void>((resolve, reject) => {
-        const open = indexedDB.open('dino-blokwereld');
-        open.onerror = () => reject(open.error);
-        open.onsuccess = () => {
-          const db = open.result;
-          const tx = db.transaction('kv', 'readwrite');
-          const store = tx.objectStore('kv');
-          const get = store.get('switches');
-          get.onsuccess = () => {
-            const cur = (get.result ?? { modules: {} }) as { modules?: unknown; subjects?: Record<string, boolean> };
-            const subjects: Record<string, boolean> = { ...(cur.subjects ?? {}) };
-            for (const id of others) subjects[id] = false;
-            subjects.rekenen = true;
-            store.put({ ...cur, modules: cur.modules ?? {}, subjects }, 'switches');
-          };
-          tx.oncomplete = () => {
-            db.close();
-            resolve();
-          };
-          tx.onerror = () => reject(tx.error);
-        };
-      }),
-    others,
-  );
+  await setSwitches(page, { modules: [REKENEN_MODULE] });
 }
 
 /** Fails the test if the break asked anything but number pad sums. */

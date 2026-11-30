@@ -2,6 +2,7 @@
 import { expect, type Page } from '@playwright/test';
 import { itemFromId } from '../../../src/content/rekenen/generator';
 import { openApp, readState } from './app';
+import { setSwitches } from './switches';
 
 export interface VillagerInfo {
   id: string;
@@ -100,10 +101,11 @@ export async function getKv<T = unknown>(page: Page, key: string): Promise<T | u
   ) as Promise<T | undefined>;
 }
 
-/** Marks one Rekenen sum as seen (box 2), so a villager has something to ask. Also switches nothing off. */
+/** Marks one Rekenen sum as seen (box 2), so a villager has something to ask. Also switches every module on (with the focus id, v26), so the villager can ask a Rekenen sum. */
 export async function seedSeenItem(page: Page, itemId = SEEN_ITEM_ID): Promise<void> {
   const item = itemFromId(itemId, 'E6');
   if (!item) throw new Error(`no such sum ${itemId}`);
+  await setSwitches(page, { modules: 'all' });
   const record = {
     moduleId: 'rekenen-basis',
     itemId,
@@ -138,6 +140,9 @@ export async function seedSeenItem(page: Page, itemId = SEEN_ITEM_ID): Promise<v
 export async function openForVillage(page: Page): Promise<void> {
   await openApp(page);
   await seedSeenItem(page);
+  // The villager question is prepared at boot, so the switches (every module on, v26) need a reload to count.
+  await page.reload();
+  await openApp(page);
   await readState(page, 'setPlayRemainingMs', 5 * 60_000);
 }
 

@@ -5,6 +5,7 @@
 
 import type { Sound } from '../audio/sound';
 import type { Catalog } from '../content/catalog';
+import { applyFocus } from '../content/focus';
 import { systemClock } from '../core/clock';
 import { ownsFluit } from '../core/economy';
 import type { Rng } from '../core/rng';
@@ -230,6 +231,12 @@ export function createBoot(deps: BootDeps): Boot {
 
     const catalog = await loadCatalog(db);
     const getCatalog = () => catalog;
+    // v26: the focus step runs once per focus id, before any question is picked, in one write.
+    {
+      const stored = await records.get('switches');
+      const focused = applyFocus(stored, catalog);
+      if (focused !== stored) await records.put('switches', focused);
+    }
     // First 0.7.0 start rule (decision 135): before settings are read, so the bubble default is in place.
     const prepared = await prepareMonsters(db);
     // v15: an old save moves into the big world in one transaction. After prepareMonsters: its first start rule
