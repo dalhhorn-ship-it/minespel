@@ -68,7 +68,7 @@ export async function setSwitches(page: Page, setup: SwitchSetup): Promise<void>
 }
 
 /** Reads the saved switches record straight from IndexedDB. */
-export async function readSwitches(page: Page): Promise<{ modules: Record<string, { enabled?: boolean }>; focusId?: string; subjects?: Record<string, boolean> }> {
+export async function readSwitches(page: Page): Promise<{ modules: Record<string, { enabled?: boolean; topics?: Record<string, boolean> }>; focusId?: string; subjects?: Record<string, boolean> }> {
   return page.evaluate(
     () =>
       new Promise((resolve, reject) => {

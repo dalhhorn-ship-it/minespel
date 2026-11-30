@@ -2,7 +2,7 @@
 // (src/content/focus.test.ts). The focus: only H.A.P.P.Y starts on, once per focus id (src/content/focus.ts).
 import { expect, test, type Page } from '@playwright/test';
 import pkg from '../../package.json' with { type: 'json' };
-import { openApp, readState } from './helpers/app';
+import { killApp, openApp, readState } from './helpers/app';
 import { openCardAt, villagers } from './helpers/dorp';
 import { loginAsParent, setupPin } from './helpers/gate';
 import { FOCUS_ID, FOCUS_MODULE, REKENEN_MODULE, allModuleIds, readSwitches, setSwitches } from './helpers/switches';
@@ -62,6 +62,9 @@ async function openInhoud(page: Page): Promise<void> {
 
 /** A module group of Inhoud kiezen is dimmed (opacity 0.6) when its module is off. */
 const group = (page: Page, title: string) => page.locator('.parent-tree-group', { hasText: title }).first();
+
+/** The on/off switch of one module row (In 13). */
+const moduleSwitch = (page: Page, id: string) => page.locator(`[data-module-switch="${id}"]`);
 
 async function startBreakAndEntries(page: Page): Promise<string[]> {
   await readState(page, 'startBreakNow');
@@ -155,11 +158,11 @@ test.describe('the focus step (v26)', () => {
     );
     await reload(page);
     await expectOnlyFocus(page);
-    // The parent switches Rekenen on (the groep presets are the module switches in Inhoud kiezen) and the app boots again.
+    // The parent switches Rekenen on with its module switch in Inhoud kiezen (In 13) and the app boots again.
     await setupPin(page);
     await loginAsParent(page);
     await openInhoud(page);
-    await page.locator('[data-preset="groep-6-eind"]').tap();
+    await moduleSwitch(page, REKENEN_MODULE).tap();
     await expect(group(page, 'Rekenen basis')).toHaveCSS('opacity', '1');
     await readState(page, 'flushSave');
     await expect.poll(async () => (await moduleStates(page))[REKENEN_MODULE]).toBe(true);
@@ -180,15 +183,17 @@ test.describe('the focus step (v26)', () => {
     await expect(group(page, 'Taalverzorging')).toHaveCSS('opacity', '0.6');
     await expect(group(page, 'Engels: Runaway')).toHaveCSS('opacity', '0.6');
     await expect(group(page, 'Rekenen basis')).toContainText('0 vragen aan');
-    // AC77 to AC79 still work after the step: a groep preset of the parent is saved and kept.
-    await page.locator('[data-preset="groep-6-midden"]').tap();
+    // AC77 to AC79 still work after the step: the Rekenen module switch of the parent is saved and kept.
+    await moduleSwitch(page, REKENEN_MODULE).tap();
     await expect(group(page, 'Rekenen basis')).toHaveCSS('opacity', '1');
     await expect.poll(async () => (await moduleStates(page))[REKENEN_MODULE]).toBe(true);
     await reload(page);
     await loginAsParent(page);
     await openInhoud(page);
     await expect(group(page, 'Rekenen basis')).toHaveCSS('opacity', '1');
-    await expect(group(page, 'Engels: H.A.P.P.Y')).toHaveCSS('opacity', '1');
+    await expect(moduleSwitch(page, REKENEN_MODULE)).toHaveAttribute('aria-pressed', 'true');
+    await expect(moduleSwitch(page, FOCUS_MODULE)).toHaveAttribute('aria-pressed', 'true');
+    await expect(moduleSwitch(page, TAAL)).toHaveAttribute('aria-pressed', 'false');
     expect((await readSwitches(page)).focusId).toBe(FOCUS_ID);
     // A later break can hold Rekenen questions.
     let sawRekenen = false;
@@ -287,5 +292,162 @@ test.describe('the focus step (v26)', () => {
     await page.locator('.parent-nav-btn[data-section="instellingen"]').tap();
     await expect(page.locator('.parent-settings')).toContainText('Versie 0.17.0');
     await expect(page.locator('.parent-settings')).not.toContainText(/focus/i);
+  });
+});
+
+test.describe('the module switch in Inhoud kiezen (v26 In 13)', () => {
+  test('AC364: every module row has its own switch, at least 44 by 44, labelled with the module name', async ({ page }) => {
+    await openApp(page);
+    await setupPin(page);
+    await loginAsParent(page);
+    await openInhoud(page);
+    const ids = allModuleIds();
+    await expect(page.locator('[data-module-switch]')).toHaveCount(ids.length);
+    for (const id of ids) {
+      const sw = moduleSwitch(page, id);
+      await sw.scrollIntoViewIfNeeded();
+      const box = (await sw.boundingBox())!;
+      expect(box.width, id).toBeGreaterThanOrEqual(44);
+      expect(box.height, id).toBeGreaterThanOrEqual(44);
+      const label = (await sw.getAttribute('aria-label'))!;
+      expect(label.length, id).toBeGreaterThan(0);
+      // The label is the module name shown in the row, and the switch reads as on or off.
+      await expect(page.locator('.parent-tree-group', { has: sw })).toContainText(label);
+      expect(['true', 'false']).toContain(await sw.getAttribute('aria-pressed'));
+    }
+    await expect(moduleSwitch(page, FOCUS_MODULE)).toHaveAttribute('aria-label', 'Engels: H.A.P.P.Y');
+    // Same look as the subject and topic switches: the same button class, the same Aan and Uit words.
+    const cls = (await moduleSwitch(page, FOCUS_MODULE).getAttribute('class'))!;
+    expect(cls).toContain('parent-btn');
+    expect(cls).toContain('parent-btn-primary');
+    await expect(moduleSwitch(page, FOCUS_MODULE)).toHaveText('Aan');
+    await expect(moduleSwitch(page, REKENEN_MODULE)).toHaveText('Uit');
+  });
+
+  test('AC365: a tap saves at once, a second tap switches off, and the choice survives reload and a kill', async ({ page }) => {
+    await openApp(page);
+    await setupPin(page);
+    await loginAsParent(page);
+    await openInhoud(page);
+    const before = await readSwitches(page);
+    const sw = moduleSwitch(page, REKENEN_MODULE);
+    await sw.tap();
+    await expect(sw).toHaveAttribute('aria-pressed', 'true');
+    await expect.poll(async () => (await readSwitches(page)).modules[REKENEN_MODULE]?.enabled).toBe(true);
+    // No other change to the record: the subject was already on, every other module is as it was.
+    const after = await readSwitches(page);
+    for (const id of allModuleIds().filter((i) => i !== REKENEN_MODULE)) {
+      expect(after.modules[id]?.enabled, id).toBe(before.modules[id]?.enabled);
+    }
+    expect(after.subjects?.rekenen).not.toBe(false);
+    await reload(page);
+    await loginAsParent(page);
+    await openInhoud(page);
+    await expect(moduleSwitch(page, REKENEN_MODULE)).toHaveAttribute('aria-pressed', 'true');
+    await moduleSwitch(page, REKENEN_MODULE).tap();
+    await expect(moduleSwitch(page, REKENEN_MODULE)).toHaveAttribute('aria-pressed', 'false');
+    await expect.poll(async () => (await readSwitches(page)).modules[REKENEN_MODULE]?.enabled).toBe(false);
+    await moduleSwitch(page, TAAL).tap();
+    await expect.poll(async () => (await readSwitches(page)).modules[TAAL]?.enabled).toBe(true);
+    const fresh = await killApp(page);
+    await loginAsParent(fresh);
+    await openInhoud(fresh);
+    await expect(moduleSwitch(fresh, TAAL)).toHaveAttribute('aria-pressed', 'true');
+    await expect(moduleSwitch(fresh, REKENEN_MODULE)).toHaveAttribute('aria-pressed', 'false');
+    await expect(moduleSwitch(fresh, FOCUS_MODULE)).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  test('AC366: an off module dims its topics and keeps their values, and the line counts update after each tap', async ({ page }) => {
+    await openApp(page);
+    await setupPin(page);
+    await loginAsParent(page);
+    await openInhoud(page);
+    const rekenen = group(page, 'Rekenen basis');
+    await expect(rekenen).toHaveCSS('opacity', '0.6');
+    await expect(rekenen).toContainText('0 vragen aan');
+    const topic = rekenen.locator('button[aria-label^="Onderwerp"]').first();
+    await moduleSwitch(page, REKENEN_MODULE).tap();
+    await expect(rekenen).toHaveCSS('opacity', '1');
+    await expect(rekenen).not.toContainText('0 vragen aan');
+    // The parent switches the first topic off: its own value is off.
+    await topic.tap();
+    await expect(topic).toHaveAttribute('aria-pressed', 'false');
+    await expect.poll(async () => Object.values((await readSwitches(page)).modules[REKENEN_MODULE]?.topics ?? {})).toContain(false);
+    const ownTopics = JSON.stringify((await readSwitches(page)).modules[REKENEN_MODULE]?.topics);
+    const withTopicOff = (await rekenen.innerText()).split('\n').find((l) => l.startsWith('Rekenen basis'))!;
+    // The module goes off: dimmed again, line count 0, the topic values in the record stay.
+    await moduleSwitch(page, REKENEN_MODULE).tap();
+    await expect(rekenen).toHaveCSS('opacity', '0.6');
+    await expect(rekenen).toContainText('0 vragen aan');
+    await expect.poll(async () => (await readSwitches(page)).modules[REKENEN_MODULE]?.enabled).toBe(false);
+    expect(JSON.stringify((await readSwitches(page)).modules[REKENEN_MODULE]?.topics)).toBe(ownTopics);
+    // The module comes back: normal again, the same topic stays off and the line count is as before.
+    await moduleSwitch(page, REKENEN_MODULE).tap();
+    await expect(rekenen).toHaveCSS('opacity', '1');
+    await expect(topic).toHaveAttribute('aria-pressed', 'false');
+    expect(JSON.stringify((await readSwitches(page)).modules[REKENEN_MODULE]?.topics)).toBe(ownTopics);
+    expect((await rekenen.innerText()).split('\n').find((l) => l.startsWith('Rekenen basis'))).toBe(withTopicOff);
+  });
+
+  test('AC367: switching a module on also switches an off subject on, switching it off leaves the subject', async ({ page }) => {
+    await openApp(page);
+    await setupPin(page);
+    await setSwitches(page, { modules: [FOCUS_MODULE], subjects: { rekenen: false } });
+    await reload(page);
+    await loginAsParent(page);
+    await openInhoud(page);
+    const subj = page.locator('button[aria-label="Vak Rekenen"]');
+    await expect(subj).toHaveAttribute('aria-pressed', 'false');
+    await moduleSwitch(page, REKENEN_MODULE).tap();
+    await expect(subj).toHaveAttribute('aria-pressed', 'true');
+    await expect(moduleSwitch(page, REKENEN_MODULE)).toHaveAttribute('aria-pressed', 'true');
+    await expect
+      .poll(async () => {
+        const r = await readSwitches(page);
+        return [r.subjects?.rekenen, r.modules[REKENEN_MODULE]?.enabled];
+      })
+      .toEqual([true, true]);
+    await moduleSwitch(page, REKENEN_MODULE).tap();
+    await expect(subj).toHaveAttribute('aria-pressed', 'true');
+    await expect.poll(async () => (await readSwitches(page)).modules[REKENEN_MODULE]?.enabled).toBe(false);
+    expect((await readSwitches(page)).subjects?.rekenen).toBe(true);
+  });
+
+  test('AC368: Rekenen on and H.A.P.P.Y off with the module switches survive a backup and restore, and the step does not run', async ({ page }) => {
+    await stubShare(page);
+    await openApp(page);
+    await setupPin(page);
+    await loginAsParent(page);
+    await openInhoud(page);
+    await moduleSwitch(page, REKENEN_MODULE).tap();
+    await moduleSwitch(page, FOCUS_MODULE).tap();
+    await expect.poll(async () => (await moduleStates(page))[FOCUS_MODULE]).toBe(false);
+    await expect.poll(async () => (await moduleStates(page))[REKENEN_MODULE]).toBe(true);
+    await page.locator('.parent-nav-btn[data-section="import-export"]').tap();
+    await page.locator('[data-testid="backup-make"]').tap();
+    await page.waitForFunction(() => window.__shared!.length > 0);
+    const file = (await page.evaluate(() => window.__shared!))[0]!;
+    // Something else is set, then the backup comes back.
+    await setSwitches(page, { modules: [TAAL] });
+    const nodeBuffer = (globalThis as unknown as { Buffer: { from: (s: string) => unknown } }).Buffer;
+    await page.locator('.parent-nav-btn[data-section="import-export"]').tap();
+    const chooser = page.waitForEvent('filechooser');
+    await page.locator('[data-testid="backup-restore"]').tap();
+    await (await chooser).setFiles({ name: file.name, mimeType: 'application/json', buffer: nodeBuffer.from(file.text) as never });
+    await page.evaluate(() => ((window as unknown as { __oldPage?: boolean }).__oldPage = true));
+    await page.locator('[data-testid="restore-yes"]').tap();
+    await expect
+      .poll(() => page.evaluate(() => (window as unknown as { __oldPage?: boolean }).__oldPage === true).catch(() => true), { timeout: 20_000 })
+      .toBe(false);
+    await page.waitForFunction(() => (window as unknown as { __dino?: { ready?: () => boolean } }).__dino?.ready?.() === true);
+    await loginAsParent(page);
+    await openInhoud(page);
+    await expect(moduleSwitch(page, REKENEN_MODULE)).toHaveAttribute('aria-pressed', 'true');
+    await expect(moduleSwitch(page, FOCUS_MODULE)).toHaveAttribute('aria-pressed', 'false');
+    await expect(moduleSwitch(page, TAAL)).toHaveAttribute('aria-pressed', 'false');
+    const states = await moduleStates(page);
+    expect(states[REKENEN_MODULE]).toBe(true);
+    expect(states[FOCUS_MODULE]).toBe(false);
+    expect((await readSwitches(page)).focusId).toBe(FOCUS_ID);
   });
 });

@@ -108,6 +108,24 @@ export function setModuleOn(record: SwitchesRecord, moduleId: string, on: boolea
   return withModuleEntry(record, moduleId, (e) => ({ ...e, enabled: on }));
 }
 
+/**
+ * The module switch of Inhoud kiezen (v26 In 13, AC367). Switching a module on also switches its subject on when it
+ * was off, in the same record. Switching a module off never touches the subject.
+ */
+export function toggleModule(
+  record: SwitchesRecord,
+  catalog: Catalog,
+  moduleId: string,
+  on: boolean,
+): SwitchesRecord {
+  let next = setModuleOn(record, moduleId, on);
+  const bundle = catalog.getModule(moduleId);
+  if (on && bundle && !isSubjectOn(next, bundle.module.subject)) {
+    next = setSubjectOn(next, bundle.module.subject, true);
+  }
+  return next;
+}
+
 export function isTopicOwnSwitchOn(record: SwitchesRecord, moduleId: string, topicId: string): boolean {
   return getModuleEntry(record, moduleId).topics?.[topicId] !== false;
 }

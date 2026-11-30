@@ -227,6 +227,8 @@
   cursor: pointer;
 }
 
+.parent-module-switch { min-width: 64px; }
+
 .parent-btn-primary {
   background: #1d6b3b;
   border-color: #14502b;
