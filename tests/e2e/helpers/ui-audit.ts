@@ -7,6 +7,7 @@
 import { expect, type Browser, type BrowserContext, type Page, type TestInfo } from '@playwright/test';
 import { EGG_HATCH_SECONDS } from '../../../src/dinos/egg';
 import { answerGateQuestion, openApp, readState } from './app';
+import { setSwitches } from './switches';
 import apostrofTopic from '../../../docs/modules/cito-taalverzorging/apostrof.json' with { type: 'json' };
 import kommaTopic from '../../../docs/modules/cito-taalverzorging/komma.json' with { type: 'json' };
 
@@ -366,9 +367,13 @@ export function isKnown(screenId: string, sizeName: string, f: Finding): Allowed
 
 // ---------------------------------------------------------------- running a screen
 
-/** Opens the app (or reloads it) and waits for the e2e ready hook and the world. */
+/**
+ * Opens the app (or reloads it) and waits for the e2e ready hook and the world. Every module is switched on
+ * (with the focus id, v26): these specs look at all lessons, and the boot's focus step would leave only H.A.P.P.Y on.
+ */
 export async function prepare(page: Page): Promise<void> {
   await openApp(page);
+  await setSwitches(page, { modules: 'all' });
   // iPad home screen app: status bar and home indicator. Chromium has no env(), so set the tokens.
   await page.addStyleTag({
     content: `:root{--safe-top:${SAFE.top}px;--safe-bottom:${SAFE.bottom}px;--safe-left:${SAFE.left}px;--safe-right:${SAFE.right}px}`,

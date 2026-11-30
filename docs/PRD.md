@@ -1,6 +1,8 @@
 # PRD: Dino Blokwereld (working title)
 
-Status: APPROVED by Founder on 2026-11-16
+Status: APPROVED by Founder (in chat, 2026-11-30: Knop per les erbij) on 2026-11-30
+
+This amendment adds one on/off switch per lesson (module) in Inhoud kiezen to v26 Les in focus (0.17.0), on the founder's answer of 2026-11-30: "Knop per les erbij". New criteria AC364 to AC368. It amends AC356, AC358 and AC362 in section 12.
 
 This signoff archives v22 Duidelijke mol en kompas (0.13.0), v23 Lavakip-bar (0.14.0) and v24 Geluid dichtbij (0.15.0) in `docs/releases/v22-v24.md`, all live (PR #29), and moves their criteria AC292 to AC337 into section 7 without tags.
 
@@ -876,7 +878,7 @@ Shipped with 0.13.0 (v22 Duidelijke mol en kompas), 0.14.0 (v23 Lavakip-bar) and
 * **AC143 (iPad) (v1, iPad check in v5):** Given the reference iPad, then the stick, jump button, hotbar, countdown and lock icon sit inside the safe area, and the hotbar sits high enough that using it never triggers the home swipe.
 * **AC144 (v4):** Given a wiped iPad (empty storage), when the app opens, then the first start flow shows, and after "Geef de iPad aan je kind" the world loads with no errors.
 
-**Count:** AC1 to AC337 here, plus AC338 to AC352 for v25 in section 12. 11 are removed: AC13, AC14, AC15, AC19, AC32, AC33, and with v10 AC120, AC166, AC167, AC168 and AC170 (decision 92). 9 are dropped with v7 and v8 (AC80 to AC86, AC88, AC132; decision 79). 317 active criteria here. 302 are in force in the live build: 105 from v1 (some with a part in a later release, AC34 and AC146 changed by v9, and AC29, AC35, AC52, AC145 and AC146 rewritten by v10), 24 from v2, 2 from v9, 6 from v10, 14 from v11, 13 from v3 (0.6.0: 5 completed and 8 new), 30 from v17 and v18 (0.7.0), 14 from v15 (0.8.0, AC243 only if its fallback was built), 14 from v16 (0.9.0), 13 from v19 (0.10.0), 10 from v20 (0.11.0), 11 from v21 (0.12.0), 27 from v22 (0.13.0), 12 from v23 (0.14.0) and 7 from v24 (0.15.0). Parts of AC203, AC206, AC244, AC245, AC246, AC247, AC249, AC250, AC251, AC253 and AC254 are replaced by v22, as each one says. 15 belong to a later release: v4 has 8, v5 has 2, v6 has 5. Section 12 adds 15 for v25, which amends AC31, AC34, AC37, AC41, AC52, AC95, AC117, AC119 and AC184 from 0.16.0, as each one says. The release after it continues at AC353.
+**Count:** AC1 to AC337 here, plus AC338 to AC352 for v25 and AC353 to AC363 for v26 in section 12. 11 are removed: AC13, AC14, AC15, AC19, AC32, AC33, and with v10 AC120, AC166, AC167, AC168 and AC170 (decision 92). 9 are dropped with v7 and v8 (AC80 to AC86, AC88, AC132; decision 79). 317 active criteria here. 302 are in force in the live build: 105 from v1 (some with a part in a later release, AC34 and AC146 changed by v9, and AC29, AC35, AC52, AC145 and AC146 rewritten by v10), 24 from v2, 2 from v9, 6 from v10, 14 from v11, 13 from v3 (0.6.0: 5 completed and 8 new), 30 from v17 and v18 (0.7.0), 14 from v15 (0.8.0, AC243 only if its fallback was built), 14 from v16 (0.9.0), 13 from v19 (0.10.0), 10 from v20 (0.11.0), 11 from v21 (0.12.0), 27 from v22 (0.13.0), 12 from v23 (0.14.0) and 7 from v24 (0.15.0). Parts of AC203, AC206, AC244, AC245, AC246, AC247, AC249, AC250, AC251, AC253 and AC254 are replaced by v22, as each one says. 15 belong to a later release: v4 has 8, v5 has 2, v6 has 5. Section 12 adds 15 for v25, which amends AC31, AC34, AC37, AC41, AC52, AC95, AC117, AC119 and AC184 from 0.16.0, as each one says. Section 12 adds 11 for v26, which amends no criterion. The release after it continues at AC364.
 
 ## 8. Look, sound and feel
 * **Style:** bright, friendly Minecraft style pixel blocks with 16 x 16 pixel textures. Dinos are chunky and cute with big eyes, made of boxes. Eggs are spotted and wobble. Soft, still fog at the edge (no flicker). No blood, no scary sounds, no angry dinos.
@@ -1025,7 +1027,7 @@ None for v15, v16, v19, v20 and v21. None for v22, v23 and v24. None for v25: it
 
 Only the next release has its section here, and it is signed with this file. When it ships, its section moves to `docs/releases/vN.md` and its criteria move into section 7. That happens together with scoping the release after it, so it is one signoff. Shipped releases: v2 in `docs/releases/v2.md`, v9 in `docs/releases/v9.md`, v10 in `docs/releases/v10.md`, v11 in `docs/releases/v11.md`, v3 (0.6.0) in `docs/releases/v3.md`, v17 and v18 (0.7.0) in `docs/releases/v17-v18.md`, v15 (0.8.0) and v16 (0.9.0) in `docs/releases/v15-v16.md`, v19 (0.10.0), v20 (0.11.0) and v21 (0.12.0) in `docs/releases/v19-v21.md`, and v22 (0.13.0), v23 (0.14.0) and v24 (0.15.0) in `docs/releases/v22-v24.md`. The ranked backlog is in `docs/BACKLOG.md`.
 
-This time section 12 holds one release, v25 Nog een keer (0.16.0), scoped on the founder's request of 2026-11-16 and the founder's three answers of the same day.
+This time section 12 holds two releases: v25 Nog een keer (0.16.0), scoped on the founder's request of 2026-11-16 and the founder's three answers of the same day, and v26 Les in focus (0.17.0), scoped on the founder's request of 2026-11-30. v26 ships after v25.
 
 ### v25 Nog een keer (0.16.0)
 
@@ -1110,3 +1112,93 @@ This time section 12 holds one release, v25 Nog een keer (0.16.0), scoped on the
 * **AC352 (v25):** Given the 0.16.0 build, then `package.json` has version 0.16.0, Instellingen shows 0.16.0 at the bottom, and `CHANGELOG.md` has a 0.16.0 entry in kid readable words that says a question you got wrong twice comes back at the end of the pauze, in Extra oefenen and with a villager, so you can try it again, up to 3 times, and that it costs no points.
 
 **Check before shipping:** on the founder's iPad, on the HTTPS address (a test deploy is a founder action), from the home screen icon. Start a break with Pauze nu starten and answer two questions wrong twice. See them come back at the end, get one right and one wrong three times, and read the summary. Start another break, get one wrong twice and end it with the lock in the repeat part. Do the same in Extra oefenen. Answer a villager question wrong twice and see it come back. Hand the iPad to the kid and watch: does the kid feel the repeat is a second chance, or a chore?
+
+### v26 Les in focus (0.17.0)
+
+**Status:** next after v25, ready for signoff. Asked by the founder on 2026-11-30, twice: "zet deze les standaard aan en zet alle andere lessen uit". "Deze les" is the folder module `engels-happy` (Engels: H.A.P.P.Y, `docs/modules/engels-happy/`). "Alle andere lessen" is read literally: every other module, also the built in Rekenen and Taal modules and the other English modules. Fast lane, shipped on its own as 0.17.0. Amended on 2026-11-30 with In 13 (a switch per lesson in Inhoud kiezen), on the founder's answer "Knop per les erbij" to the finding that Inhoud kiezen has no per lesson switch.
+
+**Goal:** "When I get a pauze, I practise the H.A.P.P.Y song words. My parent can switch the other lessons on again."
+
+**Why:** the founder wants every break to practise only this new lesson, on every iPad, without setting it by hand in Inhoud kiezen.
+
+**Facts checked in the code on 2026-11-30.**
+* `src/storage/schema.ts`: the `switches` record is `{ modules: {} }` on a fresh iPad. `src/content/switches.ts`: a module is on unless `modules[id].enabled` is `false`, and a subject is on unless `subjects[subject]` is `false` (`isModuleOn` needs both). So today every module starts on.
+* Breaks, Extra oefenen, the villager question and the Lesboek pick only from switched on modules. Exams do not look at the switches.
+* `engels-happy` has subject `engels`, levels M6 and E6, topics woorden, zinnen and blad, and 4 exams.
+* "Alles wissen" and restoring a backup both reload the app. `BACKUP_FORMAT` is 7 (8 if v25 raised it).
+* Some e2e specs write the `switches` record in IndexedDB before boot (for example `tests/e2e/repeat.spec.ts`).
+* `src/ui/parent/content-screen.ts` (Inhoud kiezen) has subject switches, topic switches, level pills, the weight select and the groep presets, but no switch per module. Nothing calls `setModuleOn` (`src/content/switches.ts`). So without In 13 a parent cannot switch one lesson back on after the focus step. Section 4.13 and AC77 already describe a switch on every node, so In 13 also closes that gap.
+
+**Words used here.**
+* **Focus:** one fixed pair in the code: a focus id (`happy-2026-11-30`) and a focus module (`engels-happy`). There is one focus in this release.
+* **Focus step:** the one time change of the switches described in In 2.
+
+**In:**
+1. **One focus in the code.** One constant holds the focus id and the focus module id. The architect picks the file. A later release can set a new id to focus on another lesson; this release adds no way to do that from the app.
+2. **The focus step.** At boot, after the module catalog has loaded and before the first question is picked, the app reads the saved switches record. If the record does not hold the focus id, the app:
+   * switches every other module in the catalog off (`enabled: false`), built in and folder modules alike;
+   * switches the focus module on (`enabled: true`) and its subject (`engels`) on;
+   * saves the focus id in the switches record, in the same write.
+   One pure function does this: switches record and catalog in, new switches record out.
+3. **Once per focus id.** If the record already holds the focus id, the step does nothing, whatever the switches are. So it runs on a fresh iPad and once on an iPad already in use. On an iPad in use it overrides the parent's earlier module choices once, on purpose: that is the founder's ask.
+4. **Only on and off.** The step changes only the module switches, the engels subject switch and the focus id. Levels, weights, topic switches, skill switches, the other subject switches, boxes, the rotation and the points stay as they are.
+5. **Safety.** If the focus module is not in the catalog (its folder failed to load or is gone), the step does nothing and does not save the focus id. It tries again on the next boot. So a failed load never leaves the kid with no lessons.
+6. **The parent stays in charge.** After the step, Inhoud kiezen shows H.A.P.P.Y on and every other module off. The parent can switch any module on again, or H.A.P.P.Y off, with the new module switch (In 13). Those choices are saved and the step never runs again for this focus id.
+7. **Backups. One simple rule: the step runs whenever the saved record has no focus id.** The focus id is part of the switches record, so a backup holds it and a restore brings it back. A restored backup with the id keeps its switches as they are. A restored backup without the id (made before 0.17.0) gets the focus step once, at the reload right after the restore. "Alles wissen" also gives a fresh iPad, so the step runs again. The backup file format does not change for this.
+8. **Exams do not change.** Examens still lists every exam of every module, and the parent can start any exam, also of a module that is switched off.
+9. **New modules.** A folder module added in a later version starts on, as today. The step does not run again for it, because the focus id is already saved.
+10. **An open break.** A break that is open at boot (resumed, AC37) keeps its questions. The focus counts from the next question that is picked.
+11. **Tests.** E2e specs must never depend on which modules start on. A spec that needs certain modules on sets the switches itself. A spec that writes the switches record before boot also writes the focus id, so the step does not undo its setup. A small shared helper in `tests/e2e/helpers/` does both. Specs that relied on Rekenen or Taal being on by default are fixed in this release.
+12. **Version 0.17.0** and a `CHANGELOG.md` entry in kid words.
+13. **A switch per lesson in Inhoud kiezen.** Each module row in Inhoud kiezen gets its own on/off switch, with the same look and the same touch size as the subject and topic switches there (at least 44 pt). This is the only new control in this release.
+   * A tap flips the module and saves right away with `setModuleOn`, in the switches record on the iPad. No save button. The switch state is kept after a reload and travels in backups like the rest of that record.
+   * When a module is off, its topics are shown dimmed, as today. Their own topic switches keep their values.
+   * **Subject rule (one rule):** switching a module on also switches its subject on if that subject is off, in the same save. Switching a module off never changes its subject. So a module switch that shows on always means the module can give questions. Side effect, on purpose: other modules of that subject whose own switch is on become active again too.
+   * The line counts (switched on and beheerst) and the Vakverdeling list update right away after a tap, as they do for the other switches.
+
+**Out:**
+* A new screen, a new setting or a parent switch for the focus. A way to pick a focus lesson in the app. Any new control in Inhoud kiezen other than the module switch of In 13.
+* Switching subjects off other than by the module switches. Any change to levels, weights, topics or skills.
+* Any change to exams, to points or to the repeats of v25.
+* Running the step again later for the same focus id, for example when a new module arrives.
+
+**Kid safety.** No new data about the kid: the only new value is the focus id, a fixed word in the switches record on the iPad. It travels in backups like the rest of that record. No network request, no new text the kid types, no new kid screen. A break never ends up empty because of the step (In 5). The parent can undo the step in Inhoud kiezen behind the gate, with the module switch of In 13. That switch is a parent control only; the kid never sees it.
+
+**Core text changed with this release.** Section 4 on Inhoud kiezen is read with this section until it ships: on a fresh iPad only H.A.P.P.Y starts on, and each module row has its own switch (In 13), which section 4.13 already promised. No criterion in section 7 changes; AC77 to AC79 still hold for what the parent does after the step. Sections 9 and 11 get the v26 lines.
+
+**Plan tasks** (3):
+* **V26a** Focus step: the focus constant, the pure function, the call at boot after the catalog is ready, unit tests, and the e2e helper that sets switches and the focus id, with every spec that relied on default on modules moved to it.
+* **V26b** E2e and ship: the fresh boot spec (break, Inhoud kiezen, switch on, reload), the backup restore spec, version 0.17.0 and the CHANGELOG, the iPad check.
+* **V26c** Module switch in Inhoud kiezen (In 13): the switch on each module row, the subject rule, dimmed topics, unit tests and an e2e spec for size, save, reload and backup. V26b uses this switch in its Inhoud kiezen spec.
+
+**How it is tested.** Unit tests on the pure function with a fake catalog. Existing hooks: `startBreakNow`, `breakState`, `answersLog`, `openPractice`, `villageCard`, `currentScreen`, `simulateKill`, `flushSave`. The switches record is read as the specs do today, straight from IndexedDB, or with a small read hook the architect may add.
+
+**Acceptance criteria.** All criteria in section 7 still hold. New for v26:
+
+* **AC353 (v26):** Given a switches record with no focus id and a catalog with `engels-happy`, built in Rekenen and Taal and one other English module, when the focus function runs (unit), then `engels-happy` has `enabled: true`, every other module in the catalog has `enabled: false`, the `engels` subject is on, and the record holds the focus id `happy-2026-11-30`. Given the same record with stored levels, weights, topic switches and skill switches and the `rekenen` subject set off, then all of those are exactly the same after the function.
+* **AC354 (v26):** Given a switches record that holds the focus id, with `engels-happy` off and Rekenen on, when the focus function runs (unit), then the record comes out unchanged.
+* **AC355 (v26):** Given a catalog without `engels-happy` and a switches record with no focus id, when the focus function runs (unit), then the record comes out unchanged and holds no focus id. Given the next boot with `engels-happy` in the catalog, then the step runs as AC353.
+* **AC356 (v26):** Given an iPad in use with Rekenen and Taal on, H.A.P.P.Y off and no focus id, when the app boots, then H.A.P.P.Y is on, every other module is off and the focus id is saved. When the parent then switches the Rekenen module on with its module switch in Inhoud kiezen (In 13) and the app boots again, then Rekenen is still on and nothing else changed.
+* **AC357 (v26):** Given a fresh iPad (empty storage), when the app boots and the kid gets 3 breaks in a row (`startBreakNow`), then every question of every break comes from `engels-happy` (checked with `answersLog`). Given Extra oefenen and a villager question on the same iPad, then their questions also come from `engels-happy`.
+* **AC358 (v26):** Given a fresh iPad after boot, when the parent opens Inhoud kiezen through the gate, then H.A.P.P.Y shows on and Rekenen, Taal and every other module show off. When the parent taps the module switch of Rekenen (In 13) and the app reloads, then Inhoud kiezen still shows the Rekenen module switch on and H.A.P.P.Y on, every other module still off, and a later break can hold Rekenen questions. AC77 to AC79 still work after the step.
+* **AC359 (v26):** Given a backup made with 0.17.0 after the parent switched Taal on, when it is restored, then after the reload Taal is still on and the step does not run. Given a backup from 0.16.0 or earlier (no focus id) with Rekenen on, when it is restored, then after the reload H.A.P.P.Y is on, every other module is off and the focus id is saved. Given "Alles wissen", then after the reload the step runs as on a fresh iPad. The backup file format number is the same as in 0.16.0.
+* **AC360 (v26):** Given the step has run, when the parent opens Examens, then every exam of every module shows as before, and an exam of a switched off module (for example Rekenen) can be started and finished as today.
+* **AC361 (v26):** Given the full e2e suite, then every spec passes, and no spec depends on which modules start on: each spec that needs modules on sets the switches itself, and each spec that writes the switches record before boot also writes the focus id.
+* **AC362 (v26):** Given the 0.17.0 build, then there is no new screen and no new setting in Instellingen, and the only new control in Inhoud kiezen is the switch on each module row (In 13), and a full boot with the step (automated) makes no network request beyond the app's own files. Given every new string of 0.17.0 (automated), then none holds a banned word of `src/core/kid-words.ts`.
+* **AC363 (v26):** Given the 0.17.0 build, then `package.json` has version 0.17.0, Instellingen shows 0.17.0 at the bottom, and `CHANGELOG.md` has a 0.17.0 entry in kid readable words that says the pauze now practises the H.A.P.P.Y song words, and that a parent can switch other lessons on again.
+* **AC364 (v26):** Given Inhoud kiezen opened through the gate, on every iPad size of the e2e profiles, then every module row shows its own on/off switch with the same look as the subject and topic switches, and each module switch has a touch area of at least 44 by 44 pt. Given a switch is focused or read by VoiceOver, then it has the module name as its label and reads as on or off.
+* **AC365 (v26):** Given a module switch that is off, when the parent taps it, then it shows on at once and the switches record in IndexedDB has that module with `enabled: true`, with no save button and no other change to the record (apart from the subject rule of AC367). When the parent taps it again, then it shows off and the record has `enabled: false`. Given the app reloads (also after `simulateKill`), then Inhoud kiezen shows each module switch as it was left.
+* **AC366 (v26):** Given a module switch that is off, then the topics of that module show dimmed and their topic switches keep their own values. When the module is switched on, then the topics show as normal with the same values. Given the line counts of the subject and the Vakverdeling, then they update right after each tap.
+* **AC367 (v26):** Given a subject that is off and one of its modules off, when the parent switches that module on, then the subject switch also shows on and both are saved in the same write. Given a subject that is on, when the parent switches one of its modules on or off, then the subject switch does not change. Given the unit tests, then the function behind the tap does exactly this and calls `setModuleOn`.
+* **AC368 (v26):** Given the parent switched Rekenen on and H.A.P.P.Y off with the module switches, when a backup is made and then restored, then after the reload both module switches show as they were left and the focus step does not run.
+
+**Check before shipping:** on the founder's iPad, on the HTTPS address (a test deploy is a founder action), from the home screen icon. Open the app and start a break with Pauze nu starten: are all questions H.A.P.P.Y? Open Inhoud kiezen and see the other lessons off. Tap the switch on the Rekenen row: is it easy to hit and do its topics stop looking dimmed? Close the app, open it again and see it is still on. Start an exam of another module. Hand the iPad to the kid: does practising only H.A.P.P.Y feel good, or too much of the same?
+
+**Product guesses** (the operator checks these against the founder's words; none is a Gate 2 topic):
+1. "Alle andere lessen" means every other module, built in ones too, as the operator read it. Subjects other than engels are not switched off; their modules are. Inhoud kiezen then shows Rekenen and Taal with the subject on and their modules off.
+2. "Standaard aan" means once, then the parent's choice wins. The step does not force H.A.P.P.Y on at every boot.
+3. Extra oefenen, the villager question and the Lesboek follow the switches as today, so they also show only H.A.P.P.Y. Exams stay open for every module.
+4. A restored old backup gets the focus once more (In 7). That is the simpler rule: one check, "is the id there".
+5. A module that was not in the catalog when the step ran (for example its folder failed to load that time) is not switched off later; it starts on when it shows up.
+6. Subject rule of In 13: switching a module on also switches its subject on if it was off; switching a module off never touches the subject. This is the simplest rule where a switch that shows on always means questions can come. It can wake other modules of that subject whose own switch is on.
+7. The module switch gets the module name as its accessible label, and the line counts and Vakverdeling update right after a tap, like the other switches. Both follow how the subject and topic switches work today.

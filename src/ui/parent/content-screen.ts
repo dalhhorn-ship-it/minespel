@@ -16,6 +16,7 @@ import {
   setModuleWeight,
   setSubjectOn,
   setTopicOn,
+  toggleModule,
   toggleModuleLevel,
   topicCounts,
   type PresetId,
@@ -132,6 +133,22 @@ export function createContentScreen(options: ContentScreenOptions): ContentScree
           ? `Nieuwe sommen + ${mCounts.switchedOn} bewaard (${mCounts.mastered} beheerst)`
           : `${mCounts.switchedOn} vragen aan (${mCounts.mastered} beheerst)`;
 
+        const modToggle = el('button', {
+          class: `parent-btn parent-module-switch ${modOn ? 'parent-btn-primary' : ''}`.trim(),
+          text: modOn ? 'Aan' : 'Uit',
+          attrs: {
+            type: 'button',
+            'aria-pressed': String(modOn),
+            'aria-label': bundle.module.title,
+            'data-module-switch': modId,
+          },
+        });
+        cleanups.push(
+          onTap(modToggle, () => applyNext(toggleModule(current, options.catalog, modId, !modOn)), {
+            now: options.now,
+          }),
+        );
+
         const weightSelect = el(
           'select',
           { class: 'parent-input', attrs: { 'aria-label': `Gewicht ${bundle.module.title}` } },
@@ -175,7 +192,8 @@ export function createContentScreen(options: ContentScreenOptions): ContentScree
 
         modBox.append(
           el('div', { class: 'parent-row' }, [
-            el('span', { text: `${bundle.module.title} — ${countText}` }),
+            modToggle,
+            el('span', { text: `${bundle.module.title} — ${countText}`, attrs: { style: 'flex:1' } }),
             weightSelect,
           ]),
           el('div', { class: 'parent-row' }, [el('span', { text: 'Niveaus:' }), levelRow]),

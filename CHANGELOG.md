@@ -4,6 +4,18 @@ Written so kids can read it too.
 
 ## Unreleased
 
+## 0.17.0
+
+### Les in focus
+
+* Every pauze now practises the words of the song H.A.P.P.Y. Only that lesson is on, the other lessons are off for now.
+* For papa or mama: in Inhoud kiezen every lesson now has its own Aan/Uit switch. Tap it to switch any other lesson on again, or H.A.P.P.Y off. It is saved at once and stays as you set it. Switching a lesson on also switches its subject on. This switch-over happens only once.
+* Exams stay as they were. You can still start every exam, also of a lesson that is switched off.
+
+### Leren
+
+* New English lessons from the song H.A.P.P.Y: cars, vans and trucks, and how to say what something looks like. 97 questions and 4 tests, also Toets: precies van het blad.
+
 ## 0.16.0
 
 ### Nog een keer

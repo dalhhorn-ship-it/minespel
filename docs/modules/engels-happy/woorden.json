@@ -1,0 +1,468 @@
+{
+  "id": "woorden",
+  "title": "Words to know",
+  "groups": [
+    5,
+    6
+  ],
+  "lesson": {
+    "pages": [
+      {
+        "title": "Wat betekent het Engelse woord?",
+        "skill": "woord-betekenis",
+        "text": "Dit zijn de woorden van het liedje H.A.P.P.Y. Ze gaan over auto's en vrachtwagens: wat voor auto het is en hoe hij eruitziet. Leer ze in paren: eerst Engels, dan Nederlands.",
+        "examples": [
+          {
+            "good": "truck = vrachtwagen"
+          },
+          {
+            "good": "van = bestelbus"
+          },
+          {
+            "good": "roof = dak"
+          },
+          {
+            "good": "passenger = passagier"
+          }
+        ],
+        "tip": "Bumper en ladder zijn in het Engels en het Nederlands hetzelfde woord."
+      },
+      {
+        "title": "Van Nederlands naar Engels",
+        "skill": "woord-engels",
+        "text": "Nu andersom. Je denkt aan het Nederlandse woord en zoekt het Engelse. Zeg het woord hardop, dat helpt.",
+        "examples": [
+          {
+            "good": "zijkant = side"
+          },
+          {
+            "good": "ruimte = space"
+          },
+          {
+            "good": "bestelbus = van",
+            "bad": "bestelbus = bus",
+            "why": "Een bestelbus heet in het Engels van."
+          }
+        ],
+        "tip": "Een van is klein, een truck is groot."
+      },
+      {
+        "title": "Welk woord past in de zin?",
+        "skill": "woord-in-zin",
+        "text": "Lees eerst wat de zin betekent. Zoek dan het woord dat past.",
+        "examples": [
+          {
+            "good": "The cat sits on the roof."
+          },
+          {
+            "good": "There is space for one passenger."
+          }
+        ],
+        "tip": "Waar gaat de zin over? Een soort auto, of een stuk van de auto?"
+      },
+      {
+        "title": "Schrijf het woord goed",
+        "skill": "woord-spellen",
+        "text": "Sommige woorden schrijf je anders dan je ze zegt. Kijk goed naar de letters.",
+        "examples": [
+          {
+            "good": "passenger",
+            "bad": "passanger",
+            "why": "Na de ss komt een e."
+          },
+          {
+            "good": "windows = window + s"
+          },
+          {
+            "good": "number plate = number + plate"
+          }
+        ],
+        "tip": "Number plate en electric car zijn twee woorden."
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "hp-wo-001",
+      "type": "choice",
+      "level": "M6",
+      "skill": "woord-betekenis",
+      "prompt": "Wat betekent 'truck'?",
+      "options": [
+        "bestelbus",
+        "vrachtwagen",
+        "nummerbord",
+        "passagier"
+      ],
+      "answer": 1,
+      "explain": "Truck betekent vrachtwagen. Een truck is groot en vervoert veel spullen."
+    },
+    {
+      "id": "hp-wo-002",
+      "type": "choice",
+      "level": "M6",
+      "skill": "woord-betekenis",
+      "prompt": "Wat betekent 'van'?",
+      "options": [
+        "vrachtwagen",
+        "ladder",
+        "bestelbus",
+        "dak"
+      ],
+      "answer": 2,
+      "explain": "Van betekent bestelbus. Een van is kleiner dan een truck."
+    },
+    {
+      "id": "hp-wo-003",
+      "type": "choice",
+      "level": "M6",
+      "skill": "woord-betekenis",
+      "prompt": "Wat betekent 'roof'?",
+      "options": [
+        "dak",
+        "zijkant",
+        "ramen",
+        "ruimte"
+      ],
+      "answer": 0,
+      "explain": "Roof betekent dak. Het dak zit bovenop."
+    },
+    {
+      "id": "hp-wo-004",
+      "type": "choice",
+      "level": "M6",
+      "skill": "woord-betekenis",
+      "prompt": "Wat betekent 'number plate'?",
+      "options": [
+        "bumper",
+        "nummerbord",
+        "elektrische auto",
+        "passagier"
+      ],
+      "answer": 1,
+      "explain": "Number plate betekent nummerbord: number is nummer, plate is plaat of bord."
+    },
+    {
+      "id": "hp-wo-005",
+      "type": "choice",
+      "level": "M6",
+      "skill": "woord-betekenis",
+      "prompt": "Wat betekent 'passenger'?",
+      "options": [
+        "passagier",
+        "vrachtwagen",
+        "ruimte",
+        "dak"
+      ],
+      "answer": 0,
+      "explain": "Passenger betekent passagier: iemand die meerijdt."
+    },
+    {
+      "id": "hp-wo-006",
+      "type": "choice",
+      "level": "M6",
+      "skill": "woord-betekenis",
+      "prompt": "Wat betekent 'space'?",
+      "options": [
+        "zijkant",
+        "ramen",
+        "ruimte",
+        "ladder"
+      ],
+      "answer": 2,
+      "explain": "Space betekent ruimte."
+    },
+    {
+      "id": "hp-wo-007",
+      "type": "choice",
+      "level": "M6",
+      "skill": "woord-engels",
+      "prompt": "Hoe zeg je 'ramen' in het Engels?",
+      "options": [
+        "roof",
+        "windows",
+        "side",
+        "van"
+      ],
+      "answer": 1,
+      "explain": "Ramen is windows. Eén raam is een window, meer ramen zijn windows."
+    },
+    {
+      "id": "hp-wo-008",
+      "type": "choice",
+      "level": "M6",
+      "skill": "woord-engels",
+      "prompt": "Hoe zeg je 'zijkant' in het Engels?",
+      "options": [
+        "side",
+        "space",
+        "roof",
+        "bumper"
+      ],
+      "answer": 0,
+      "explain": "Zijkant is side."
+    },
+    {
+      "id": "hp-wo-009",
+      "type": "choice",
+      "level": "M6",
+      "skill": "woord-engels",
+      "prompt": "Hoe zeg je 'elektrische auto' in het Engels?",
+      "options": [
+        "truck",
+        "van",
+        "electric car",
+        "passenger"
+      ],
+      "answer": 2,
+      "explain": "Elektrische auto is electric car. Electric lijkt op elektrisch, car is auto."
+    },
+    {
+      "id": "hp-wo-010",
+      "type": "type",
+      "level": "M6",
+      "skill": "woord-betekenis",
+      "prompt": "Schrijf het Nederlandse woord voor 'roof'.",
+      "answer": [
+        "dak",
+        "Dak"
+      ],
+      "explain": "Roof betekent dak."
+    },
+    {
+      "id": "hp-wo-011",
+      "type": "type",
+      "level": "M6",
+      "skill": "woord-betekenis",
+      "prompt": "Schrijf het Nederlandse woord voor 'ladder'.",
+      "answer": [
+        "ladder",
+        "Ladder"
+      ],
+      "explain": "Ladder betekent ladder. In het Engels en het Nederlands is het hetzelfde woord."
+    },
+    {
+      "id": "hp-wo-012",
+      "type": "type",
+      "level": "M6",
+      "skill": "woord-betekenis",
+      "prompt": "Schrijf het Nederlandse woord voor 'windows'.",
+      "answer": [
+        "ramen",
+        "Ramen"
+      ],
+      "explain": "Windows betekent ramen."
+    },
+    {
+      "id": "hp-wo-013",
+      "type": "choice",
+      "level": "E6",
+      "skill": "woord-in-zin",
+      "prompt": "Welk woord past op de stippen? Het betekent: De kat zit op het dak van de bestelbus.",
+      "sentence": "The cat sits on the ... of the van.",
+      "options": [
+        "roof",
+        "bumper",
+        "windows",
+        "passenger"
+      ],
+      "answer": 0,
+      "explain": "Dak is roof. The cat sits on the roof of the van."
+    },
+    {
+      "id": "hp-wo-014",
+      "type": "choice",
+      "level": "E6",
+      "skill": "woord-in-zin",
+      "prompt": "Welk woord past op de stippen? Het betekent: De dino kijkt door de ramen.",
+      "sentence": "The dino looks through the ... .",
+      "options": [
+        "windows",
+        "roof",
+        "side",
+        "ladder"
+      ],
+      "answer": 0,
+      "explain": "Ramen is windows. Door de ramen kun je kijken."
+    },
+    {
+      "id": "hp-wo-015",
+      "type": "choice",
+      "level": "E6",
+      "skill": "woord-in-zin",
+      "prompt": "Welk woord past op de stippen? Het betekent: Papa klimt op de ladder.",
+      "sentence": "Dad climbs up the ... .",
+      "options": [
+        "ladder",
+        "truck",
+        "space",
+        "bumper"
+      ],
+      "answer": 0,
+      "explain": "Ladder is in het Engels ook ladder."
+    },
+    {
+      "id": "hp-wo-016",
+      "type": "choice",
+      "level": "E6",
+      "skill": "woord-in-zin",
+      "prompt": "Welk woord past op de stippen? Het betekent: Er is ruimte voor één passagier.",
+      "sentence": "There is ... for one passenger.",
+      "options": [
+        "space",
+        "roof",
+        "side",
+        "van"
+      ],
+      "answer": 0,
+      "explain": "Ruimte is space."
+    },
+    {
+      "id": "hp-wo-017",
+      "type": "choice",
+      "level": "E6",
+      "skill": "woord-in-zin",
+      "prompt": "Welk woord past op de stippen? Het betekent: Het nummerbord zit op de bumper.",
+      "sentence": "The number plate is on the ... .",
+      "options": [
+        "bumper",
+        "roof",
+        "windows",
+        "passenger"
+      ],
+      "answer": 0,
+      "explain": "Bumper is in het Engels ook bumper."
+    },
+    {
+      "id": "hp-wo-018",
+      "type": "choice",
+      "level": "E6",
+      "skill": "woord-in-zin",
+      "prompt": "Welk woord past op de stippen? Het betekent: De elektrische auto is heel stil.",
+      "sentence": "The ... is very quiet.",
+      "options": [
+        "electric car",
+        "ladder",
+        "roof",
+        "number plate"
+      ],
+      "answer": 0,
+      "explain": "Elektrische auto is electric car."
+    },
+    {
+      "id": "hp-wo-019",
+      "type": "type",
+      "level": "E6",
+      "skill": "woord-spellen",
+      "prompt": "Schrijf het Engelse woord voor 'vrachtwagen'.",
+      "answer": [
+        "truck",
+        "Truck"
+      ],
+      "explain": "Vrachtwagen is truck. Aan het eind staat ck."
+    },
+    {
+      "id": "hp-wo-020",
+      "type": "type",
+      "level": "E6",
+      "skill": "woord-spellen",
+      "prompt": "Schrijf het Engelse woord voor 'passagier'.",
+      "answer": [
+        "passenger",
+        "Passenger"
+      ],
+      "explain": "Passagier is passenger. In het Engels schrijf je e-n-g-e-r aan het eind."
+    },
+    {
+      "id": "hp-wo-021",
+      "type": "type",
+      "level": "E6",
+      "skill": "woord-spellen",
+      "prompt": "Schrijf het Engelse woord voor 'nummerbord'.",
+      "answer": [
+        "number plate",
+        "Number plate"
+      ],
+      "explain": "Nummerbord is number plate: twee woorden, number en plate."
+    },
+    {
+      "id": "hp-wo-022",
+      "type": "type",
+      "level": "E6",
+      "skill": "woord-spellen",
+      "prompt": "Schrijf het Engelse woord voor 'ramen'.",
+      "answer": [
+        "windows",
+        "Windows"
+      ],
+      "explain": "Ramen is windows: window met een s erachter."
+    },
+    {
+      "id": "hp-wo-023",
+      "type": "find-error",
+      "level": "E6",
+      "skill": "woord-spellen",
+      "prompt": "Welk Engels woord is fout geschreven?",
+      "words": [
+        "The",
+        "van",
+        "has",
+        "big",
+        "windos."
+      ],
+      "answer": 4,
+      "correction": "windows",
+      "explain": "Ramen is windows: met een w voor de s."
+    },
+    {
+      "id": "hp-wo-024",
+      "type": "find-error",
+      "level": "E6",
+      "skill": "woord-spellen",
+      "prompt": "Welk Engels woord is fout geschreven?",
+      "words": [
+        "A",
+        "dino",
+        "sits",
+        "on",
+        "the",
+        "ruf."
+      ],
+      "answer": 5,
+      "correction": "roof",
+      "explain": "Dak is roof: met dubbel o en een f."
+    },
+    {
+      "id": "hp-wo-025",
+      "type": "find-error",
+      "level": "E6",
+      "skill": "woord-spellen",
+      "prompt": "Welk Engels woord is fout geschreven?",
+      "words": [
+        "The",
+        "passanger",
+        "waves."
+      ],
+      "answer": 1,
+      "correction": "passenger",
+      "explain": "Passagier is passenger: na de ss komt e-n-g-e-r, geen a."
+    },
+    {
+      "id": "hp-wo-026",
+      "type": "find-error",
+      "level": "E6",
+      "skill": "woord-spellen",
+      "prompt": "Welk Engels woord is fout geschreven? Of is alles goed?",
+      "words": [
+        "The",
+        "truck",
+        "has",
+        "a",
+        "ladder."
+      ],
+      "answer": -1,
+      "correction": null,
+      "explain": "Alles is goed geschreven: truck en ladder."
+    }
+  ]
+}

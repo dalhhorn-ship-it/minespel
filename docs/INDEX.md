@@ -25,7 +25,7 @@
 
 | Ids | File | Range (count) |
 |---|---|---|
-| Acceptance criteria | docs/PRD.md | AC1 to AC352 (343) |
+| Acceptance criteria | docs/PRD.md | AC1 to AC368 (359) |
 | Acceptance criteria | docs/SHOP_PRD.md | AC20 to AC150 (5) |
 | Acceptance criteria | docs/TEST_REPORT.md | AC279 to AC290 (2) |
 | Acceptance criteria | docs/releases/v10.md | AC172 to AC177 (6) |
@@ -37,7 +37,7 @@
 | Acceptance criteria | docs/releases/v22-v24.md | AC292 to AC337 (46) |
 | Acceptance criteria | docs/releases/v3.md | AC192 to AC199 (8) |
 | Acceptance criteria | docs/releases/v9.md | AC166 to AC171 (6) |
-| Decisions | docs/DECISIONS.md | 87 to 147 (61) |
+| Decisions | docs/DECISIONS.md | 87 to 152 (66) |
 | Decisions | docs/archive/decisions-1-86.md | 1 to 86 (86) |
 | Tasks | docs/DISCUSSION.md | V11a, V11b, V11c, V11d, V11e (5) |
 | Tasks | docs/PLAN.md | T21, T32, T52, T56, T22, T61, T62, T63, T64, V22a, V22b, V22c, … (23) |
@@ -48,25 +48,25 @@
 
 | File | Lines | Summary |
 |---|---:|---|
-| CHANGELOG.md | 276 | Written so kids can read it too. Sections: Unreleased:5, 0.16.0:7, 0.15.0:18, 0.14.0:28, 0.13.0:39, 0.12.0:51, 0.11.0:63, 0.10.0:73, 0.9.0:85, 0.8.0:99, 0.7.0:111, 0.6.0 (2026-11-15):128, 0.5.0 (2026-10-24):171, 0.4.0 (2026-10-24):184, 0.3.0 (2026-10-22):194, 0.2.0 (2026-10-19):202, 0.1.0 (2026-10-19):224 |
+| CHANGELOG.md | 288 | Written so kids can read it too. Sections: Unreleased:5, 0.17.0:7, 0.16.0:19, 0.15.0:30, 0.14.0:40, 0.13.0:51, 0.12.0:63, 0.11.0:75, 0.10.0:85, 0.9.0:97, 0.8.0:111, 0.7.0:123, 0.6.0 (2026-11-15):140, 0.5.0 (2026-10-24):183, 0.4.0 (2026-10-24):196, 0.3.0 (2026-10-22):206, 0.2.0 (2026-10-19):214, 0.1.0 (2026-10-19):236 |
 | CLAUDE.md | 71 | A free 3D block world with dinos and short learning breaks (Dutch: taal, rekenen,… |
 | README.md | 78 | Dino Blokwereld is a free 3D block world for kids, played in Dutch on an iPad. Walk… |
-| docs/ARCHITECTURE.md | 408 | Written by the architect after PRD signoff (2026-10-17). Source of truth for how Dino… Sections: Stack and why:5, Folder structure:27, Modules and data flow:189, How modules are loaded:245, State and storage:286, Security and kid safety in…:316, How to run:325, How to test:338, How to deploy:371, Conventions for developers:380, Risks:394 |
-| docs/BACKLOG.md | 273 | Not signed. Changing this file never closes the PRD gate (decision 80). The signed… Sections: Next steps (founder order):5, Rules:26, Ranked backlog:36, Dropped:224, Later:245, Wishes of 2026-11-16 (not…:270 |
-| docs/DECISIONS.md | 69 | Every notable decision. Founder decisions are marked NEEDS FOUNDER until answered, then… |
+| docs/ARCHITECTURE.md | 409 | Written by the architect after PRD signoff (2026-10-17). Source of truth for how Dino… Sections: Stack and why:5, Folder structure:27, Modules and data flow:190, How modules are loaded:246, State and storage:287, Security and kid safety in…:317, How to run:326, How to test:339, How to deploy:372, Conventions for developers:381, Risks:395 |
+| docs/BACKLOG.md | 274 | Not signed. Changing this file never closes the PRD gate (decision 80). The signed… Sections: Next steps (founder order):5, Rules:27, Ranked backlog:37, Dropped:225, Later:246, Wishes of 2026-11-16 (not…:271 |
+| docs/DECISIONS.md | 74 | Every notable decision. Founder decisions are marked NEEDS FOUNDER until answered, then… |
 | docs/DISCUSSION.md | 164 | Review rounds between agents. Newest at the bottom. Keep it short: who said what, what… Sections: v11 Dorp: architect…:7, MONSTERS_PRD review round 1…:99 |
 | docs/FACTORY.md | 113 | Moved out of CLAUDE.md on 2026-10-26 (decision 104) so it is read only when needed. The… |
-| docs/FRICTION.md | 67 | The operator adds a line whenever something goes wrong or feels slow, so /retro has real… |
+| docs/FRICTION.md | 68 | The operator adds a line whenever something goes wrong or feels slow, so /retro has real… |
 | docs/GAME_LOOP_PRD.md | 349 | Status: Draft, not signed. Each release moves into docs/PRD.md section 12 and is signed… Sections: 1. The game loop:13, 2. v12 Dino-Hoed:53, 3. v13 Dino-Eten:134, 4. v14 Bouw-Opdracht:214, 5. Order and dependencies:332, 6. Not picked yet:338 |
 | docs/HANDOFF.md | 31 | Ship v22 Duidelijke mol en kompas (0.13.0), v23 Lavakip-bar (0.14.0) and v24 Geluid… |
 | docs/IDEA.md | 81 | "Create a 3D minecraft education kind of game but then also with dinosaurs, and every 5… |
 | docs/MONSTERS_PRD.md | 494 | Status: DRAFT, revised after review round 1 (2026-11-15). Not signed. The founder… Sections: 1. How it fits the game today:25, 2. v17 Ridders (ships after…:126, 3. v18 Zwarte bubbel (ships…:201, 4. v16 Monstermol (ships…:278, 5. v19 Ridderuitrusting:340, 6. v20 Diepe edelstenen:401, 7. v21 Meer uitrusting…:447, 8. Founder questions:473 |
 | docs/PLAN.md | 78 | Task graph written by the architect on 2026-10-17 from the signed PRD. The operator… |
 | docs/PLATFORM.md | 39 | Moved out of CLAUDE.md on 2026-10-26 (decision 104). Read this when a task touches the… |
-| docs/PRD.md | 1112 | Status: APPROVED by Founder on 2026-11-16 Sections: 1. Summary:9, 2. Users:14, 3. Goals and success:21, 4. What the app is today (v1…:31, 5. Release backlog:391, 6. User flows:394, 7. Acceptance criteria:483, 8. Look, sound and feel:881, 9. Kid safety and privacy:897, 10. Constraints:915, 11. Risks and decisions:926, 12. Releases:1024 |
+| docs/PRD.md | 1204 | Status: APPROVED by Founder (in chat, 2026-11-30: Knop per les erbij) on 2026-11-30 Sections: 1. Summary:11, 2. Users:16, 3. Goals and success:23, 4. What the app is today (v1…:33, 5. Release backlog:393, 6. User flows:396, 7. Acceptance criteria:485, 8. Look, sound and feel:883, 9. Kid safety and privacy:899, 10. Constraints:917, 11. Risks and decisions:928, 12. Releases:1026 |
 | docs/RETRO.md | 25 | Written by /retro. Newest at the bottom. Factory level learnings are also saved in… |
 | docs/SHOP_PRD.md | 108 | Document Status: Approved Addendum (docs/SHOP_PRD.md — companion to docs/PRD.md) |
-| docs/STATUS.md | 59 | Phase: small releases. Live on main: 0.6.0 to 0.9.0 (PR #25, #26, #27): v3 Dino's… |
+| docs/STATUS.md | 61 | Phase: small releases. Live on main: 0.6.0 to 0.9.0 (PR #25, #26, #27): v3 Dino's… |
 | docs/TECH-DEBT.md | 34 | Known tech debt in one table. Major means it can cost the kids their builds or points.… |
 | docs/TEST_REPORT.md | 351 | Full ./scripts/check.sh on this branch, WebKit: lint, typecheck, 1922 unit tests in 196… Sections: v22 to v24 (0.13.0 to…:3, v21 Meer uitrusting…:19, v20 Diepe edelstenen…:33, v19 Ridderuitrusting…:47, v16 Monstermol (0.9.0), V16e…:60, v15 Grote wereld (0.8.0),…:84, v18 Zwarte bubbel (0.7.0,…:109, v17 Ridders (0.7.0, part A),…:126, v11 Dorp (0.5.0):139, R1 Boot safety (R1d):223, v9 Eerlijke punten (0.3.0):241, v2 Gouden ei (0.2.0):266, Summary:338, Acceptance criteria coverage:341, Bugs:345, Kid safety and accessibility:349, Screenshots:351 |
 | docs/UI_REVIEW.md | 159 | Screenshots are not in git (44 MB). Run npm run test:e2e:ui-review to regenerate them in… Sections: How this was done:10, Why the founder sees buttons…:21, Screen map:30, Findings:58, Way back, in the same place?:135, What is good and should stay:142, Questions for the founder:153 |

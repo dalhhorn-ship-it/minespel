@@ -122,6 +122,7 @@ src/
     taal.ts                 loads docs/modules/cito-taalverzorging at build time
     catalog.ts              all modules (built in + own), lookups, usable items
     switches.ts             on and off tree, levels, topic overrides, presets, weights
+    focus.ts                the focus step (v26): one lesson on, every other off, once per focus id; called in app/boot.ts after the catalog loads
     own-modules.ts          parent made modules: create, edit, copy, delete, ids
     module-io.ts            export and import of module files, conflicts
     punctuate-parse.ts      sentence with commas to words + gaps

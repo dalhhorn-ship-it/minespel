@@ -1,0 +1,806 @@
+{
+  "id": "blad",
+  "title": "Precies van het blad",
+  "groups": [
+    5,
+    6
+  ],
+  "lesson": {
+    "pages": [
+      {
+        "title": "Het blad van H.A.P.P.Y",
+        "text": "Dit staat op het blad. Leer de woorden en zinnen precies zoals ze hier staan: eerst het Engels, dan het Nederlands. In deze toets komt alleen wat op het blad staat.",
+        "examples": [
+          {
+            "good": "windows = ramen"
+          },
+          {
+            "good": "van = bestelbus"
+          },
+          {
+            "good": "truck = vrachtwagen"
+          },
+          {
+            "good": "side = zijkant"
+          },
+          {
+            "good": "bumper = bumper"
+          },
+          {
+            "good": "roof = dak"
+          },
+          {
+            "good": "ladder = ladder"
+          },
+          {
+            "good": "electric car = elektrische auto"
+          },
+          {
+            "good": "number plate = nummerbord"
+          },
+          {
+            "good": "space = ruimte"
+          },
+          {
+            "good": "passenger = passagier"
+          },
+          {
+            "good": "Can you spell it for me, please? = Kun je het spellen voor me, a.u.b.?"
+          },
+          {
+            "good": "What does it look like? = Hoe ziet het eruit?"
+          },
+          {
+            "good": "It’s a big, blue truck. = Het is een grote, blauwe vrachtwagen."
+          },
+          {
+            "good": "There’s a logo on the side. = Er staat een logo op de zijkant."
+          },
+          {
+            "good": "It has blue and silver letters on the side. = Het heeft blauwe en zilveren letters op de zijkant."
+          },
+          {
+            "good": "Where is it from? = Waar komt het vandaan?"
+          }
+        ],
+        "tip": "Dek het Nederlands af en zeg wat het Engels betekent. Dan andersom."
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "hp-bl-001",
+      "type": "choice",
+      "level": "M6",
+      "skill": "blad-woord-betekenis",
+      "prompt": "Wat betekent 'windows'?",
+      "options": [
+        "ramen",
+        "bestelbus",
+        "vrachtwagen",
+        "zijkant"
+      ],
+      "answer": 0,
+      "explain": "Op het blad staat: windows = ramen."
+    },
+    {
+      "id": "hp-bl-002",
+      "type": "choice",
+      "level": "M6",
+      "skill": "blad-woord-engels",
+      "prompt": "Hoe zeg je 'ramen' in het Engels?",
+      "options": [
+        "van",
+        "windows",
+        "truck",
+        "side"
+      ],
+      "answer": 1,
+      "explain": "Op het blad staat: ramen = windows."
+    },
+    {
+      "id": "hp-bl-003",
+      "type": "type",
+      "level": "E6",
+      "skill": "blad-woord-schrijven",
+      "prompt": "Schrijf in het Engels, precies zoals op het blad: 'ramen'",
+      "answer": [
+        "windows",
+        "Windows"
+      ],
+      "explain": "Op het blad staat: ramen = windows. Let op elke letter."
+    },
+    {
+      "id": "hp-bl-004",
+      "type": "choice",
+      "level": "M6",
+      "skill": "blad-woord-betekenis",
+      "prompt": "Wat betekent 'van'?",
+      "options": [
+        "vrachtwagen",
+        "zijkant",
+        "bumper",
+        "bestelbus"
+      ],
+      "answer": 3,
+      "explain": "Op het blad staat: van = bestelbus."
+    },
+    {
+      "id": "hp-bl-005",
+      "type": "choice",
+      "level": "M6",
+      "skill": "blad-woord-engels",
+      "prompt": "Hoe zeg je 'bestelbus' in het Engels?",
+      "options": [
+        "van",
+        "truck",
+        "side",
+        "bumper"
+      ],
+      "answer": 0,
+      "explain": "Op het blad staat: bestelbus = van."
+    },
+    {
+      "id": "hp-bl-006",
+      "type": "type",
+      "level": "E6",
+      "skill": "blad-woord-schrijven",
+      "prompt": "Schrijf in het Engels, precies zoals op het blad: 'bestelbus'",
+      "answer": [
+        "van",
+        "Van"
+      ],
+      "explain": "Op het blad staat: bestelbus = van. Let op elke letter."
+    },
+    {
+      "id": "hp-bl-007",
+      "type": "choice",
+      "level": "M6",
+      "skill": "blad-woord-betekenis",
+      "prompt": "Wat betekent 'truck'?",
+      "options": [
+        "zijkant",
+        "bumper",
+        "vrachtwagen",
+        "dak"
+      ],
+      "answer": 2,
+      "explain": "Op het blad staat: truck = vrachtwagen."
+    },
+    {
+      "id": "hp-bl-008",
+      "type": "choice",
+      "level": "M6",
+      "skill": "blad-woord-engels",
+      "prompt": "Hoe zeg je 'vrachtwagen' in het Engels?",
+      "options": [
+        "side",
+        "bumper",
+        "roof",
+        "truck"
+      ],
+      "answer": 3,
+      "explain": "Op het blad staat: vrachtwagen = truck."
+    },
+    {
+      "id": "hp-bl-009",
+      "type": "type",
+      "level": "E6",
+      "skill": "blad-woord-schrijven",
+      "prompt": "Schrijf in het Engels, precies zoals op het blad: 'vrachtwagen'",
+      "answer": [
+        "truck",
+        "Truck"
+      ],
+      "explain": "Op het blad staat: vrachtwagen = truck. Let op elke letter."
+    },
+    {
+      "id": "hp-bl-010",
+      "type": "choice",
+      "level": "M6",
+      "skill": "blad-woord-betekenis",
+      "prompt": "Wat betekent 'side'?",
+      "options": [
+        "bumper",
+        "zijkant",
+        "dak",
+        "ladder"
+      ],
+      "answer": 1,
+      "explain": "Op het blad staat: side = zijkant."
+    },
+    {
+      "id": "hp-bl-011",
+      "type": "choice",
+      "level": "M6",
+      "skill": "blad-woord-engels",
+      "prompt": "Hoe zeg je 'zijkant' in het Engels?",
+      "options": [
+        "bumper",
+        "roof",
+        "side",
+        "ladder"
+      ],
+      "answer": 2,
+      "explain": "Op het blad staat: zijkant = side."
+    },
+    {
+      "id": "hp-bl-012",
+      "type": "type",
+      "level": "E6",
+      "skill": "blad-woord-schrijven",
+      "prompt": "Schrijf in het Engels, precies zoals op het blad: 'zijkant'",
+      "answer": [
+        "side",
+        "Side"
+      ],
+      "explain": "Op het blad staat: zijkant = side. Let op elke letter."
+    },
+    {
+      "id": "hp-bl-013",
+      "type": "choice",
+      "level": "M6",
+      "skill": "blad-woord-betekenis",
+      "prompt": "Wat betekent 'bumper'?",
+      "options": [
+        "bumper",
+        "dak",
+        "ladder",
+        "elektrische auto"
+      ],
+      "answer": 0,
+      "explain": "Op het blad staat: bumper = bumper."
+    },
+    {
+      "id": "hp-bl-014",
+      "type": "choice",
+      "level": "M6",
+      "skill": "blad-woord-engels",
+      "prompt": "Hoe zeg je 'bumper' in het Engels?",
+      "options": [
+        "roof",
+        "bumper",
+        "ladder",
+        "electric car"
+      ],
+      "answer": 1,
+      "explain": "Op het blad staat: bumper = bumper."
+    },
+    {
+      "id": "hp-bl-015",
+      "type": "type",
+      "level": "E6",
+      "skill": "blad-woord-schrijven",
+      "prompt": "Schrijf in het Engels, precies zoals op het blad: 'bumper'",
+      "answer": [
+        "bumper",
+        "Bumper"
+      ],
+      "explain": "Op het blad staat: bumper = bumper. Let op elke letter."
+    },
+    {
+      "id": "hp-bl-016",
+      "type": "choice",
+      "level": "M6",
+      "skill": "blad-woord-betekenis",
+      "prompt": "Wat betekent 'roof'?",
+      "options": [
+        "ladder",
+        "elektrische auto",
+        "nummerbord",
+        "dak"
+      ],
+      "answer": 3,
+      "explain": "Op het blad staat: roof = dak."
+    },
+    {
+      "id": "hp-bl-017",
+      "type": "choice",
+      "level": "M6",
+      "skill": "blad-woord-engels",
+      "prompt": "Hoe zeg je 'dak' in het Engels?",
+      "options": [
+        "roof",
+        "ladder",
+        "electric car",
+        "number plate"
+      ],
+      "answer": 0,
+      "explain": "Op het blad staat: dak = roof."
+    },
+    {
+      "id": "hp-bl-018",
+      "type": "type",
+      "level": "E6",
+      "skill": "blad-woord-schrijven",
+      "prompt": "Schrijf in het Engels, precies zoals op het blad: 'dak'",
+      "answer": [
+        "roof",
+        "Roof"
+      ],
+      "explain": "Op het blad staat: dak = roof. Let op elke letter."
+    },
+    {
+      "id": "hp-bl-019",
+      "type": "choice",
+      "level": "M6",
+      "skill": "blad-woord-betekenis",
+      "prompt": "Wat betekent 'ladder'?",
+      "options": [
+        "elektrische auto",
+        "nummerbord",
+        "ladder",
+        "ruimte"
+      ],
+      "answer": 2,
+      "explain": "Op het blad staat: ladder = ladder."
+    },
+    {
+      "id": "hp-bl-020",
+      "type": "choice",
+      "level": "M6",
+      "skill": "blad-woord-engels",
+      "prompt": "Hoe zeg je 'ladder' in het Engels?",
+      "options": [
+        "electric car",
+        "number plate",
+        "space",
+        "ladder"
+      ],
+      "answer": 3,
+      "explain": "Op het blad staat: ladder = ladder."
+    },
+    {
+      "id": "hp-bl-021",
+      "type": "type",
+      "level": "E6",
+      "skill": "blad-woord-schrijven",
+      "prompt": "Schrijf in het Engels, precies zoals op het blad: 'ladder'",
+      "answer": [
+        "ladder",
+        "Ladder"
+      ],
+      "explain": "Op het blad staat: ladder = ladder. Let op elke letter."
+    },
+    {
+      "id": "hp-bl-022",
+      "type": "choice",
+      "level": "M6",
+      "skill": "blad-woord-betekenis",
+      "prompt": "Wat betekent 'electric car'?",
+      "options": [
+        "nummerbord",
+        "elektrische auto",
+        "ruimte",
+        "passagier"
+      ],
+      "answer": 1,
+      "explain": "Op het blad staat: electric car = elektrische auto."
+    },
+    {
+      "id": "hp-bl-023",
+      "type": "choice",
+      "level": "M6",
+      "skill": "blad-woord-engels",
+      "prompt": "Hoe zeg je 'elektrische auto' in het Engels?",
+      "options": [
+        "number plate",
+        "space",
+        "electric car",
+        "passenger"
+      ],
+      "answer": 2,
+      "explain": "Op het blad staat: elektrische auto = electric car."
+    },
+    {
+      "id": "hp-bl-024",
+      "type": "type",
+      "level": "E6",
+      "skill": "blad-woord-schrijven",
+      "prompt": "Schrijf in het Engels, precies zoals op het blad: 'elektrische auto'",
+      "answer": [
+        "electric car",
+        "Electric car"
+      ],
+      "explain": "Op het blad staat: elektrische auto = electric car. Let op elke letter."
+    },
+    {
+      "id": "hp-bl-025",
+      "type": "choice",
+      "level": "M6",
+      "skill": "blad-woord-betekenis",
+      "prompt": "Wat betekent 'number plate'?",
+      "options": [
+        "nummerbord",
+        "ruimte",
+        "passagier",
+        "ramen"
+      ],
+      "answer": 0,
+      "explain": "Op het blad staat: number plate = nummerbord."
+    },
+    {
+      "id": "hp-bl-026",
+      "type": "choice",
+      "level": "M6",
+      "skill": "blad-woord-engels",
+      "prompt": "Hoe zeg je 'nummerbord' in het Engels?",
+      "options": [
+        "space",
+        "number plate",
+        "passenger",
+        "windows"
+      ],
+      "answer": 1,
+      "explain": "Op het blad staat: nummerbord = number plate."
+    },
+    {
+      "id": "hp-bl-027",
+      "type": "type",
+      "level": "E6",
+      "skill": "blad-woord-schrijven",
+      "prompt": "Schrijf in het Engels, precies zoals op het blad: 'nummerbord'",
+      "answer": [
+        "number plate",
+        "Number plate"
+      ],
+      "explain": "Op het blad staat: nummerbord = number plate. Let op elke letter."
+    },
+    {
+      "id": "hp-bl-028",
+      "type": "choice",
+      "level": "M6",
+      "skill": "blad-woord-betekenis",
+      "prompt": "Wat betekent 'space'?",
+      "options": [
+        "passagier",
+        "ramen",
+        "bestelbus",
+        "ruimte"
+      ],
+      "answer": 3,
+      "explain": "Op het blad staat: space = ruimte."
+    },
+    {
+      "id": "hp-bl-029",
+      "type": "choice",
+      "level": "M6",
+      "skill": "blad-woord-engels",
+      "prompt": "Hoe zeg je 'ruimte' in het Engels?",
+      "options": [
+        "space",
+        "passenger",
+        "windows",
+        "van"
+      ],
+      "answer": 0,
+      "explain": "Op het blad staat: ruimte = space."
+    },
+    {
+      "id": "hp-bl-030",
+      "type": "type",
+      "level": "E6",
+      "skill": "blad-woord-schrijven",
+      "prompt": "Schrijf in het Engels, precies zoals op het blad: 'ruimte'",
+      "answer": [
+        "space",
+        "Space"
+      ],
+      "explain": "Op het blad staat: ruimte = space. Let op elke letter."
+    },
+    {
+      "id": "hp-bl-031",
+      "type": "choice",
+      "level": "M6",
+      "skill": "blad-woord-betekenis",
+      "prompt": "Wat betekent 'passenger'?",
+      "options": [
+        "ramen",
+        "bestelbus",
+        "passagier",
+        "vrachtwagen"
+      ],
+      "answer": 2,
+      "explain": "Op het blad staat: passenger = passagier."
+    },
+    {
+      "id": "hp-bl-032",
+      "type": "choice",
+      "level": "M6",
+      "skill": "blad-woord-engels",
+      "prompt": "Hoe zeg je 'passagier' in het Engels?",
+      "options": [
+        "windows",
+        "van",
+        "truck",
+        "passenger"
+      ],
+      "answer": 3,
+      "explain": "Op het blad staat: passagier = passenger."
+    },
+    {
+      "id": "hp-bl-033",
+      "type": "type",
+      "level": "E6",
+      "skill": "blad-woord-schrijven",
+      "prompt": "Schrijf in het Engels, precies zoals op het blad: 'passagier'",
+      "answer": [
+        "passenger",
+        "Passenger"
+      ],
+      "explain": "Op het blad staat: passagier = passenger. Let op elke letter."
+    },
+    {
+      "id": "hp-bl-034",
+      "type": "choice",
+      "level": "M6",
+      "skill": "blad-zin-betekenis",
+      "prompt": "Wat betekent 'Can you spell it for me, please?'?",
+      "options": [
+        "Hoe ziet het eruit?",
+        "Kun je het spellen voor me, a.u.b.?",
+        "Het is een grote, blauwe vrachtwagen.",
+        "Er staat een logo op de zijkant."
+      ],
+      "answer": 1,
+      "explain": "Op het blad staat: Can you spell it for me, please? = Kun je het spellen voor me, a.u.b.?."
+    },
+    {
+      "id": "hp-bl-035",
+      "type": "choice",
+      "level": "M6",
+      "skill": "blad-zin-engels",
+      "prompt": "Hoe zeg je 'Kun je het spellen voor me, a.u.b.?' in het Engels?",
+      "options": [
+        "What does it look like?",
+        "It’s a big, blue truck.",
+        "Can you spell it for me, please?",
+        "There’s a logo on the side."
+      ],
+      "answer": 2,
+      "explain": "Op het blad staat: Kun je het spellen voor me, a.u.b.? = Can you spell it for me, please?."
+    },
+    {
+      "id": "hp-bl-036",
+      "type": "type",
+      "level": "E6",
+      "skill": "blad-zin-schrijven",
+      "prompt": "Schrijf in het Engels, precies zoals op het blad: 'Kun je het spellen voor me, a.u.b.?'",
+      "answer": [
+        "Can you spell it for me, please?",
+        "Can you spell it for me, please",
+        "can you spell it for me, please?",
+        "can you spell it for me, please"
+      ],
+      "explain": "Op het blad staat: Kun je het spellen voor me, a.u.b.? = Can you spell it for me, please?. Let op elke letter."
+    },
+    {
+      "id": "hp-bl-037",
+      "type": "choice",
+      "level": "M6",
+      "skill": "blad-zin-betekenis",
+      "prompt": "Wat betekent 'What does it look like?'?",
+      "options": [
+        "Hoe ziet het eruit?",
+        "Het is een grote, blauwe vrachtwagen.",
+        "Er staat een logo op de zijkant.",
+        "Het heeft blauwe en zilveren letters op de zijkant."
+      ],
+      "answer": 0,
+      "explain": "Op het blad staat: What does it look like? = Hoe ziet het eruit?."
+    },
+    {
+      "id": "hp-bl-038",
+      "type": "choice",
+      "level": "M6",
+      "skill": "blad-zin-engels",
+      "prompt": "Hoe zeg je 'Hoe ziet het eruit?' in het Engels?",
+      "options": [
+        "It’s a big, blue truck.",
+        "What does it look like?",
+        "There’s a logo on the side.",
+        "It has blue and silver letters on the side."
+      ],
+      "answer": 1,
+      "explain": "Op het blad staat: Hoe ziet het eruit? = What does it look like?."
+    },
+    {
+      "id": "hp-bl-039",
+      "type": "type",
+      "level": "E6",
+      "skill": "blad-zin-schrijven",
+      "prompt": "Schrijf in het Engels, precies zoals op het blad: 'Hoe ziet het eruit?'",
+      "answer": [
+        "What does it look like?",
+        "What does it look like",
+        "what does it look like?",
+        "what does it look like"
+      ],
+      "explain": "Op het blad staat: Hoe ziet het eruit? = What does it look like?. Let op elke letter."
+    },
+    {
+      "id": "hp-bl-040",
+      "type": "choice",
+      "level": "M6",
+      "skill": "blad-zin-betekenis",
+      "prompt": "Wat betekent 'It’s a big, blue truck.'?",
+      "options": [
+        "Er staat een logo op de zijkant.",
+        "Het heeft blauwe en zilveren letters op de zijkant.",
+        "Waar komt het vandaan?",
+        "Het is een grote, blauwe vrachtwagen."
+      ],
+      "answer": 3,
+      "explain": "Op het blad staat: It’s a big, blue truck. = Het is een grote, blauwe vrachtwagen.."
+    },
+    {
+      "id": "hp-bl-041",
+      "type": "choice",
+      "level": "M6",
+      "skill": "blad-zin-engels",
+      "prompt": "Hoe zeg je 'Het is een grote, blauwe vrachtwagen.' in het Engels?",
+      "options": [
+        "It’s a big, blue truck.",
+        "There’s a logo on the side.",
+        "It has blue and silver letters on the side.",
+        "Where is it from?"
+      ],
+      "answer": 0,
+      "explain": "Op het blad staat: Het is een grote, blauwe vrachtwagen. = It’s a big, blue truck.."
+    },
+    {
+      "id": "hp-bl-042",
+      "type": "type",
+      "level": "E6",
+      "skill": "blad-zin-schrijven",
+      "prompt": "Schrijf in het Engels, precies zoals op het blad: 'Het is een grote, blauwe vrachtwagen.'",
+      "answer": [
+        "It’s a big, blue truck.",
+        "It’s a big, blue truck",
+        "It's a big, blue truck.",
+        "It's a big, blue truck",
+        "it’s a big, blue truck.",
+        "it’s a big, blue truck",
+        "it's a big, blue truck.",
+        "it's a big, blue truck"
+      ],
+      "explain": "Op het blad staat: Het is een grote, blauwe vrachtwagen. = It’s a big, blue truck.. Let op elke letter."
+    },
+    {
+      "id": "hp-bl-043",
+      "type": "choice",
+      "level": "M6",
+      "skill": "blad-zin-betekenis",
+      "prompt": "Wat betekent 'There’s a logo on the side.'?",
+      "options": [
+        "Het heeft blauwe en zilveren letters op de zijkant.",
+        "Waar komt het vandaan?",
+        "Er staat een logo op de zijkant.",
+        "Kun je het spellen voor me, a.u.b.?"
+      ],
+      "answer": 2,
+      "explain": "Op het blad staat: There’s a logo on the side. = Er staat een logo op de zijkant.."
+    },
+    {
+      "id": "hp-bl-044",
+      "type": "choice",
+      "level": "M6",
+      "skill": "blad-zin-engels",
+      "prompt": "Hoe zeg je 'Er staat een logo op de zijkant.' in het Engels?",
+      "options": [
+        "It has blue and silver letters on the side.",
+        "Where is it from?",
+        "Can you spell it for me, please?",
+        "There’s a logo on the side."
+      ],
+      "answer": 3,
+      "explain": "Op het blad staat: Er staat een logo op de zijkant. = There’s a logo on the side.."
+    },
+    {
+      "id": "hp-bl-045",
+      "type": "type",
+      "level": "E6",
+      "skill": "blad-zin-schrijven",
+      "prompt": "Schrijf in het Engels, precies zoals op het blad: 'Er staat een logo op de zijkant.'",
+      "answer": [
+        "There’s a logo on the side.",
+        "There’s a logo on the side",
+        "There's a logo on the side.",
+        "There's a logo on the side",
+        "there’s a logo on the side.",
+        "there’s a logo on the side",
+        "there's a logo on the side.",
+        "there's a logo on the side"
+      ],
+      "explain": "Op het blad staat: Er staat een logo op de zijkant. = There’s a logo on the side.. Let op elke letter."
+    },
+    {
+      "id": "hp-bl-046",
+      "type": "choice",
+      "level": "M6",
+      "skill": "blad-zin-betekenis",
+      "prompt": "Wat betekent 'It has blue and silver letters on the side.'?",
+      "options": [
+        "Waar komt het vandaan?",
+        "Het heeft blauwe en zilveren letters op de zijkant.",
+        "Kun je het spellen voor me, a.u.b.?",
+        "Hoe ziet het eruit?"
+      ],
+      "answer": 1,
+      "explain": "Op het blad staat: It has blue and silver letters on the side. = Het heeft blauwe en zilveren letters op de zijkant.."
+    },
+    {
+      "id": "hp-bl-047",
+      "type": "choice",
+      "level": "M6",
+      "skill": "blad-zin-engels",
+      "prompt": "Hoe zeg je 'Het heeft blauwe en zilveren letters op de zijkant.' in het Engels?",
+      "options": [
+        "Where is it from?",
+        "Can you spell it for me, please?",
+        "It has blue and silver letters on the side.",
+        "What does it look like?"
+      ],
+      "answer": 2,
+      "explain": "Op het blad staat: Het heeft blauwe en zilveren letters op de zijkant. = It has blue and silver letters on the side.."
+    },
+    {
+      "id": "hp-bl-048",
+      "type": "type",
+      "level": "E6",
+      "skill": "blad-zin-schrijven",
+      "prompt": "Schrijf in het Engels, precies zoals op het blad: 'Het heeft blauwe en zilveren letters op de zijkant.'",
+      "answer": [
+        "It has blue and silver letters on the side.",
+        "It has blue and silver letters on the side",
+        "it has blue and silver letters on the side.",
+        "it has blue and silver letters on the side"
+      ],
+      "explain": "Op het blad staat: Het heeft blauwe en zilveren letters op de zijkant. = It has blue and silver letters on the side.. Let op elke letter."
+    },
+    {
+      "id": "hp-bl-049",
+      "type": "choice",
+      "level": "M6",
+      "skill": "blad-zin-betekenis",
+      "prompt": "Wat betekent 'Where is it from?'?",
+      "options": [
+        "Waar komt het vandaan?",
+        "Kun je het spellen voor me, a.u.b.?",
+        "Hoe ziet het eruit?",
+        "Het is een grote, blauwe vrachtwagen."
+      ],
+      "answer": 0,
+      "explain": "Op het blad staat: Where is it from? = Waar komt het vandaan?."
+    },
+    {
+      "id": "hp-bl-050",
+      "type": "choice",
+      "level": "M6",
+      "skill": "blad-zin-engels",
+      "prompt": "Hoe zeg je 'Waar komt het vandaan?' in het Engels?",
+      "options": [
+        "Can you spell it for me, please?",
+        "Where is it from?",
+        "What does it look like?",
+        "It’s a big, blue truck."
+      ],
+      "answer": 1,
+      "explain": "Op het blad staat: Waar komt het vandaan? = Where is it from?."
+    },
+    {
+      "id": "hp-bl-051",
+      "type": "type",
+      "level": "E6",
+      "skill": "blad-zin-schrijven",
+      "prompt": "Schrijf in het Engels, precies zoals op het blad: 'Waar komt het vandaan?'",
+      "answer": [
+        "Where is it from?",
+        "Where is it from",
+        "where is it from?",
+        "where is it from"
+      ],
+      "explain": "Op het blad staat: Waar komt het vandaan? = Where is it from?. Let op elke letter."
+    }
+  ]
+}
