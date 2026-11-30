@@ -1,6 +1,6 @@
 # PRD: Dino Blokwereld (working title)
 
-Status: READY FOR SIGNOFF
+Status: APPROVED by Founder (in chat, 2026-11-30) on 2026-11-30
 
 This signoff archives v22 Duidelijke mol en kompas (0.13.0), v23 Lavakip-bar (0.14.0) and v24 Geluid dichtbij (0.15.0) in `docs/releases/v22-v24.md`, all live (PR #29), and moves their criteria AC292 to AC337 into section 7 without tags.
 
