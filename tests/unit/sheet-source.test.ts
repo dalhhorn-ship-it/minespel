@@ -1,4 +1,4 @@
-// Decision 127: validate.py checks the `blad` topic of a sheet module against its BRON.md.
+// Decisions 127 and 153: validate.py checks every topic of a sheet module against its BRON.md.
 // The app's validate.ts does not read BRON.md (it is not in the bundle), so only validate.py has this rule.
 import { describe, expect, it } from 'vitest';
 
@@ -35,7 +35,7 @@ function copyWith(file: string, change: (text: string) => string): string {
   return dir;
 }
 
-describe('sheet source check in validate.py (decision 127)', () => {
+describe('sheet source check in validate.py (decisions 127 and 153)', () => {
   it('passes the real sheet module', () => {
     expect(python('docs/modules/engels-runaway').ok).toBe(true);
   });
@@ -45,7 +45,19 @@ describe('sheet source check in validate.py (decision 127)', () => {
     try {
       const r = python(dir);
       expect(r.ok).toBe(false);
-      expect(r.out).toContain("'lader' is not in BRON.md");
+      expect(r.out).toContain("'lader' is not a line side of BRON.md");
+    } finally {
+      node.fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('AC: fails when a practice topic (not only blad) has a distractor that is not on the sheet', () => {
+    const dir = copyWith('woorden.json', (t) => t.replace('"oplader"', '"lader"'));
+    try {
+      const r = python(dir);
+      expect(r.ok).toBe(false);
+      expect(r.out).toContain("woorden.json item");
+      expect(r.out).toContain("'lader' is not a line side of BRON.md");
     } finally {
       node.fs.rmSync(dir, { recursive: true, force: true });
     }
@@ -56,7 +68,7 @@ describe('sheet source check in validate.py (decision 127)', () => {
     try {
       const r = python(dir);
       expect(r.ok).toBe(false);
-      expect(r.out).toContain("'Sorry.' is not in BRON.md");
+      expect(r.out).toContain("'Sorry.' is not a line side of BRON.md");
     } finally {
       node.fs.rmSync(dir, { recursive: true, force: true });
     }

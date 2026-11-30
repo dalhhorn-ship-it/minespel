@@ -10,23 +10,21 @@
       {
         "title": "Wat betekent de Engelse zin?",
         "skill": "zin-betekenis",
-        "text": "Een Engelse zin vertaal je niet altijd woord voor woord. Kijk wat de hele zin wil zeggen.",
+        "text": "Dit staat op het blad. Kijk naar het Engels en zeg wat het Nederlands is.",
         "examples": [
           {
             "good": "What does it look like? = Hoe ziet het eruit?"
           },
           {
-            "good": "Where is it from? = Waar komt het vandaan?",
-            "bad": "Where is it from? = Waar is het?",
-            "why": "From betekent vandaan. Je vraagt waar het vandaan komt."
+            "good": "Where is it from? = Waar komt het vandaan?"
           }
         ],
-        "tip": "Please betekent alsjeblieft. Op het blad staat het kort: a.u.b."
+        "tip": "Op het blad staat: What does it look like? = Hoe ziet het eruit?"
       },
       {
         "title": "Van Nederlands naar Engels",
         "skill": "zin-engels",
-        "text": "Nu andersom. Let op de kleuren en de kleine woorden. Blauw is blue, zilver is silver. Op de zijkant is on the side.",
+        "text": "Nu andersom. Je ziet het Nederlands en schrijft het Engels, precies zoals op het blad.",
         "examples": [
           {
             "good": "Het is een grote, blauwe vrachtwagen. = It’s a big, blue truck."
@@ -35,26 +33,12 @@
             "good": "Er staat een logo op de zijkant. = There’s a logo on the side."
           }
         ],
-        "tip": "It’s is kort voor it is. There’s is kort voor there is."
-      },
-      {
-        "title": "Welke zin past?",
-        "skill": "zin-gebruiken",
-        "text": "Je beschrijft een auto of vrachtwagen. Eerst vraag je hoe hij eruitziet. Dan vertel je het: hoe groot, welke kleur, wat er op de zijkant staat.",
-        "examples": [
-          {
-            "good": "What does it look like? It’s a big, blue truck."
-          },
-          {
-            "good": "Can you spell it for me, please?"
-          }
-        ],
-        "tip": "Een vraag eindigt op een vraagteken. Een antwoord eindigt op een punt."
+        "tip": "Op het blad staat: It’s a big, blue truck. = Het is een grote, blauwe vrachtwagen."
       },
       {
         "title": "Maak de zin af",
         "skill": "zin-afmaken",
-        "text": "Er mist een woord in de zin. Ken je de hele zin? Dan weet je welk woord er mist.",
+        "text": "Er mist een woord. Ken je de hele zin van het blad? Dan weet je welk woord er mist.",
         "examples": [
           {
             "good": "Where is it from?"
@@ -63,7 +47,7 @@
             "good": "It has blue and silver letters on the side."
           }
         ],
-        "tip": "Speel het na: een kijkt naar een auto op straat, de ander vraagt hoe hij eruitziet."
+        "tip": "Op het blad staat: Where is it from? = Waar komt het vandaan?"
       }
     ]
   },
@@ -73,7 +57,7 @@
       "type": "choice",
       "level": "M6",
       "skill": "zin-betekenis",
-      "prompt": "Wat betekent 'What does it look like?'?",
+      "prompt": "Wat betekent 'What does it look like?'",
       "options": [
         "Hoe ziet het eruit?",
         "Waar komt het vandaan?",
@@ -81,52 +65,52 @@
         "Er staat een logo op de zijkant."
       ],
       "answer": 0,
-      "explain": "What does it look like? betekent Hoe ziet het eruit? Look betekent kijken of eruitzien."
+      "explain": "Op het blad staat: What does it look like? = Hoe ziet het eruit?"
     },
     {
       "id": "hp-zi-002",
       "type": "choice",
       "level": "M6",
       "skill": "zin-betekenis",
-      "prompt": "Wat betekent 'Where is it from?'?",
+      "prompt": "Wat betekent 'Where is it from?'",
       "options": [
         "Hoe ziet het eruit?",
         "Waar komt het vandaan?",
-        "Waar is het?",
-        "Wie is het?"
+        "Het heeft blauwe en zilveren letters op de zijkant.",
+        "Kun je het spellen voor me, a.u.b.?"
       ],
       "answer": 1,
-      "explain": "Where is it from? betekent Waar komt het vandaan? Let op from: dat betekent vandaan."
+      "explain": "Op het blad staat: Where is it from? = Waar komt het vandaan?"
     },
     {
       "id": "hp-zi-003",
       "type": "choice",
       "level": "M6",
       "skill": "zin-betekenis",
-      "prompt": "Wat betekent 'Can you spell it for me, please?'?",
+      "prompt": "Wat betekent 'Can you spell it for me, please?'",
       "options": [
         "Kun je het spellen voor me, a.u.b.?",
-        "Kun je het tekenen voor me, a.u.b.?",
+        "bumper",
         "Hoe ziet het eruit?",
-        "Kun je het pakken voor me, a.u.b.?"
+        "vrachtwagen"
       ],
       "answer": 0,
-      "explain": "Spell betekent spellen. Please betekent alsjeblieft, kort a.u.b."
+      "explain": "Op het blad staat: Can you spell it for me, please? = Kun je het spellen voor me, a.u.b.?"
     },
     {
       "id": "hp-zi-004",
       "type": "choice",
       "level": "M6",
       "skill": "zin-betekenis",
-      "prompt": "Wat betekent 'There’s a logo on the side.'?",
+      "prompt": "Wat betekent 'There’s a logo on the side.'",
       "options": [
-        "Er staat een logo op het dak.",
+        "vrachtwagen",
         "Er staat een logo op de zijkant.",
-        "Er staat een logo op de bumper.",
+        "passagier",
         "Het is een grote, blauwe vrachtwagen."
       ],
       "answer": 1,
-      "explain": "Side betekent zijkant. There’s a logo on the side. = Er staat een logo op de zijkant."
+      "explain": "Op het blad staat: There’s a logo on the side. = Er staat een logo op de zijkant."
     },
     {
       "id": "hp-zi-005",
@@ -136,12 +120,12 @@
       "prompt": "Hoe zeg je 'Het is een grote, blauwe vrachtwagen.' in het Engels?",
       "options": [
         "It’s a big, blue truck.",
-        "It’s a big, blue van.",
-        "It’s a small, blue truck.",
-        "It’s a big, red truck."
+        "Can you spell it for me, please?",
+        "ladder",
+        "Where is it from?"
       ],
       "answer": 0,
-      "explain": "Groot is big, blauw is blue en vrachtwagen is truck."
+      "explain": "Op het blad staat: It’s a big, blue truck. = Het is een grote, blauwe vrachtwagen."
     },
     {
       "id": "hp-zi-006",
@@ -151,25 +135,25 @@
       "prompt": "Hoe zeg je 'Het heeft blauwe en zilveren letters op de zijkant.' in het Engels?",
       "options": [
         "It has blue and silver letters on the side.",
-        "It has blue and gold letters on the side.",
-        "It has red and silver letters on the side.",
-        "It has blue and silver letters on the roof."
+        "space",
+        "Where is it from?",
+        "electric car"
       ],
       "answer": 0,
-      "explain": "Zilver is silver, blauw is blue en zijkant is side."
+      "explain": "Op het blad staat: It has blue and silver letters on the side. = Het heeft blauwe en zilveren letters op de zijkant."
     },
     {
       "id": "hp-zi-007",
       "type": "type",
       "level": "M6",
       "skill": "zin-afmaken",
-      "prompt": "Schrijf het woord dat mist. Het betekent: Waar komt het vandaan?",
+      "prompt": "Schrijf het woord dat ontbreekt. Het betekent: Waar komt het vandaan?",
       "sentence": "Where is it ... ?",
       "answer": [
         "from",
         "From"
       ],
-      "explain": "Vandaan is from. Where is it from?"
+      "explain": "Het ontbrekende woord is from. Op het blad staat: Where is it from? = Waar komt het vandaan?"
     },
     {
       "id": "hp-zi-008",
@@ -180,7 +164,7 @@
       "words": [
         "Can",
         "you",
-        "spel",
+        "spll",
         "it",
         "for",
         "me,",
@@ -188,67 +172,7 @@
       ],
       "answer": 2,
       "correction": "spell",
-      "explain": "Spellen is spell: met dubbel l."
-    },
-    {
-      "id": "hp-zi-009",
-      "type": "choice",
-      "level": "E6",
-      "skill": "zin-gebruiken",
-      "prompt": "Je weet niet hoe je een woord schrijft. Wat vraag je?",
-      "options": [
-        "Can you spell it for me, please?",
-        "Where is it from?",
-        "What does it look like?",
-        "There’s a logo on the side."
-      ],
-      "answer": 0,
-      "explain": "Wil je weten hoe je iets schrijft? Dan vraag je: Can you spell it for me, please?"
-    },
-    {
-      "id": "hp-zi-010",
-      "type": "choice",
-      "level": "E6",
-      "skill": "zin-gebruiken",
-      "prompt": "Je wilt weten hoe de vrachtwagen eruitziet. Wat vraag je?",
-      "options": [
-        "What does it look like?",
-        "Where is it from?",
-        "Can you spell it for me, please?",
-        "It’s a big, blue truck."
-      ],
-      "answer": 0,
-      "explain": "Hoe ziet het eruit? is What does it look like?"
-    },
-    {
-      "id": "hp-zi-011",
-      "type": "choice",
-      "level": "E6",
-      "skill": "zin-gebruiken",
-      "prompt": "Iemand vraagt: What does it look like? Wat is een goed antwoord?",
-      "options": [
-        "It’s a big, blue truck.",
-        "Where is it from?",
-        "Can you spell it for me, please?",
-        "What does it look like?"
-      ],
-      "answer": 0,
-      "explain": "Op hoe ziet het eruit vertel je hoe het eruitziet: It’s a big, blue truck."
-    },
-    {
-      "id": "hp-zi-012",
-      "type": "choice",
-      "level": "E6",
-      "skill": "zin-gebruiken",
-      "prompt": "Je wilt weten uit welk land de vrachtwagen komt. Wat vraag je?",
-      "options": [
-        "Where is it from?",
-        "What does it look like?",
-        "Can you spell it for me, please?",
-        "There’s a logo on the side."
-      ],
-      "answer": 0,
-      "explain": "Waar komt het vandaan? is Where is it from?"
+      "explain": "Het goede woord is spell. Op het blad staat: Can you spell it for me, please? = Kun je het spellen voor me, a.u.b.?"
     },
     {
       "id": "hp-zi-013",
@@ -264,59 +188,59 @@
         "windows"
       ],
       "answer": 0,
-      "explain": "Zijkant is side."
+      "explain": "Het ontbrekende woord is side. Op het blad staat: There’s a logo on the side. = Er staat een logo op de zijkant."
     },
     {
       "id": "hp-zi-014",
       "type": "type",
       "level": "E6",
       "skill": "zin-afmaken",
-      "prompt": "Schrijf het woord dat mist. Het betekent: Hoe ziet het eruit?",
+      "prompt": "Schrijf het woord dat ontbreekt. Het betekent: Hoe ziet het eruit?",
       "sentence": "What does it ... like?",
       "answer": [
         "look",
         "Look"
       ],
-      "explain": "What does it look like? Look like betekent eruitzien."
+      "explain": "Het ontbrekende woord is look. Op het blad staat: What does it look like? = Hoe ziet het eruit?"
     },
     {
       "id": "hp-zi-015",
       "type": "type",
       "level": "E6",
       "skill": "zin-afmaken",
-      "prompt": "Schrijf het woord dat mist. Het betekent: Het is een grote, blauwe vrachtwagen.",
+      "prompt": "Schrijf het woord dat ontbreekt. Het betekent: Het is een grote, blauwe vrachtwagen.",
       "sentence": "It’s a big, blue ... .",
       "answer": [
         "truck",
         "Truck"
       ],
-      "explain": "Vrachtwagen is truck."
+      "explain": "Het ontbrekende woord is truck. Op het blad staat: It’s a big, blue truck. = Het is een grote, blauwe vrachtwagen."
     },
     {
       "id": "hp-zi-016",
       "type": "type",
       "level": "E6",
       "skill": "zin-afmaken",
-      "prompt": "Schrijf het woord dat mist. Het betekent: Het heeft blauwe en zilveren letters op de zijkant.",
+      "prompt": "Schrijf het woord dat ontbreekt. Het betekent: Het heeft blauwe en zilveren letters op de zijkant.",
       "sentence": "It has blue and ... letters on the side.",
       "answer": [
         "silver",
         "Silver"
       ],
-      "explain": "Zilveren is silver."
+      "explain": "Het ontbrekende woord is silver. Op het blad staat: It has blue and silver letters on the side. = Het heeft blauwe en zilveren letters op de zijkant."
     },
     {
       "id": "hp-zi-017",
       "type": "type",
       "level": "E6",
       "skill": "zin-afmaken",
-      "prompt": "Schrijf het woord dat mist. Het betekent: Kun je het spellen voor me, a.u.b.?",
+      "prompt": "Schrijf het woord dat ontbreekt. Het betekent: Kun je het spellen voor me, a.u.b.?",
       "sentence": "Can you spell it for me, ... ?",
       "answer": [
         "please",
         "Please"
       ],
-      "explain": "A.u.b. (alsjeblieft) is please."
+      "explain": "Het ontbrekende woord is please. Op het blad staat: Can you spell it for me, please? = Kun je het spellen voor me, a.u.b.?"
     },
     {
       "id": "hp-zi-018",
@@ -325,14 +249,14 @@
       "skill": "zin-afmaken",
       "prompt": "Welk Engels woord is fout geschreven?",
       "words": [
-        "Wear",
+        "Wher",
         "is",
         "it",
         "from?"
       ],
       "answer": 0,
       "correction": "Where",
-      "explain": "Waar is where. Wear betekent iets anders: kleren dragen."
+      "explain": "Het goede woord is Where. Op het blad staat: Where is it from? = Waar komt het vandaan?"
     },
     {
       "id": "hp-zi-019",
@@ -342,14 +266,14 @@
       "prompt": "Welk Engels woord is fout geschreven?",
       "words": [
         "What",
-        "dus",
+        "does",
         "it",
-        "look",
+        "lok",
         "like?"
       ],
-      "answer": 1,
-      "correction": "does",
-      "explain": "What does it look like? Does schrijf je met o-e-s, ook al klinkt het als dus."
+      "answer": 3,
+      "correction": "look",
+      "explain": "Het goede woord is look. Op het blad staat: What does it look like? = Hoe ziet het eruit?"
     },
     {
       "id": "hp-zi-020",
@@ -370,7 +294,207 @@
       ],
       "answer": 5,
       "correction": "letters",
-      "explain": "Letters schrijf je met dubbel t, net als in het Nederlands."
+      "explain": "Het goede woord is letters. Op het blad staat: It has blue and silver letters on the side. = Het heeft blauwe en zilveren letters op de zijkant."
+    },
+    {
+      "id": "hp-zi-021",
+      "type": "choice",
+      "level": "M6",
+      "skill": "zin-betekenis",
+      "prompt": "Wat betekent 'It’s a big, blue truck.'",
+      "options": [
+        "Hoe ziet het eruit?",
+        "Het is een grote, blauwe vrachtwagen.",
+        "Waar komt het vandaan?",
+        "Het heeft blauwe en zilveren letters op de zijkant."
+      ],
+      "answer": 1,
+      "explain": "Op het blad staat: It’s a big, blue truck. = Het is een grote, blauwe vrachtwagen."
+    },
+    {
+      "id": "hp-zi-022",
+      "type": "choice",
+      "level": "M6",
+      "skill": "zin-betekenis",
+      "prompt": "Wat betekent 'It has blue and silver letters on the side.'",
+      "options": [
+        "Waar komt het vandaan?",
+        "Het heeft blauwe en zilveren letters op de zijkant.",
+        "Kun je het spellen voor me, a.u.b.?",
+        "Er staat een logo op de zijkant."
+      ],
+      "answer": 1,
+      "explain": "Op het blad staat: It has blue and silver letters on the side. = Het heeft blauwe en zilveren letters op de zijkant."
+    },
+    {
+      "id": "hp-zi-023",
+      "type": "choice",
+      "level": "M6",
+      "skill": "zin-engels",
+      "prompt": "Hoe zeg je 'Hoe ziet het eruit?' in het Engels?",
+      "options": [
+        "What does it look like?",
+        "Can you spell it for me, please?",
+        "There’s a logo on the side.",
+        "It’s a big, blue truck."
+      ],
+      "answer": 0,
+      "explain": "Op het blad staat: What does it look like? = Hoe ziet het eruit?"
+    },
+    {
+      "id": "hp-zi-024",
+      "type": "choice",
+      "level": "M6",
+      "skill": "zin-engels",
+      "prompt": "Hoe zeg je 'Waar komt het vandaan?' in het Engels?",
+      "options": [
+        "It’s a big, blue truck.",
+        "There’s a logo on the side.",
+        "Where is it from?",
+        "What does it look like?"
+      ],
+      "answer": 2,
+      "explain": "Op het blad staat: Where is it from? = Waar komt het vandaan?"
+    },
+    {
+      "id": "hp-zi-025",
+      "type": "choice",
+      "level": "M6",
+      "skill": "zin-engels",
+      "prompt": "Hoe zeg je 'Kun je het spellen voor me, a.u.b.?' in het Engels?",
+      "options": [
+        "There’s a logo on the side.",
+        "Can you spell it for me, please?",
+        "It has blue and silver letters on the side.",
+        "It’s a big, blue truck."
+      ],
+      "answer": 1,
+      "explain": "Op het blad staat: Can you spell it for me, please? = Kun je het spellen voor me, a.u.b.?"
+    },
+    {
+      "id": "hp-zi-026",
+      "type": "choice",
+      "level": "E6",
+      "skill": "zin-afmaken",
+      "prompt": "Welk woord past op de stippen? Het betekent: Het is een grote, blauwe vrachtwagen.",
+      "sentence": "It’s a big, ... truck.",
+      "options": [
+        "spell",
+        "blue",
+        "what",
+        "for"
+      ],
+      "answer": 1,
+      "explain": "Het ontbrekende woord is blue. Op het blad staat: It’s a big, blue truck. = Het is een grote, blauwe vrachtwagen."
+    },
+    {
+      "id": "hp-zi-027",
+      "type": "choice",
+      "level": "E6",
+      "skill": "zin-afmaken",
+      "prompt": "Welk woord past op de stippen? Het betekent: Waar komt het vandaan?",
+      "sentence": "Where is it ...?",
+      "options": [
+        "big",
+        "for",
+        "the",
+        "from"
+      ],
+      "answer": 3,
+      "explain": "Het ontbrekende woord is from. Op het blad staat: Where is it from? = Waar komt het vandaan?"
+    },
+    {
+      "id": "hp-zi-028",
+      "type": "choice",
+      "level": "E6",
+      "skill": "zin-afmaken",
+      "prompt": "Welk woord past op de stippen? Het betekent: Hoe ziet het eruit?",
+      "sentence": "What does it ... like?",
+      "options": [
+        "logo",
+        "the",
+        "look",
+        "has"
+      ],
+      "answer": 2,
+      "explain": "Het ontbrekende woord is look. Op het blad staat: What does it look like? = Hoe ziet het eruit?"
+    },
+    {
+      "id": "hp-zi-029",
+      "type": "type",
+      "level": "E6",
+      "skill": "zin-afmaken",
+      "prompt": "Schrijf het woord dat ontbreekt. Het betekent: Er staat een logo op de zijkant.",
+      "sentence": "There’s a ... on the side.",
+      "answer": [
+        "logo",
+        "Logo"
+      ],
+      "explain": "Het ontbrekende woord is logo. Op het blad staat: There’s a logo on the side. = Er staat een logo op de zijkant."
+    },
+    {
+      "id": "hp-zi-030",
+      "type": "type",
+      "level": "E6",
+      "skill": "zin-afmaken",
+      "prompt": "Schrijf het woord dat ontbreekt. Het betekent: Kun je het spellen voor me, a.u.b.?",
+      "sentence": "Can you ... it for me, please?",
+      "answer": [
+        "spell",
+        "Spell"
+      ],
+      "explain": "Het ontbrekende woord is spell. Op het blad staat: Can you spell it for me, please? = Kun je het spellen voor me, a.u.b.?"
+    },
+    {
+      "id": "hp-zi-031",
+      "type": "find-error",
+      "level": "E6",
+      "skill": "zin-afmaken",
+      "prompt": "Welk Engels woord is fout geschreven?",
+      "words": [
+        "Where",
+        "is",
+        "it",
+        "fron?"
+      ],
+      "answer": 3,
+      "correction": "from",
+      "explain": "Het goede woord is from. Op het blad staat: Where is it from? = Waar komt het vandaan?"
+    },
+    {
+      "id": "hp-zi-032",
+      "type": "find-error",
+      "level": "E6",
+      "skill": "zin-afmaken",
+      "prompt": "Welk Engels woord is fout geschreven?",
+      "words": [
+        "There’s",
+        "a",
+        "loga",
+        "on",
+        "the",
+        "side."
+      ],
+      "answer": 2,
+      "correction": "logo",
+      "explain": "Het goede woord is logo. Op het blad staat: There’s a logo on the side. = Er staat een logo op de zijkant."
+    },
+    {
+      "id": "hp-zi-033",
+      "type": "find-error",
+      "level": "E6",
+      "skill": "zin-afmaken",
+      "prompt": "Welk Engels woord is fout geschreven?",
+      "words": [
+        "It’s",
+        "a",
+        "big,",
+        "blue",
+        "truck."
+      ],
+      "answer": -1,
+      "correction": null,
+      "explain": "In deze zin staat geen fout. Op het blad staat: It’s a big, blue truck. = Het is een grote, blauwe vrachtwagen."
     }
   ]
 }

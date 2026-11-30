@@ -4,22 +4,24 @@ Source: a photo of an English school sheet from the founder on 2026-10-24 (song 
 
 The sheet text is in `BRON.md` (decision 127). It is rebuilt from the lessons and NOT YET CHECKED against the sheet: the founder still has to send a photo. The `blad` topic is made from it.
 
-The words and phrases on the sheet are what the kid has to learn, so they appear as they are. Every question sentence around them is newly written.
+Sheet text only (decision 153, founder 2026-11-30: only the sentences of the sheet, no new material): every option, distractor, typed answer, gap sentence, find-error sentence and lesson example in every topic is a line side of `BRON.md`, prompts are the fixed wrappers, and `validate.py` fails the module otherwise. Invented sentences and all situation questions were removed on 2026-11-30 (ids are never reused); a gap is a word left out of a sheet phrase and a find-error is a sheet phrase with one word misspelled. Note: BRON.md is still a reconstruction, so the rule is checked against an unconfirmed list.
 
 | Source part | Topic | Skills | Question styles |
 |---|---|---|---|
-| Words to know (9 words) | `woorden` | `woord-betekenis`, `woord-engels`, `woord-in-zin`, `woord-spellen` | pick the meaning, pick the English word, pick the word that fits a sentence, type the word, find the misspelled word |
-| Phrases (4 sentences) | `zinnen` | `zin-betekenis`, `zin-engels`, `zin-gebruiken`, `zin-afmaken` | pick the meaning, pick the English sentence, pick the sentence for a situation, type the missing word, find the wrong word |
-| Zo moedig je iemand aan (5 sentences) | `aanmoedigen` | `aanmoedigen-betekenis`, `aanmoedigen-engels`, `aanmoedigen-kiezen` | pick the meaning, pick the English sentence, pick the cheer for a situation, type the missing word, find the wrong word |
+| Words to know (9 words) | `woorden` | `woord-betekenis`, `woord-engels`, `woord-spellen` | pick the meaning, pick the English word, type the word both ways, find the misspelled word |
+| Phrases (4 sentences) | `zinnen` | `zin-betekenis`, `zin-engels`, `zin-afmaken` | pick the meaning, pick the English sentence, pick or type the missing word of a sheet phrase, find the wrong word |
+| Zo moedig je iemand aan (5 sentences) | `aanmoedigen` | `aanmoedigen-betekenis`, `aanmoedigen-engels` | pick the meaning, pick the English sentence, type the English sentence, pick or type the missing word, find the wrong word |
 | The whole sheet, as it is | `blad` (Precies van het blad) | `blad-woord-betekenis`, `blad-woord-engels`, `blad-woord-schrijven`, `blad-zin-betekenis`, `blad-zin-engels`, `blad-zin-schrijven`, `blad-aanmoedigen-betekenis`, `blad-aanmoedigen-engels`, `blad-aanmoedigen-schrijven` | pick the meaning, pick the English word or sentence, type it exactly as on the sheet |
 
-Levels: M6 asks the meaning and the translation, E6 adds sentences, situations and spelling.
+Levels: M6 asks the meaning and the translation, E6 adds typing, gaps and spelling.
+
+Numbers: `woorden` 23 items (M6 11, E6 12), `zinnen` 19 (M6 8, E6 11), `aanmoedigen` 20 (M6 8, E6 12). 62 in all, plus the parked `blad` topic (54, it already passes the rule).
 
 Exams: one per sheet part (Words to know 12, Phrases 8, Zo moedig je iemand aan 8), Toets Beautiful People (20 questions over all parts, words weigh double like on the sheet) and Toets: precies van het blad (18 questions, 18 minutes, only the `blad` topic).
 
 Only sheet text, founder 2026-11-15 ("ja alleen het blad zelf, verzin er nooit iets bij!"): the topic `blad` and its exam Toets: precies van het blad use only what is on the sheet. Every question is a sheet word or sentence with its sheet meaning, in a short wrapper like "Wat betekent ...?". The answer options are only other words or meanings from the same sheet part. No new sentences, situations, names or invented distractors. The lesson is one page that lists the sheet. M6 has the choice questions both ways (36), E6 the typed ones (18).
 
-Typed answers accept a lower case or a capital first letter. "Buiten" also accepts outside.
+Typed answers accept a lower case or a capital first letter.
 
 Overlap: no other module teaches English yet.
 

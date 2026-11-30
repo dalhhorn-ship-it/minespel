@@ -10,7 +10,7 @@
       {
         "title": "Wat betekent het Engelse woord?",
         "skill": "woord-betekenis",
-        "text": "Dit zijn de woorden van het liedje Beautiful People. Ze gaan over sport en jezelf uitdagen. Leer ze in paren: eerst het Engelse woord, dan het Nederlandse.",
+        "text": "Dit staat op het blad. Kijk naar het Engels en zeg wat het Nederlands is.",
         "examples": [
           {
             "good": "courage = moed"
@@ -22,17 +22,15 @@
             "good": "outdoors = buiten"
           },
           {
-            "good": "push yourself = jezelf uitdagen",
-            "bad": "push yourself = jezelf duwen",
-            "why": "Push betekent duwen, maar push yourself betekent jezelf uitdagen: iets moeilijks proberen."
+            "good": "push yourself = jezelf uitdagen"
           }
         ],
-        "tip": "Energy en energie lijken op elkaar, net als balance en balans. Zo onthoud je ze snel."
+        "tip": "Op het blad staat: courage = moed."
       },
       {
         "title": "Van Nederlands naar Engels",
         "skill": "woord-engels",
-        "text": "Nu andersom. Je denkt aan het Nederlandse woord en zoekt het Engelse. Zeg het woord hardop in het Engels, dat helpt.",
+        "text": "Nu andersom. Je ziet het Nederlands en schrijft het Engels, precies zoals op het blad.",
         "examples": [
           {
             "good": "uitdaging = challenge"
@@ -44,46 +42,24 @@
             "good": "rennen = running"
           }
         ],
-        "tip": "Maak kaartjes: Nederlands op de voorkant, Engels op de achterkant."
-      },
-      {
-        "title": "Het woord in een zin",
-        "skill": "woord-in-zin",
-        "text": "Lees de hele Engelse zin. Waar gaat hij over? Kies dan het woord dat past.",
-        "examples": [
-          {
-            "good": "Bananas give you energy.",
-            "why": "Energie krijg je van eten."
-          },
-          {
-            "good": "We play outdoors in the sun.",
-            "bad": "We play courage in the sun.",
-            "why": "Buiten spelen past, moed spelen niet."
-          }
-        ],
-        "tip": "Vertaal de zin in je hoofd naar het Nederlands. Klinkt het goed? Dan klopt het woord."
+        "tip": "Op het blad staat: challenge = uitdaging."
       },
       {
         "title": "Engelse woorden spellen",
         "skill": "woord-spellen",
-        "text": "Engelse woorden schrijf je anders dan je ze zegt. Let op de lastige letters: running heeft twee keer n, challenge heeft twee keer l.",
+        "text": "Kijk goed naar de letters. Schrijf elk woord precies zoals op het blad.",
         "examples": [
           {
-            "good": "running",
-            "bad": "runing",
-            "why": "Run plus ing: de n komt twee keer."
+            "good": "running"
           },
           {
-            "good": "technique",
-            "bad": "tecniek",
-            "why": "Technique eindigt op que, al klinkt het als niek."
+            "good": "technique"
           },
           {
-            "good": "courage",
-            "bad": "curage"
+            "good": "courage"
           }
         ],
-        "tip": "Energy eindigt op een y, niet op ie zoals energie."
+        "tip": "Op het blad staat: running = rennen."
       }
     ]
   },
@@ -101,7 +77,7 @@
         "energie"
       ],
       "answer": 2,
-      "explain": "Courage betekent moed. Je durft iets spannends te doen."
+      "explain": "Op het blad staat: courage = moed."
     },
     {
       "id": "bp-wo-002",
@@ -110,13 +86,13 @@
       "skill": "woord-betekenis",
       "prompt": "Wat betekent 'outdoors'?",
       "options": [
-        "binnen",
-        "boven",
-        "onder",
+        "uitdaging",
+        "rennen",
+        "Ga ervoor!",
         "buiten"
       ],
       "answer": 3,
-      "explain": "Outdoors betekent buiten. Out lijkt op uit: naar buiten."
+      "explain": "Op het blad staat: outdoors = buiten."
     },
     {
       "id": "bp-wo-003",
@@ -125,13 +101,13 @@
       "skill": "woord-betekenis",
       "prompt": "Wat betekent 'running'?",
       "options": [
-        "zwemmen",
+        "techniek",
         "rennen",
-        "fietsen",
-        "springen"
+        "Je bent in goede conditie.",
+        "jezelf uitdagen"
       ],
       "answer": 1,
-      "explain": "Running betekent rennen. Run is ren."
+      "explain": "Op het blad staat: running = rennen."
     },
     {
       "id": "bp-wo-004",
@@ -146,7 +122,7 @@
         "uitdaging"
       ],
       "answer": 2,
-      "explain": "Balance betekent evenwicht. Het lijkt op balans."
+      "explain": "Op het blad staat: balance = evenwicht."
     },
     {
       "id": "bp-wo-005",
@@ -155,13 +131,13 @@
       "skill": "woord-betekenis",
       "prompt": "Wat betekent 'push yourself'?",
       "options": [
-        "jezelf wassen",
+        "Ga ervoor!",
         "jezelf uitdagen",
-        "jezelf duwen",
-        "jezelf vergeten"
+        "energie",
+        "Ik weet niet zeker of ik het kan."
       ],
       "answer": 1,
-      "explain": "Push yourself betekent jezelf uitdagen: iets moeilijks proberen. Niet jezelf duwen."
+      "explain": "Op het blad staat: push yourself = jezelf uitdagen."
     },
     {
       "id": "bp-wo-006",
@@ -176,7 +152,7 @@
         "evenwicht"
       ],
       "answer": 2,
-      "explain": "Challenge betekent uitdaging: iets wat moeilijk is om te doen."
+      "explain": "Op het blad staat: challenge = uitdaging."
     },
     {
       "id": "bp-wo-007",
@@ -191,7 +167,7 @@
         "power"
       ],
       "answer": 3,
-      "explain": "Kracht is power in het Engels."
+      "explain": "Op het blad staat: power = kracht."
     },
     {
       "id": "bp-wo-008",
@@ -206,7 +182,7 @@
         "technique"
       ],
       "answer": 1,
-      "explain": "Uitdaging is challenge in het Engels."
+      "explain": "Op het blad staat: challenge = uitdaging."
     },
     {
       "id": "bp-wo-009",
@@ -221,244 +197,182 @@
         "courage"
       ],
       "answer": 2,
-      "explain": "Energie is energy in het Engels. Het lijkt erop, maar eindigt op y."
+      "explain": "Op het blad staat: energy = energie."
     },
     {
       "id": "bp-wo-010",
       "type": "type",
       "level": "M6",
       "skill": "woord-spellen",
-      "prompt": "Schrijf het Engelse woord voor 'techniek'.",
+      "prompt": "Typ het Engels van 'techniek'.",
       "answer": [
         "technique",
         "Technique"
       ],
-      "explain": "Techniek is technique in het Engels. Het eindigt op que."
+      "explain": "Op het blad staat: technique = techniek. Let op elke letter."
     },
     {
       "id": "bp-wo-011",
       "type": "type",
       "level": "M6",
       "skill": "woord-betekenis",
-      "prompt": "Schrijf het Nederlandse woord voor 'power'.",
+      "prompt": "Typ het Nederlands van 'power'.",
       "answer": [
         "kracht",
         "Kracht"
       ],
-      "explain": "Power betekent kracht."
+      "explain": "Op het blad staat: power = kracht. Let op elke letter."
     },
     {
       "id": "bp-wo-012",
       "type": "choice",
       "level": "E6",
       "skill": "woord-engels",
-      "prompt": "Wat is het Engelse woord voor 'rennen'?",
+      "prompt": "Wat is het Engels van 'rennen'?",
       "options": [
-        "raining",
-        "riding",
-        "rowing",
+        "courage",
+        "You just need the courage.",
+        "Let's push on.",
         "running"
       ],
       "answer": 3,
-      "explain": "Rennen is running. Raining is regenen, rowing is roeien en riding is rijden."
-    },
-    {
-      "id": "bp-wo-013",
-      "type": "choice",
-      "level": "E6",
-      "skill": "woord-in-zin",
-      "prompt": "Welk woord past op de stippen? Het betekent: De kinderen spelen buiten in de zon.",
-      "sentence": "The kids play ... in the sun.",
-      "options": [
-        "power",
-        "outdoors",
-        "courage",
-        "technique"
-      ],
-      "answer": 1,
-      "explain": "We spelen buiten in de zon: outdoors."
-    },
-    {
-      "id": "bp-wo-014",
-      "type": "choice",
-      "level": "E6",
-      "skill": "woord-in-zin",
-      "prompt": "Welk woord past op de stippen? Het betekent: In een hoge boom klimmen is een grote uitdaging.",
-      "sentence": "Climbing a tall tree is a big ... .",
-      "options": [
-        "balance",
-        "outdoors",
-        "running",
-        "challenge"
-      ],
-      "answer": 3,
-      "explain": "In een hoge boom klimmen is een grote uitdaging: a big challenge."
-    },
-    {
-      "id": "bp-wo-015",
-      "type": "choice",
-      "level": "E6",
-      "skill": "woord-in-zin",
-      "prompt": "Welk woord past op de stippen? Het betekent: Sta op een been en houd je evenwicht.",
-      "sentence": "Stand on one leg and keep your ... .",
-      "options": [
-        "running",
-        "challenge",
-        "balance",
-        "outdoors"
-      ],
-      "answer": 2,
-      "explain": "Op een been staan en je evenwicht houden: keep your balance."
-    },
-    {
-      "id": "bp-wo-016",
-      "type": "choice",
-      "level": "E6",
-      "skill": "woord-in-zin",
-      "prompt": "Welk woord past op de stippen? Het betekent: Van bananen krijg je energie om te spelen.",
-      "sentence": "Bananas give you ... to play.",
-      "options": [
-        "outdoors",
-        "technique",
-        "energy",
-        "balance"
-      ],
-      "answer": 2,
-      "explain": "Van bananen krijg je energie: energy."
-    },
-    {
-      "id": "bp-wo-017",
-      "type": "choice",
-      "level": "E6",
-      "skill": "woord-in-zin",
-      "prompt": "Welk woord past op de stippen? Het betekent: De T-rex heeft veel kracht in zijn poten.",
-      "sentence": "The T-rex has a lot of ... in its legs.",
-      "options": [
-        "outdoors",
-        "technique",
-        "challenge",
-        "power"
-      ],
-      "answer": 3,
-      "explain": "De T-rex heeft veel kracht in zijn poten: power."
-    },
-    {
-      "id": "bp-wo-018",
-      "type": "choice",
-      "level": "E6",
-      "skill": "woord-in-zin",
-      "prompt": "Welk woord past op de stippen? Het betekent: Je hebt moed nodig om in het koude meer te springen.",
-      "sentence": "It takes ... to jump into the cold lake.",
-      "options": [
-        "courage",
-        "outdoors",
-        "running",
-        "challenge"
-      ],
-      "answer": 0,
-      "explain": "In het koude meer springen is spannend. Daar heb je moed voor nodig: courage."
+      "explain": "Op het blad staat: running = rennen."
     },
     {
       "id": "bp-wo-019",
       "type": "type",
       "level": "E6",
       "skill": "woord-spellen",
-      "prompt": "Schrijf het Engelse woord voor 'moed'.",
+      "prompt": "Typ het Engels van 'moed'.",
       "answer": [
         "courage",
         "Courage"
       ],
-      "explain": "Moed is courage in het Engels."
+      "explain": "Op het blad staat: courage = moed. Let op elke letter."
     },
     {
       "id": "bp-wo-020",
       "type": "type",
       "level": "E6",
       "skill": "woord-spellen",
-      "prompt": "Schrijf het Engelse woord voor 'evenwicht'.",
+      "prompt": "Typ het Engels van 'evenwicht'.",
       "answer": [
         "balance",
         "Balance"
       ],
-      "explain": "Evenwicht is balance in het Engels. Met een c, niet met een s."
+      "explain": "Op het blad staat: balance = evenwicht. Let op elke letter."
     },
     {
       "id": "bp-wo-021",
       "type": "type",
       "level": "E6",
       "skill": "woord-spellen",
-      "prompt": "Schrijf het Engelse woord voor 'buiten'.",
+      "prompt": "Typ het Engels van 'buiten'.",
       "answer": [
         "outdoors",
-        "Outdoors",
-        "outside",
-        "Outside"
+        "Outdoors"
       ],
-      "explain": "Buiten is outdoors in het Engels. Outside mag ook."
+      "explain": "Op het blad staat: outdoors = buiten. Let op elke letter."
     },
     {
       "id": "bp-wo-022",
       "type": "type",
       "level": "E6",
       "skill": "woord-spellen",
-      "prompt": "Schrijf in het Engels: 'jezelf uitdagen'.",
+      "prompt": "Schrijf in het Engels: 'jezelf uitdagen'",
       "answer": [
         "push yourself",
         "Push yourself"
       ],
-      "explain": "Jezelf uitdagen is push yourself."
+      "explain": "Op het blad staat: push yourself = jezelf uitdagen. Let op elke letter."
     },
     {
-      "id": "bp-wo-023",
-      "type": "find-error",
+      "id": "bp-wo-026",
+      "type": "type",
       "level": "E6",
-      "skill": "woord-spellen",
-      "prompt": "Welk Engels woord is fout geschreven?",
-      "words": [
-        "I",
-        "love",
-        "runing",
-        "in",
-        "the",
-        "park."
-      ],
-      "answer": 2,
-      "correction": "running",
-      "explain": "Run plus ing schrijf je met twee keer n: running."
-    },
-    {
-      "id": "bp-wo-024",
-      "type": "find-error",
-      "level": "E6",
-      "skill": "woord-spellen",
-      "prompt": "Welk Engels woord is fout geschreven?",
-      "words": [
-        "The",
-        "chalenge",
-        "was",
-        "really",
-        "fun."
-      ],
-      "answer": 1,
-      "correction": "challenge",
-      "explain": "Challenge schrijf je met twee keer l."
-    },
-    {
-      "id": "bp-wo-025",
-      "type": "find-error",
-      "level": "E6",
-      "skill": "woord-spellen",
-      "prompt": "Welk Engels woord is fout geschreven?",
-      "words": [
-        "You",
-        "need",
+      "skill": "woord-engels",
+      "prompt": "Typ het Engels van 'energie'.",
+      "answer": [
         "energy",
-        "to",
-        "play."
+        "Energy"
       ],
-      "answer": -1,
-      "correction": null,
-      "explain": "Geen fout. Energy schrijf je met een y aan het eind."
+      "explain": "Op het blad staat: energy = energie. Let op elke letter."
+    },
+    {
+      "id": "bp-wo-027",
+      "type": "type",
+      "level": "E6",
+      "skill": "woord-engels",
+      "prompt": "Typ het Engels van 'uitdaging'.",
+      "answer": [
+        "challenge",
+        "Challenge"
+      ],
+      "explain": "Op het blad staat: challenge = uitdaging. Let op elke letter."
+    },
+    {
+      "id": "bp-wo-028",
+      "type": "type",
+      "level": "E6",
+      "skill": "woord-betekenis",
+      "prompt": "Typ het Nederlands van 'challenge'.",
+      "answer": [
+        "uitdaging",
+        "Uitdaging"
+      ],
+      "explain": "Op het blad staat: challenge = uitdaging. Let op elke letter."
+    },
+    {
+      "id": "bp-wo-029",
+      "type": "find-error",
+      "level": "E6",
+      "skill": "woord-spellen",
+      "prompt": "Welk Engels woord is fout geschreven?",
+      "words": [
+        "runing"
+      ],
+      "answer": 0,
+      "correction": "running",
+      "explain": "Het goede woord is running. Op het blad staat: running = rennen."
+    },
+    {
+      "id": "bp-wo-030",
+      "type": "find-error",
+      "level": "E6",
+      "skill": "woord-spellen",
+      "prompt": "Welk Engels woord is fout geschreven?",
+      "words": [
+        "chalenge"
+      ],
+      "answer": 0,
+      "correction": "challenge",
+      "explain": "Het goede woord is challenge. Op het blad staat: challenge = uitdaging."
+    },
+    {
+      "id": "bp-wo-031",
+      "type": "find-error",
+      "level": "E6",
+      "skill": "woord-spellen",
+      "prompt": "Welk Engels woord is fout geschreven?",
+      "words": [
+        "tecnique"
+      ],
+      "answer": 0,
+      "correction": "technique",
+      "explain": "Het goede woord is technique. Op het blad staat: technique = techniek."
+    },
+    {
+      "id": "bp-wo-032",
+      "type": "find-error",
+      "level": "E6",
+      "skill": "woord-spellen",
+      "prompt": "Welk Engels woord is fout geschreven?",
+      "words": [
+        "curage"
+      ],
+      "answer": 0,
+      "correction": "courage",
+      "explain": "Het goede woord is courage. Op het blad staat: courage = moed."
     }
   ]
 }
