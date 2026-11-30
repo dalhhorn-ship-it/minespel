@@ -1,0 +1,376 @@
+{
+  "id": "zinnen",
+  "title": "Phrases",
+  "groups": [
+    5,
+    6
+  ],
+  "lesson": {
+    "pages": [
+      {
+        "title": "Wat betekent de Engelse zin?",
+        "skill": "zin-betekenis",
+        "text": "Een Engelse zin vertaal je niet altijd woord voor woord. Kijk wat de hele zin wil zeggen.",
+        "examples": [
+          {
+            "good": "What does it look like? = Hoe ziet het eruit?"
+          },
+          {
+            "good": "Where is it from? = Waar komt het vandaan?",
+            "bad": "Where is it from? = Waar is het?",
+            "why": "From betekent vandaan. Je vraagt waar het vandaan komt."
+          }
+        ],
+        "tip": "Please betekent alsjeblieft. Op het blad staat het kort: a.u.b."
+      },
+      {
+        "title": "Van Nederlands naar Engels",
+        "skill": "zin-engels",
+        "text": "Nu andersom. Let op de kleuren en de kleine woorden. Blauw is blue, zilver is silver. Op de zijkant is on the side.",
+        "examples": [
+          {
+            "good": "Het is een grote, blauwe vrachtwagen. = It’s a big, blue truck."
+          },
+          {
+            "good": "Er staat een logo op de zijkant. = There’s a logo on the side."
+          }
+        ],
+        "tip": "It’s is kort voor it is. There’s is kort voor there is."
+      },
+      {
+        "title": "Welke zin past?",
+        "skill": "zin-gebruiken",
+        "text": "Je beschrijft een auto of vrachtwagen. Eerst vraag je hoe hij eruitziet. Dan vertel je het: hoe groot, welke kleur, wat er op de zijkant staat.",
+        "examples": [
+          {
+            "good": "What does it look like? It’s a big, blue truck."
+          },
+          {
+            "good": "Can you spell it for me, please?"
+          }
+        ],
+        "tip": "Een vraag eindigt op een vraagteken. Een antwoord eindigt op een punt."
+      },
+      {
+        "title": "Maak de zin af",
+        "skill": "zin-afmaken",
+        "text": "Er mist een woord in de zin. Ken je de hele zin? Dan weet je welk woord er mist.",
+        "examples": [
+          {
+            "good": "Where is it from?"
+          },
+          {
+            "good": "It has blue and silver letters on the side."
+          }
+        ],
+        "tip": "Speel het na: een kijkt naar een auto op straat, de ander vraagt hoe hij eruitziet."
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "hp-zi-001",
+      "type": "choice",
+      "level": "M6",
+      "skill": "zin-betekenis",
+      "prompt": "Wat betekent 'What does it look like?'?",
+      "options": [
+        "Hoe ziet het eruit?",
+        "Waar komt het vandaan?",
+        "Kun je het spellen voor me, a.u.b.?",
+        "Er staat een logo op de zijkant."
+      ],
+      "answer": 0,
+      "explain": "What does it look like? betekent Hoe ziet het eruit? Look betekent kijken of eruitzien."
+    },
+    {
+      "id": "hp-zi-002",
+      "type": "choice",
+      "level": "M6",
+      "skill": "zin-betekenis",
+      "prompt": "Wat betekent 'Where is it from?'?",
+      "options": [
+        "Hoe ziet het eruit?",
+        "Waar komt het vandaan?",
+        "Waar is het?",
+        "Wie is het?"
+      ],
+      "answer": 1,
+      "explain": "Where is it from? betekent Waar komt het vandaan? Let op from: dat betekent vandaan."
+    },
+    {
+      "id": "hp-zi-003",
+      "type": "choice",
+      "level": "M6",
+      "skill": "zin-betekenis",
+      "prompt": "Wat betekent 'Can you spell it for me, please?'?",
+      "options": [
+        "Kun je het spellen voor me, a.u.b.?",
+        "Kun je het tekenen voor me, a.u.b.?",
+        "Hoe ziet het eruit?",
+        "Kun je het pakken voor me, a.u.b.?"
+      ],
+      "answer": 0,
+      "explain": "Spell betekent spellen. Please betekent alsjeblieft, kort a.u.b."
+    },
+    {
+      "id": "hp-zi-004",
+      "type": "choice",
+      "level": "M6",
+      "skill": "zin-betekenis",
+      "prompt": "Wat betekent 'There’s a logo on the side.'?",
+      "options": [
+        "Er staat een logo op het dak.",
+        "Er staat een logo op de zijkant.",
+        "Er staat een logo op de bumper.",
+        "Het is een grote, blauwe vrachtwagen."
+      ],
+      "answer": 1,
+      "explain": "Side betekent zijkant. There’s a logo on the side. = Er staat een logo op de zijkant."
+    },
+    {
+      "id": "hp-zi-005",
+      "type": "choice",
+      "level": "M6",
+      "skill": "zin-engels",
+      "prompt": "Hoe zeg je 'Het is een grote, blauwe vrachtwagen.' in het Engels?",
+      "options": [
+        "It’s a big, blue truck.",
+        "It’s a big, blue van.",
+        "It’s a small, blue truck.",
+        "It’s a big, red truck."
+      ],
+      "answer": 0,
+      "explain": "Groot is big, blauw is blue en vrachtwagen is truck."
+    },
+    {
+      "id": "hp-zi-006",
+      "type": "choice",
+      "level": "M6",
+      "skill": "zin-engels",
+      "prompt": "Hoe zeg je 'Het heeft blauwe en zilveren letters op de zijkant.' in het Engels?",
+      "options": [
+        "It has blue and silver letters on the side.",
+        "It has blue and gold letters on the side.",
+        "It has red and silver letters on the side.",
+        "It has blue and silver letters on the roof."
+      ],
+      "answer": 0,
+      "explain": "Zilver is silver, blauw is blue en zijkant is side."
+    },
+    {
+      "id": "hp-zi-007",
+      "type": "type",
+      "level": "M6",
+      "skill": "zin-afmaken",
+      "prompt": "Schrijf het woord dat mist. Het betekent: Waar komt het vandaan?",
+      "sentence": "Where is it ... ?",
+      "answer": [
+        "from",
+        "From"
+      ],
+      "explain": "Vandaan is from. Where is it from?"
+    },
+    {
+      "id": "hp-zi-008",
+      "type": "find-error",
+      "level": "M6",
+      "skill": "zin-engels",
+      "prompt": "Welk Engels woord is fout geschreven?",
+      "words": [
+        "Can",
+        "you",
+        "spel",
+        "it",
+        "for",
+        "me,",
+        "please?"
+      ],
+      "answer": 2,
+      "correction": "spell",
+      "explain": "Spellen is spell: met dubbel l."
+    },
+    {
+      "id": "hp-zi-009",
+      "type": "choice",
+      "level": "E6",
+      "skill": "zin-gebruiken",
+      "prompt": "Je weet niet hoe je een woord schrijft. Wat vraag je?",
+      "options": [
+        "Can you spell it for me, please?",
+        "Where is it from?",
+        "What does it look like?",
+        "There’s a logo on the side."
+      ],
+      "answer": 0,
+      "explain": "Wil je weten hoe je iets schrijft? Dan vraag je: Can you spell it for me, please?"
+    },
+    {
+      "id": "hp-zi-010",
+      "type": "choice",
+      "level": "E6",
+      "skill": "zin-gebruiken",
+      "prompt": "Je wilt weten hoe de vrachtwagen eruitziet. Wat vraag je?",
+      "options": [
+        "What does it look like?",
+        "Where is it from?",
+        "Can you spell it for me, please?",
+        "It’s a big, blue truck."
+      ],
+      "answer": 0,
+      "explain": "Hoe ziet het eruit? is What does it look like?"
+    },
+    {
+      "id": "hp-zi-011",
+      "type": "choice",
+      "level": "E6",
+      "skill": "zin-gebruiken",
+      "prompt": "Iemand vraagt: What does it look like? Wat is een goed antwoord?",
+      "options": [
+        "It’s a big, blue truck.",
+        "Where is it from?",
+        "Can you spell it for me, please?",
+        "What does it look like?"
+      ],
+      "answer": 0,
+      "explain": "Op hoe ziet het eruit vertel je hoe het eruitziet: It’s a big, blue truck."
+    },
+    {
+      "id": "hp-zi-012",
+      "type": "choice",
+      "level": "E6",
+      "skill": "zin-gebruiken",
+      "prompt": "Je wilt weten uit welk land de vrachtwagen komt. Wat vraag je?",
+      "options": [
+        "Where is it from?",
+        "What does it look like?",
+        "Can you spell it for me, please?",
+        "There’s a logo on the side."
+      ],
+      "answer": 0,
+      "explain": "Waar komt het vandaan? is Where is it from?"
+    },
+    {
+      "id": "hp-zi-013",
+      "type": "choice",
+      "level": "E6",
+      "skill": "zin-afmaken",
+      "prompt": "Welk woord past op de stippen? Het betekent: Er staat een logo op de zijkant.",
+      "sentence": "There’s a logo on the ... .",
+      "options": [
+        "side",
+        "roof",
+        "space",
+        "windows"
+      ],
+      "answer": 0,
+      "explain": "Zijkant is side."
+    },
+    {
+      "id": "hp-zi-014",
+      "type": "type",
+      "level": "E6",
+      "skill": "zin-afmaken",
+      "prompt": "Schrijf het woord dat mist. Het betekent: Hoe ziet het eruit?",
+      "sentence": "What does it ... like?",
+      "answer": [
+        "look",
+        "Look"
+      ],
+      "explain": "What does it look like? Look like betekent eruitzien."
+    },
+    {
+      "id": "hp-zi-015",
+      "type": "type",
+      "level": "E6",
+      "skill": "zin-afmaken",
+      "prompt": "Schrijf het woord dat mist. Het betekent: Het is een grote, blauwe vrachtwagen.",
+      "sentence": "It’s a big, blue ... .",
+      "answer": [
+        "truck",
+        "Truck"
+      ],
+      "explain": "Vrachtwagen is truck."
+    },
+    {
+      "id": "hp-zi-016",
+      "type": "type",
+      "level": "E6",
+      "skill": "zin-afmaken",
+      "prompt": "Schrijf het woord dat mist. Het betekent: Het heeft blauwe en zilveren letters op de zijkant.",
+      "sentence": "It has blue and ... letters on the side.",
+      "answer": [
+        "silver",
+        "Silver"
+      ],
+      "explain": "Zilveren is silver."
+    },
+    {
+      "id": "hp-zi-017",
+      "type": "type",
+      "level": "E6",
+      "skill": "zin-afmaken",
+      "prompt": "Schrijf het woord dat mist. Het betekent: Kun je het spellen voor me, a.u.b.?",
+      "sentence": "Can you spell it for me, ... ?",
+      "answer": [
+        "please",
+        "Please"
+      ],
+      "explain": "A.u.b. (alsjeblieft) is please."
+    },
+    {
+      "id": "hp-zi-018",
+      "type": "find-error",
+      "level": "E6",
+      "skill": "zin-afmaken",
+      "prompt": "Welk Engels woord is fout geschreven?",
+      "words": [
+        "Wear",
+        "is",
+        "it",
+        "from?"
+      ],
+      "answer": 0,
+      "correction": "Where",
+      "explain": "Waar is where. Wear betekent iets anders: kleren dragen."
+    },
+    {
+      "id": "hp-zi-019",
+      "type": "find-error",
+      "level": "E6",
+      "skill": "zin-afmaken",
+      "prompt": "Welk Engels woord is fout geschreven?",
+      "words": [
+        "What",
+        "dus",
+        "it",
+        "look",
+        "like?"
+      ],
+      "answer": 1,
+      "correction": "does",
+      "explain": "What does it look like? Does schrijf je met o-e-s, ook al klinkt het als dus."
+    },
+    {
+      "id": "hp-zi-020",
+      "type": "find-error",
+      "level": "E6",
+      "skill": "zin-afmaken",
+      "prompt": "Welk Engels woord is fout geschreven?",
+      "words": [
+        "It",
+        "has",
+        "blue",
+        "and",
+        "silver",
+        "leters",
+        "on",
+        "the",
+        "side."
+      ],
+      "answer": 5,
+      "correction": "letters",
+      "explain": "Letters schrijf je met dubbel t, net als in het Nederlands."
+    }
+  ]
+}

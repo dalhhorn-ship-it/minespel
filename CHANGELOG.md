@@ -4,6 +4,10 @@ Written so kids can read it too.
 
 ## Unreleased
 
+### Leren
+
+* New English lessons from the song H.A.P.P.Y: cars, vans and trucks, and how to say what something looks like. 97 questions and 4 tests, also Toets: precies van het blad.
+
 ## 0.16.0
 
 ### Nog een keer

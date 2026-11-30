@@ -1,0 +1,76 @@
+{
+  "id": "engels-happy",
+  "title": "Engels: H.A.P.P.Y",
+  "subject": "engels",
+  "version": 1,
+  "language": "nl",
+  "description": "Engelse woorden en zinnen uit het liedje H.A.P.P.Y: auto's en vrachtwagens, en vertellen hoe iets eruitziet. Lessen, oefenvragen en toetsen voor groep 5 en 6.",
+  "levels": [
+    "M6",
+    "E6"
+  ],
+  "topics": [
+    "woorden",
+    "zinnen",
+    "blad"
+  ],
+  "exams": [
+    {
+      "id": "toets-hp-woorden",
+      "title": "Toets Words to know",
+      "levels": [
+        "M6",
+        "E6"
+      ],
+      "questionCount": 11,
+      "timeLimitMinutes": 11,
+      "passPercent": 70,
+      "mix": {
+        "woorden": 1
+      }
+    },
+    {
+      "id": "toets-hp-zinnen",
+      "title": "Toets Phrases",
+      "levels": [
+        "M6",
+        "E6"
+      ],
+      "questionCount": 8,
+      "timeLimitMinutes": 8,
+      "passPercent": 70,
+      "mix": {
+        "zinnen": 1
+      }
+    },
+    {
+      "id": "toets-hp-alles",
+      "title": "Toets H.A.P.P.Y",
+      "levels": [
+        "M6",
+        "E6"
+      ],
+      "questionCount": 16,
+      "timeLimitMinutes": 16,
+      "passPercent": 70,
+      "mix": {
+        "woorden": 2,
+        "zinnen": 1
+      }
+    },
+    {
+      "id": "toets-hp-blad",
+      "title": "Toets: precies van het blad",
+      "levels": [
+        "M6",
+        "E6"
+      ],
+      "questionCount": 17,
+      "timeLimitMinutes": 17,
+      "passPercent": 70,
+      "mix": {
+        "blad": 1
+      }
+    }
+  ]
+}
