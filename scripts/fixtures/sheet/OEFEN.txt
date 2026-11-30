@@ -6,10 +6,10 @@
 
 # Dieren = dieren | Dieren | di | dier
 tip: Een cat is een kat.
-g: The ... sleeps on the sofa. | De kat slaapt op de bank. | cat / dog / fish
-t: The ... swims in the pond. | De vis zwemt in de vijver. | fish
-f: The *hors* runs fast. | horse | Het paard rent snel.
-f: The horse runs fast.
+g: It’s a ... . | Het is een kat. | cat / dog / fish
+t: It’s a ... . | Het is een kat. | cat
+f: *hors* | horse | paard
+f: It’s a cat.
 
 # Zinnen = zinnen | Zinnen | zi
-s: Je ontmoet iemand in de ochtend. Wat zeg je? | Good morning! / See you later. / Thank you.
+g: Good ... ! | Goedemorgen! | morning / later / you

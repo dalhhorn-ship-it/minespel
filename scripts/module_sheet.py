@@ -12,9 +12,15 @@ Input (in the module folder):
 Output (all generated, never edit by hand): module.json, blad.json, one <topic>.json per part,
 ids.json (the lock file with every shipped item id). Re-running gives identical files.
 Stdlib only. Runs docs/modules/validate.py at the end.
+
+Hard rule (decision 153): every English or Dutch text a kid sees as content is a line side
+of BRON.md. A hand written item (g, t, f) whose sentence, options or meaning are not
+sheet text is refused with its OEFEN.txt line number. Only the fixed prompt wrappers
+listed in validate.py are used.
 """
 import argparse
 import hashlib
+import importlib.util
 import json
 import random
 import re
@@ -26,13 +32,24 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 VALIDATOR = ROOT / "docs" / "modules" / "validate.py"
 END_MARKS = ".!?"
-KINDS = {"g": "gap choice", "t": "gap typed", "s": "situation", "f": "find error"}
+KINDS = {"g": "gap choice", "t": "gap typed", "f": "find error"}
 HEADER_KEYS = {"id", "title", "subject", "prefix", "levels", "description", "groups", "sheet"}
 TIP_DEFAULT = "Dek het Nederlands af en zeg wat het Engels betekent. Dan andersom."
 
 
 class SheetError(Exception):
     """A problem in the input. The message names the file and line."""
+
+
+def load_validator():
+    spec = importlib.util.spec_from_file_location("module_validate", VALIDATOR)
+    mod = importlib.util.module_from_spec(spec)
+    keep, sys.dont_write_bytecode = sys.dont_write_bytecode, True  # no __pycache__ in docs/modules
+    try:
+        spec.loader.exec_module(mod)
+    finally:
+        sys.dont_write_bytecode = keep
+    return mod
 
 
 # ---------- text helpers ----------
@@ -146,9 +163,9 @@ def parse_oefen(path, bron_headings):
         if m:
             cur["lesson"][m.group(1)] = m.group(2).strip()
             continue
-        m = re.match(r"^([gtsf])(?:\s+(\S+))?:\s*(.+)$", line)
+        m = re.match(r"^([gtf])(?:\s+(\S+))?:\s*(.+)$", line)
         if not m:
-            raise SheetError(f"{where}: cannot read '{line[:50]}'. A line starts with g, t, s or f (optional level), a colon, then fields split by ' | '")
+            raise SheetError(f"{where}: cannot read '{line[:50]}'. A line starts with g, t or f (optional level), a colon, then fields split by ' | '")
         cur["items"].append({"kind": m.group(1), "level": m.group(2), "fields": split_fields(m.group(3)), "line": n, "where": where})
     return header, parts
 
@@ -199,8 +216,10 @@ def dump(obj):
 # ---------- building ----------
 
 class Builder:
-    def __init__(self, meta, bron, oefen_parts, lock):
+    def __init__(self, meta, bron, oefen_parts, lock, sheet=None):
         self.meta, self.bron, self.lock = meta, bron, lock
+        self.sheet = sheet
+        self.validator = load_validator() if sheet is not None else None
         self.levels = meta["levels"]
         self.lo, self.hi = self.levels[0], self.levels[-1]
         self.by_heading = {p["heading"]: p for p in oefen_parts}
@@ -278,7 +297,7 @@ class Builder:
                 if not 2 <= len(opts) <= 4 or len(set(opts)) != len(opts):
                     raise SheetError(f"{where}: a 'g' line needs the right answer then 1 to 3 different wrong ones, split by ' / '")
                 options, ans = shuffle_options(opts[0], opts[1:], key)
-                base = {"type": "choice", "prompt": f"Welk woord moet op de stippen? Het betekent: {f[1]}",
+                base = {"type": "choice", "prompt": f"Welk woord past op de stippen? Het betekent: {f[1]}",
                         "sentence": f[0], "options": options, "answer": ans}
                 right = opts[0]
             else:
@@ -289,15 +308,6 @@ class Builder:
                 base["answer"] = list(dict.fromkeys(base["answer"]))
             base["explain"] = (extra or f"Het ontbrekende woord is {right}. {f[0].replace('...', right)}") + sheet_note(right)
             sk = "invullen"
-        elif kind == "s":
-            need(2, "'question | right / wrong / wrong'")
-            opts = split_options(f[1])
-            if not 2 <= len(opts) <= 4 or len(set(opts)) != len(opts):
-                raise SheetError(f"{where}: an 's' line needs the right answer then 1 to 3 different wrong ones, split by ' / '")
-            options, ans = shuffle_options(opts[0], opts[1:], key)
-            base = {"type": "choice", "prompt": f[0], "options": options, "answer": ans,
-                    "explain": (f[2] if len(f) > 2 else f"Dit zeg je: {opts[0]}") + sheet_note(opts[0])}
-            sk = "situatie"
         else:
             need(1, "'sentence' with the wrong word between stars, like *blu*")
             words = f[0].split()
@@ -311,14 +321,18 @@ class Builder:
                     raise SheetError(f"{where}: a find-error line with a *marked* word needs the right spelling as second field")
                 if f[1] == clean[marked[0]]:
                     raise SheetError(f"{where}: the correction is the same as the wrong word")
-                base = {"type": "find-error", "prompt": "Welk woord is fout geschreven?" + meaning, "words": clean,
+                base = {"type": "find-error", "prompt": "Welk Engels woord is fout geschreven?" + meaning, "words": clean,
                         "answer": marked[0], "correction": f[1], "explain": f"Het goede woord is {f[1]}." + sheet_note(f[1])}
             else:
-                base = {"type": "find-error", "prompt": "Welk woord is fout geschreven?" + meaning, "words": clean,
+                base = {"type": "find-error", "prompt": "Welk Engels woord is fout geschreven?" + meaning, "words": clean,
                         "answer": -1, "correction": None, "explain": "In deze zin staat geen fout."}
             sk = "fout-zoeken"
         item = {"id": self.new_id(key, tprefix), "type": base.pop("type"), "level": level, "skill": f"{skill}-{sk}"}
         item.update(base)
+        if self.sheet is not None:  # decision 153: nothing the kid sees may be off the sheet
+            problems = self.validator.check_sheet_item(self.sheet, "item", item)
+            if problems:
+                raise SheetError(f"{where}: not sheet text (decision 153): " + "; ".join(p.split(": ", 1)[1] for p in problems))
         return item
 
     def build(self):
@@ -411,7 +425,8 @@ def generate(folder, out=None, args=None, drop=False, force=False):
     if (out / "module.json").exists() and not (out / "ids.json").exists() and not force:
         raise SheetError(f"{out} has a module.json but no ids.json: it was not made by this script. Pass --force to take it over")
     lock = IdLock(out / "ids.json", drop=drop)
-    files, summary = Builder(meta, bron, parts, lock).build()
+    validator = load_validator()
+    files, summary = Builder(meta, bron, parts, lock, validator.Sheet(folder)).build()
     lock.finish()
     out.mkdir(parents=True, exist_ok=True)
     if out.resolve() != folder.resolve():

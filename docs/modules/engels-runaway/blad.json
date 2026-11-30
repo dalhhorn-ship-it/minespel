@@ -911,7 +911,7 @@
       "type": "choice",
       "level": "M6",
       "skill": "blad-klok-engels",
-      "prompt": "Hoe zeg je 11:00 in het Engels?",
+      "prompt": "Hoe zeg je '11:00' in het Engels?",
       "options": [
         "eleven o’clock",
         "a quarter past eleven",
@@ -926,7 +926,7 @@
       "type": "choice",
       "level": "M6",
       "skill": "blad-klok-tijd",
-      "prompt": "Hoe laat is 'eleven o’clock'?",
+      "prompt": "Wat betekent 'eleven o’clock'?",
       "options": [
         "11:00",
         "11:15",
@@ -941,7 +941,7 @@
       "type": "type",
       "level": "E6",
       "skill": "blad-klok-schrijven",
-      "prompt": "Schrijf 11:00 in het Engels, precies zoals op het blad.",
+      "prompt": "Schrijf in het Engels, precies zoals op het blad: '11:00'",
       "answer": [
         "eleven o’clock",
         "eleven o'clock",
@@ -955,7 +955,7 @@
       "type": "choice",
       "level": "M6",
       "skill": "blad-klok-engels",
-      "prompt": "Hoe zeg je 11:15 in het Engels?",
+      "prompt": "Hoe zeg je '11:15' in het Engels?",
       "options": [
         "half past eleven",
         "a quarter past eleven",
@@ -970,7 +970,7 @@
       "type": "choice",
       "level": "M6",
       "skill": "blad-klok-tijd",
-      "prompt": "Hoe laat is 'a quarter past eleven'?",
+      "prompt": "Wat betekent 'a quarter past eleven'?",
       "options": [
         "11:30",
         "11:15",
@@ -985,7 +985,7 @@
       "type": "type",
       "level": "E6",
       "skill": "blad-klok-schrijven",
-      "prompt": "Schrijf 11:15 in het Engels, precies zoals op het blad.",
+      "prompt": "Schrijf in het Engels, precies zoals op het blad: '11:15'",
       "answer": [
         "a quarter past eleven",
         "A quarter past eleven"
@@ -997,7 +997,7 @@
       "type": "choice",
       "level": "M6",
       "skill": "blad-klok-engels",
-      "prompt": "Hoe zeg je 11:30 in het Engels?",
+      "prompt": "Hoe zeg je '11:30' in het Engels?",
       "options": [
         "a quarter to twelve",
         "eleven o’clock",
@@ -1012,7 +1012,7 @@
       "type": "choice",
       "level": "M6",
       "skill": "blad-klok-tijd",
-      "prompt": "Hoe laat is 'half past eleven'?",
+      "prompt": "Wat betekent 'half past eleven'?",
       "options": [
         "11:45",
         "11:00",
@@ -1027,7 +1027,7 @@
       "type": "type",
       "level": "E6",
       "skill": "blad-klok-schrijven",
-      "prompt": "Schrijf 11:30 in het Engels, precies zoals op het blad.",
+      "prompt": "Schrijf in het Engels, precies zoals op het blad: '11:30'",
       "answer": [
         "half past eleven",
         "Half past eleven"
@@ -1039,7 +1039,7 @@
       "type": "choice",
       "level": "M6",
       "skill": "blad-klok-engels",
-      "prompt": "Hoe zeg je 11:45 in het Engels?",
+      "prompt": "Hoe zeg je '11:45' in het Engels?",
       "options": [
         "eleven o’clock",
         "a quarter past eleven",
@@ -1054,7 +1054,7 @@
       "type": "choice",
       "level": "M6",
       "skill": "blad-klok-tijd",
-      "prompt": "Hoe laat is 'a quarter to twelve'?",
+      "prompt": "Wat betekent 'a quarter to twelve'?",
       "options": [
         "11:00",
         "11:15",
@@ -1069,7 +1069,7 @@
       "type": "type",
       "level": "E6",
       "skill": "blad-klok-schrijven",
-      "prompt": "Schrijf 11:45 in het Engels, precies zoals op het blad.",
+      "prompt": "Schrijf in het Engels, precies zoals op het blad: '11:45'",
       "answer": [
         "a quarter to twelve",
         "A quarter to twelve"

@@ -39,26 +39,10 @@
             "good": "trein = train"
           },
           {
-            "good": "motor = motorbike",
-            "bad": "motor = motor",
-            "why": "Een motor om op te rijden heet in het Engels motorbike."
+            "good": "motor = motorbike"
           }
         ],
         "tip": "Motorbike is een bike met een motor."
-      },
-      {
-        "title": "Welk woord past in de zin?",
-        "skill": "woord-in-zin",
-        "text": "Lees eerst wat de zin betekent. Zoek dan het woord dat past.",
-        "examples": [
-          {
-            "good": "I brush my teeth with my toothbrush."
-          },
-          {
-            "good": "My tablet is empty. Where is the charger?"
-          }
-        ],
-        "tip": "Wat heb je nodig in de zin? Een ding om mee te reizen, of iets voor in je koffer?"
       },
       {
         "title": "Schrijf het woord goed",
@@ -66,20 +50,10 @@
         "text": "Sommige woorden schrijf je anders dan je ze zegt. Kijk goed naar de letters.",
         "examples": [
           {
-            "good": "train",
-            "bad": "trian",
-            "why": "Eerst de a, dan de i."
+            "good": "train"
           },
           {
-            "good": "socks",
-            "bad": "sokcs",
-            "why": "Eerst de c, dan de k."
-          },
-          {
-            "good": "toothbrush = tooth + brush"
-          },
-          {
-            "good": "underwear = under + wear"
+            "good": "socks"
           }
         ],
         "tip": "Lange woorden zijn vaak twee korte woorden aan elkaar."
@@ -169,7 +143,7 @@
       "skill": "woord-engels",
       "prompt": "Hoe zeg je 'sokken' in het Engels?",
       "options": [
-        "shoes",
+        "toothbrush",
         "socks",
         "charger",
         "time"
@@ -212,7 +186,7 @@
       "type": "type",
       "level": "M6",
       "skill": "woord-betekenis",
-      "prompt": "Schrijf het Nederlandse woord voor 'boat'.",
+      "prompt": "Typ het Nederlands van 'boat'.",
       "answer": [
         "boot",
         "Boot"
@@ -224,7 +198,7 @@
       "type": "type",
       "level": "M6",
       "skill": "woord-spellen",
-      "prompt": "Schrijf het Engelse woord voor 'tijd'.",
+      "prompt": "Typ het Engels van 'tijd'.",
       "answer": [
         "time",
         "Time"
@@ -236,7 +210,7 @@
       "type": "type",
       "level": "M6",
       "skill": "woord-spellen",
-      "prompt": "Schrijf het Engelse woord voor 'trein'.",
+      "prompt": "Typ het Engels van 'trein'.",
       "answer": [
         "train",
         "Train"
@@ -259,107 +233,11 @@
       "explain": "Time betekent tijd. What time is it? = Hoe laat is het?"
     },
     {
-      "id": "rw-wo-013",
-      "type": "choice",
-      "level": "E6",
-      "skill": "woord-in-zin",
-      "prompt": "Welk woord past op de stippen? Het betekent: Ik poets mijn tanden met mijn tandenborstel.",
-      "sentence": "I brush my teeth with my ... .",
-      "options": [
-        "toothbrush",
-        "charger",
-        "socks",
-        "bike"
-      ],
-      "answer": 0,
-      "explain": "Tandenborstel is toothbrush."
-    },
-    {
-      "id": "rw-wo-014",
-      "type": "choice",
-      "level": "E6",
-      "skill": "woord-in-zin",
-      "prompt": "Welk woord past op de stippen? Het betekent: Mijn tablet is leeg. Waar is de oplader?",
-      "sentence": "My tablet is empty. Where is the ... ?",
-      "options": [
-        "socks",
-        "time",
-        "charger",
-        "boat"
-      ],
-      "answer": 2,
-      "explain": "Oplader is charger."
-    },
-    {
-      "id": "rw-wo-015",
-      "type": "choice",
-      "level": "E6",
-      "skill": "woord-in-zin",
-      "prompt": "Welk woord past op de stippen? Het betekent: De boot vaart over het meer.",
-      "sentence": "The ... sails on the lake.",
-      "options": [
-        "bus",
-        "boat",
-        "train",
-        "bike"
-      ],
-      "answer": 1,
-      "explain": "Een boot vaart over het water: boat."
-    },
-    {
-      "id": "rw-wo-016",
-      "type": "choice",
-      "level": "E6",
-      "skill": "woord-in-zin",
-      "prompt": "Welk woord past op de stippen? Het betekent: Ik doe warme sokken aan.",
-      "sentence": "I put on warm ... .",
-      "options": [
-        "socks",
-        "bikes",
-        "planes",
-        "trains"
-      ],
-      "answer": 0,
-      "explain": "Sokken is socks."
-    },
-    {
-      "id": "rw-wo-017",
-      "type": "choice",
-      "level": "E6",
-      "skill": "woord-in-zin",
-      "prompt": "Welk woord past op de stippen? Het betekent: We wachten in de regen op de bus.",
-      "sentence": "We wait for the ... in the rain.",
-      "options": [
-        "toothbrush",
-        "bus",
-        "time",
-        "underwear"
-      ],
-      "answer": 1,
-      "explain": "Bus is in het Engels ook bus."
-    },
-    {
-      "id": "rw-wo-018",
-      "type": "choice",
-      "level": "E6",
-      "skill": "woord-in-zin",
-      "prompt": "Welk woord past op de stippen? Het betekent: Het is tijd voor school.",
-      "sentence": "It is ... for school.",
-      "options": [
-        "train",
-        "plane",
-        "time",
-        "station"
-      ],
-      "answer": 2,
-      "explain": "Tijd is time. It is time for school."
-    },
-    {
       "id": "rw-wo-019",
       "type": "type",
       "level": "E6",
       "skill": "woord-spellen",
-      "prompt": "Schrijf het Engelse woord voor 'tandenborstel'.",
+      "prompt": "Typ het Engels van 'tandenborstel'.",
       "answer": [
         "toothbrush",
         "Toothbrush"
@@ -371,7 +249,7 @@
       "type": "type",
       "level": "E6",
       "skill": "woord-spellen",
-      "prompt": "Schrijf het Engelse woord voor 'ondergoed'.",
+      "prompt": "Typ het Engels van 'ondergoed'.",
       "answer": [
         "underwear",
         "Underwear"
@@ -383,7 +261,7 @@
       "type": "type",
       "level": "E6",
       "skill": "woord-spellen",
-      "prompt": "Schrijf het Engelse woord voor 'oplader'.",
+      "prompt": "Typ het Engels van 'oplader'.",
       "answer": [
         "charger",
         "Charger"
@@ -395,7 +273,7 @@
       "type": "type",
       "level": "E6",
       "skill": "woord-spellen",
-      "prompt": "Schrijf het Engelse woord voor 'vliegtuig'.",
+      "prompt": "Typ het Engels van 'vliegtuig'.",
       "answer": [
         "plane",
         "Plane"
@@ -403,72 +281,166 @@
       "explain": "Vliegtuig is plane. Het eindigt op een e."
     },
     {
-      "id": "rw-wo-023",
+      "id": "rw-wo-027",
+      "type": "type",
+      "level": "E6",
+      "skill": "woord-engels",
+      "prompt": "Typ het Engels van 'sokken'.",
+      "answer": [
+        "socks",
+        "Socks"
+      ],
+      "explain": "Op het blad staat: socks = sokken. Let op elke letter."
+    },
+    {
+      "id": "rw-wo-028",
+      "type": "type",
+      "level": "E6",
+      "skill": "woord-engels",
+      "prompt": "Typ het Engels van 'station'.",
+      "answer": [
+        "station",
+        "Station"
+      ],
+      "explain": "Op het blad staat: station = station. Let op elke letter."
+    },
+    {
+      "id": "rw-wo-029",
+      "type": "type",
+      "level": "E6",
+      "skill": "woord-engels",
+      "prompt": "Typ het Engels van 'motor'.",
+      "answer": [
+        "motorbike",
+        "Motorbike"
+      ],
+      "explain": "Op het blad staat: motorbike = motor. Let op elke letter."
+    },
+    {
+      "id": "rw-wo-030",
+      "type": "type",
+      "level": "E6",
+      "skill": "woord-betekenis",
+      "prompt": "Typ het Nederlands van 'toothbrush'.",
+      "answer": [
+        "tandenborstel",
+        "Tandenborstel"
+      ],
+      "explain": "Op het blad staat: toothbrush = tandenborstel. Let op elke letter."
+    },
+    {
+      "id": "rw-wo-031",
+      "type": "type",
+      "level": "E6",
+      "skill": "woord-betekenis",
+      "prompt": "Typ het Nederlands van 'bike'.",
+      "answer": [
+        "fiets",
+        "Fiets"
+      ],
+      "explain": "Op het blad staat: bike = fiets. Let op elke letter."
+    },
+    {
+      "id": "rw-wo-032",
+      "type": "type",
+      "level": "E6",
+      "skill": "woord-betekenis",
+      "prompt": "Typ het Nederlands van 'plane'.",
+      "answer": [
+        "vliegtuig",
+        "Vliegtuig"
+      ],
+      "explain": "Op het blad staat: plane = vliegtuig. Let op elke letter."
+    },
+    {
+      "id": "rw-wo-033",
+      "type": "type",
+      "level": "E6",
+      "skill": "woord-betekenis",
+      "prompt": "Typ het Nederlands van 'train'.",
+      "answer": [
+        "trein",
+        "Trein"
+      ],
+      "explain": "Op het blad staat: train = trein. Let op elke letter."
+    },
+    {
+      "id": "rw-wo-034",
       "type": "find-error",
       "level": "E6",
       "skill": "woord-spellen",
       "prompt": "Welk Engels woord is fout geschreven?",
       "words": [
-        "The",
-        "trian",
-        "is",
-        "late."
+        "trian"
       ],
-      "answer": 1,
+      "answer": 0,
       "correction": "train",
-      "explain": "Trein is train: eerst a, dan i."
+      "explain": "Het goede woord is train. Op het blad staat: train = trein."
     },
     {
-      "id": "rw-wo-024",
+      "id": "rw-wo-035",
       "type": "find-error",
       "level": "E6",
       "skill": "woord-spellen",
       "prompt": "Welk Engels woord is fout geschreven?",
       "words": [
-        "I",
-        "pack",
-        "my",
-        "sokcs",
-        "and",
-        "my",
-        "charger."
+        "sokcs"
       ],
-      "answer": 3,
+      "answer": 0,
       "correction": "socks",
-      "explain": "Sokken is socks: eerst c, dan k."
+      "explain": "Het goede woord is socks. Op het blad staat: socks = sokken."
     },
     {
-      "id": "rw-wo-025",
+      "id": "rw-wo-036",
       "type": "find-error",
       "level": "E6",
       "skill": "woord-spellen",
       "prompt": "Welk Engels woord is fout geschreven?",
       "words": [
-        "The",
-        "plane",
-        "flies",
-        "over",
-        "the",
-        "station."
+        "motorbyke"
       ],
-      "answer": -1,
-      "explain": "Alles is goed geschreven: plane en station."
-    },
-    {
-      "id": "rw-wo-026",
-      "type": "find-error",
-      "level": "E6",
-      "skill": "woord-spellen",
-      "prompt": "Welk Engels woord is fout geschreven?",
-      "words": [
-        "My",
-        "motorbyke",
-        "is",
-        "red."
-      ],
-      "answer": 1,
+      "answer": 0,
       "correction": "motorbike",
-      "explain": "Motor is motorbike, net als bike met een i."
+      "explain": "Het goede woord is motorbike. Op het blad staat: motorbike = motor."
+    },
+    {
+      "id": "rw-wo-037",
+      "type": "find-error",
+      "level": "E6",
+      "skill": "woord-spellen",
+      "prompt": "Welk Engels woord is fout geschreven?",
+      "words": [
+        "tothbrush"
+      ],
+      "answer": 0,
+      "correction": "toothbrush",
+      "explain": "Het goede woord is toothbrush. Op het blad staat: toothbrush = tandenborstel."
+    },
+    {
+      "id": "rw-wo-038",
+      "type": "find-error",
+      "level": "E6",
+      "skill": "woord-spellen",
+      "prompt": "Welk Engels woord is fout geschreven?",
+      "words": [
+        "underwere"
+      ],
+      "answer": 0,
+      "correction": "underwear",
+      "explain": "Het goede woord is underwear. Op het blad staat: underwear = ondergoed."
+    },
+    {
+      "id": "rw-wo-039",
+      "type": "find-error",
+      "level": "E6",
+      "skill": "woord-spellen",
+      "prompt": "Welk Engels woord is fout geschreven?",
+      "words": [
+        "chargor"
+      ],
+      "answer": 0,
+      "correction": "charger",
+      "explain": "Het goede woord is charger. Op het blad staat: charger = oplader."
     }
   ]
 }

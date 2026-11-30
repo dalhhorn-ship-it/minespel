@@ -22,9 +22,7 @@
             "good": "Don't stress. = Maak je niet druk."
           },
           {
-            "good": "Let's push on. = Laten we doorgaan.",
-            "bad": "Let's push on. = Laten we duwen.",
-            "why": "Push on betekent doorgaan, ook als het zwaar is."
+            "good": "Let's push on. = Laten we doorgaan."
           },
           {
             "good": "Go for it! = Ga ervoor!"
@@ -38,31 +36,13 @@
         "text": "Nu andersom. Don't betekent niet of niet doen. Let's betekent laten we. Beide hebben een apostrof.",
         "examples": [
           {
-            "good": "Don't stress.",
-            "bad": "Dont stress.",
-            "why": "Don't is kort voor do not. De apostrof komt op de plek van de o."
+            "good": "Don't stress."
           },
           {
-            "good": "You can do it!",
-            "bad": "You kan do it!",
-            "why": "Kunnen is can, met een c."
+            "good": "You can do it!"
           }
         ],
         "tip": "Let's = let us: laten we."
-      },
-      {
-        "title": "Welke zin past?",
-        "skill": "aanmoedigen-kiezen",
-        "text": "Kijk wat er aan de hand is. Is iemand bijna klaar? Dan: Keep going! Is iemand zenuwachtig? Dan: Don't stress. Durft iemand niet te beginnen? Dan: Go for it!",
-        "examples": [
-          {
-            "good": "Zenuwachtig voor een toets: Don't stress."
-          },
-          {
-            "good": "Samen moe, maar nog niet klaar: Let's push on."
-          }
-        ],
-        "tip": "Let's push on zeg je als je samen iets doet. Let's betekent laten we."
       }
     ]
   },
@@ -75,9 +55,9 @@
       "prompt": "Wat betekent 'Keep going!'?",
       "options": [
         "Ga door!",
-        "Ga weg!",
-        "Stop maar!",
-        "Kom hier!"
+        "energie",
+        "Laten we doorgaan.",
+        "Ik wil raften proberen."
       ],
       "answer": 0,
       "explain": "Keep going! betekent Ga door! Je stopt niet."
@@ -89,9 +69,9 @@
       "skill": "aanmoedigen-betekenis",
       "prompt": "Wat betekent 'You can do it!'?",
       "options": [
-        "Ik kan het niet!",
-        "Je mag het niet!",
-        "Doe het maar niet!",
+        "uitdaging",
+        "Je bent in goede conditie.",
+        "kracht",
         "Je kunt het!"
       ],
       "answer": 3,
@@ -104,10 +84,10 @@
       "skill": "aanmoedigen-betekenis",
       "prompt": "Wat betekent 'Don't stress.'?",
       "options": [
-        "Doe je best.",
+        "Ik weet niet zeker of ik het kan.",
         "Maak je niet druk.",
-        "Wees stil.",
-        "Ga snel."
+        "Je moet alleen de moed hebben.",
+        "evenwicht"
       ],
       "answer": 1,
       "explain": "Don't stress. betekent Maak je niet druk."
@@ -119,9 +99,9 @@
       "skill": "aanmoedigen-betekenis",
       "prompt": "Wat betekent 'Let's push on.'?",
       "options": [
-        "Laten we eten.",
-        "Laten we duwen.",
-        "Laten we stoppen.",
+        "Ga door!",
+        "evenwicht",
+        "energie",
         "Laten we doorgaan."
       ],
       "answer": 3,
@@ -135,9 +115,9 @@
       "prompt": "Wat betekent 'Go for it!'?",
       "options": [
         "Ga ervoor!",
-        "Ga zitten!",
-        "Ga ervandoor!",
-        "Ga naar huis!"
+        "Je moet alleen de moed hebben.",
+        "kracht",
+        "Je bent in goede conditie."
       ],
       "answer": 0,
       "explain": "Go for it! betekent Ga ervoor! Doe het gewoon."
@@ -149,10 +129,10 @@
       "skill": "aanmoedigen-engels",
       "prompt": "Hoe zeg je 'Je kunt het!' in het Engels?",
       "options": [
-        "Can you do it?",
-        "You can't do it!",
+        "technique",
+        "energy",
         "You can do it!",
-        "I can do it!"
+        "I want to try rafting."
       ],
       "answer": 2,
       "explain": "Je kunt het! is You can do it! Can't betekent juist niet kunnen."
@@ -164,10 +144,10 @@
       "skill": "aanmoedigen-engels",
       "prompt": "Hoe zeg je 'Ga door!' in het Engels?",
       "options": [
-        "Keep quiet!",
-        "Stop going!",
+        "outdoors",
+        "technique",
         "Keep going!",
-        "Go home!"
+        "You are in good shape."
       ],
       "answer": 2,
       "explain": "Ga door! is Keep going!"
@@ -179,73 +159,13 @@
       "skill": "aanmoedigen-engels",
       "prompt": "Hoe zeg je 'Maak je niet druk.' in het Engels?",
       "options": [
-        "Don't stop.",
-        "Don't go.",
+        "push yourself",
+        "I want to try rafting.",
         "Don't stress.",
-        "Don't push."
+        "balance"
       ],
       "answer": 2,
       "explain": "Maak je niet druk. is Don't stress."
-    },
-    {
-      "id": "bp-am-009",
-      "type": "choice",
-      "level": "E6",
-      "skill": "aanmoedigen-kiezen",
-      "prompt": "Je zus rent een wedstrijd en is bijna bij de finish. Wat roep je?",
-      "options": [
-        "Don't stress.",
-        "I want to try rafting.",
-        "Keep going!",
-        "I'm not sure I can do it."
-      ],
-      "answer": 2,
-      "explain": "Ze is bijna klaar en moet niet stoppen: Keep going!"
-    },
-    {
-      "id": "bp-am-010",
-      "type": "choice",
-      "level": "E6",
-      "skill": "aanmoedigen-kiezen",
-      "prompt": "Je vriend is zenuwachtig voor een toets. Wat zeg je?",
-      "options": [
-        "Don't stress.",
-        "You are in good shape.",
-        "I want to try rafting.",
-        "Let's push on."
-      ],
-      "answer": 0,
-      "explain": "Iemand is zenuwachtig, dus: Don't stress. Maak je niet druk."
-    },
-    {
-      "id": "bp-am-011",
-      "type": "choice",
-      "level": "E6",
-      "skill": "aanmoedigen-kiezen",
-      "prompt": "Jullie zijn moe, maar de top van de berg is nog ver. Wat zeg je tegen je groep?",
-      "options": [
-        "I'm not sure I can do it.",
-        "I want to try rafting.",
-        "Don't stress.",
-        "Let's push on."
-      ],
-      "answer": 3,
-      "explain": "Samen verder gaan als het zwaar is: Let's push on."
-    },
-    {
-      "id": "bp-am-012",
-      "type": "choice",
-      "level": "E6",
-      "skill": "aanmoedigen-kiezen",
-      "prompt": "Je broer durft niet te beginnen aan zijn eerste duik. Wat zeg je?",
-      "options": [
-        "Go for it!",
-        "I'm not sure I can do it.",
-        "I want to try rafting.",
-        "Let's push on."
-      ],
-      "answer": 0,
-      "explain": "Iemand durft niet te beginnen: Go for it! Ga ervoor!"
     },
     {
       "id": "bp-am-013",
@@ -266,7 +186,7 @@
       "type": "type",
       "level": "E6",
       "skill": "aanmoedigen-engels",
-      "prompt": "Schrijf het woord dat mist. Het betekent: Ga door!",
+      "prompt": "Schrijf het woord dat ontbreekt. Het betekent: Ga door!",
       "sentence": "Keep ...!",
       "answer": [
         "going",
@@ -279,7 +199,7 @@
       "type": "type",
       "level": "E6",
       "skill": "aanmoedigen-engels",
-      "prompt": "Schrijf het woord dat mist. Het betekent: Je kunt het!",
+      "prompt": "Schrijf het woord dat ontbreekt. Het betekent: Je kunt het!",
       "sentence": "You can ... it!",
       "answer": [
         "do",
@@ -292,7 +212,7 @@
       "type": "type",
       "level": "E6",
       "skill": "aanmoedigen-engels",
-      "prompt": "Schrijf het woord dat mist. Het betekent: Laten we doorgaan.",
+      "prompt": "Schrijf het woord dat ontbreekt. Het betekent: Laten we doorgaan.",
       "sentence": "Let's push ... .",
       "answer": [
         "on",
@@ -301,71 +221,126 @@
       "explain": "Laten we doorgaan. is Let's push on."
     },
     {
-      "id": "bp-am-017",
+      "id": "bp-am-021",
+      "type": "type",
+      "level": "E6",
+      "skill": "aanmoedigen-engels",
+      "prompt": "Typ het Engels van 'Ga door!'.",
+      "answer": [
+        "Keep going!",
+        "Keep going",
+        "keep going!",
+        "keep going"
+      ],
+      "explain": "Op het blad staat: Keep going! = Ga door! Let op elke letter."
+    },
+    {
+      "id": "bp-am-022",
+      "type": "type",
+      "level": "E6",
+      "skill": "aanmoedigen-engels",
+      "prompt": "Typ het Engels van 'Je kunt het!'.",
+      "answer": [
+        "You can do it!",
+        "You can do it",
+        "you can do it!",
+        "you can do it"
+      ],
+      "explain": "Op het blad staat: You can do it! = Je kunt het! Let op elke letter."
+    },
+    {
+      "id": "bp-am-023",
+      "type": "type",
+      "level": "E6",
+      "skill": "aanmoedigen-engels",
+      "prompt": "Typ het Engels van 'Maak je niet druk.'.",
+      "answer": [
+        "Don't stress.",
+        "Don't stress",
+        "don't stress.",
+        "don't stress",
+        "Don’t stress.",
+        "Don’t stress",
+        "don’t stress.",
+        "don’t stress"
+      ],
+      "explain": "Op het blad staat: Don't stress. = Maak je niet druk. Let op elke letter."
+    },
+    {
+      "id": "bp-am-024",
+      "type": "choice",
+      "level": "E6",
+      "skill": "aanmoedigen-engels",
+      "prompt": "Welk woord past op de stippen? Het betekent: Maak je niet druk.",
+      "sentence": "Don't ....",
+      "options": [
+        "let's",
+        "going",
+        "stress",
+        "you"
+      ],
+      "answer": 2,
+      "explain": "Het ontbrekende woord is stress. Op het blad staat: Don't stress. = Maak je niet druk."
+    },
+    {
+      "id": "bp-am-025",
       "type": "find-error",
       "level": "E6",
       "skill": "aanmoedigen-engels",
       "prompt": "Welk Engels woord is fout geschreven?",
       "words": [
-        "Dont",
-        "stress",
-        "about",
-        "the",
-        "test."
+        "Keep",
+        "goin!"
       ],
-      "answer": 0,
-      "correction": "Don't",
-      "explain": "Don't is kort voor do not. Er hoort een apostrof in: Don't."
+      "answer": 1,
+      "correction": "going!",
+      "explain": "Het goede woord is going. Op het blad staat: Keep going! = Ga door!"
     },
     {
-      "id": "bp-am-018",
+      "id": "bp-am-026",
+      "type": "find-error",
+      "level": "E6",
+      "skill": "aanmoedigen-engels",
+      "prompt": "Welk Engels woord is fout geschreven?",
+      "words": [
+        "Let's",
+        "posh",
+        "on."
+      ],
+      "answer": 1,
+      "correction": "push",
+      "explain": "Het goede woord is push. Op het blad staat: Let's push on. = Laten we doorgaan."
+    },
+    {
+      "id": "bp-am-027",
+      "type": "find-error",
+      "level": "E6",
+      "skill": "aanmoedigen-engels",
+      "prompt": "Welk Engels woord is fout geschreven?",
+      "words": [
+        "Gu",
+        "for",
+        "it!"
+      ],
+      "answer": 0,
+      "correction": "Go",
+      "explain": "Het goede woord is Go. Op het blad staat: Go for it! = Ga ervoor!"
+    },
+    {
+      "id": "bp-am-028",
       "type": "find-error",
       "level": "E6",
       "skill": "aanmoedigen-engels",
       "prompt": "Welk Engels woord is fout geschreven?",
       "words": [
         "You",
-        "kan",
+        "can",
         "do",
-        "it,",
-        "dino!"
-      ],
-      "answer": 1,
-      "correction": "can",
-      "explain": "Kunnen is in het Engels can, met een c."
-    },
-    {
-      "id": "bp-am-019",
-      "type": "find-error",
-      "level": "E6",
-      "skill": "aanmoedigen-kiezen",
-      "prompt": "Welk Engels woord is fout geschreven?",
-      "words": [
-        "Keep",
-        "going,",
-        "you",
-        "are",
-        "almost",
-        "there!"
+        "it!"
       ],
       "answer": -1,
       "correction": null,
-      "explain": "Geen fout. Keep going! betekent Ga door!"
-    },
-    {
-      "id": "bp-am-020",
-      "type": "choice",
-      "level": "E6",
-      "skill": "aanmoedigen-engels",
-      "prompt": "Welke zin is goed geschreven?",
-      "options": [
-        "Let's push on.",
-        "Let's push un.",
-        "Let push on.",
-        "Lets push on."
-      ],
-      "answer": 0,
-      "explain": "Let's is kort voor let us: laten we. Met een apostrof en een s."
+      "explain": "In deze zin staat geen fout. Op het blad staat: You can do it! = Je kunt het!"
     }
   ]
 }

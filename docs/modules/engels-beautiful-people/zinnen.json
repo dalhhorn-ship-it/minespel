@@ -19,9 +19,7 @@
             "good": "I'm not sure I can do it. = Ik weet niet zeker of ik het kan."
           },
           {
-            "good": "You are in good shape. = Je bent in goede conditie.",
-            "bad": "You are in good shape. = Je hebt een goede vorm.",
-            "why": "In good shape zeg je als iemand fit en sterk is."
+            "good": "You are in good shape. = Je bent in goede conditie."
           },
           {
             "good": "You just need the courage. = Je moet alleen de moed hebben."
@@ -35,26 +33,10 @@
         "text": "Nu andersom. Let op de kleine woorden. Not maakt de zin ontkennend: niet. I'm is kort voor I am.",
         "examples": [
           {
-            "good": "Ik weet niet zeker of ik het kan. = I'm not sure I can do it.",
-            "bad": "I'm sure I can do it.",
-            "why": "Zonder not weet je het juist wel zeker."
+            "good": "Ik weet niet zeker of ik het kan. = I'm not sure I can do it."
           }
         ],
         "tip": "I'm = I am. De apostrof staat op de plek van de weggelaten a."
-      },
-      {
-        "title": "Welke zin past?",
-        "skill": "zin-gebruiken",
-        "text": "Elke zin hoort bij een moment. Wil je iets nieuws doen? Twijfel je? Is iemand fit? Is iemand bang? Kies de zin die past.",
-        "examples": [
-          {
-            "good": "Iemand is bang: You just need the courage."
-          },
-          {
-            "good": "Je twijfelt: I'm not sure I can do it."
-          }
-        ],
-        "tip": "Bedenk eerst wat je in het Nederlands zou zeggen. Zoek dan de Engelse zin."
       },
       {
         "title": "Maak de zin af",
@@ -81,9 +63,9 @@
       "prompt": "Wat betekent 'I want to try rafting.'?",
       "options": [
         "Ik wil raften proberen.",
-        "Ik kan goed raften.",
-        "Ik heb al geraft.",
-        "Ik wil niet raften."
+        "Ga door!",
+        "Ik weet niet zeker of ik het kan.",
+        "energie"
       ],
       "answer": 0,
       "explain": "I want to try = ik wil proberen. Dus: ik wil raften proberen."
@@ -95,10 +77,10 @@
       "skill": "zin-betekenis",
       "prompt": "Wat betekent 'I'm not sure I can do it.'?",
       "options": [
-        "Ik heb het al gedaan.",
+        "Je kunt het!",
         "Ik weet niet zeker of ik het kan.",
-        "Ik weet zeker dat ik het kan.",
-        "Ik wil het niet doen."
+        "kracht",
+        "Je moet alleen de moed hebben."
       ],
       "answer": 1,
       "explain": "Not sure = niet zeker. Ik weet niet zeker of ik het kan."
@@ -110,10 +92,10 @@
       "skill": "zin-betekenis",
       "prompt": "Wat betekent 'You are in good shape.'?",
       "options": [
-        "Je bent op tijd.",
+        "buiten",
         "Je bent in goede conditie.",
-        "Je bent heel moe.",
-        "Je hebt een mooie vorm."
+        "evenwicht",
+        "Ga door!"
       ],
       "answer": 1,
       "explain": "In good shape betekent fit en sterk: in goede conditie."
@@ -125,9 +107,9 @@
       "skill": "zin-betekenis",
       "prompt": "Wat betekent 'You just need the courage.'?",
       "options": [
-        "Je hebt geen moed.",
-        "Je hebt alleen kracht nodig.",
-        "Je moet gewoon rennen.",
+        "Maak je niet druk.",
+        "moed",
+        "energie",
         "Je moet alleen de moed hebben."
       ],
       "answer": 3,
@@ -141,9 +123,9 @@
       "prompt": "Hoe zeg je 'Ik wil raften proberen.' in het Engels?",
       "options": [
         "I want to try rafting.",
-        "I tried rafting.",
-        "I want to try running.",
-        "I don't want rafting."
+        "energy",
+        "courage",
+        "challenge"
       ],
       "answer": 0,
       "explain": "Ik wil proberen = I want to try. Dus: I want to try rafting."
@@ -155,10 +137,10 @@
       "skill": "zin-engels",
       "prompt": "Hoe zeg je 'Je bent in goede conditie.' in het Engels?",
       "options": [
-        "You are a good shape.",
+        "outdoors",
         "You are in good shape.",
-        "You are in the shop.",
-        "You have good shoes."
+        "You just need the courage.",
+        "push yourself"
       ],
       "answer": 1,
       "explain": "In goede conditie = in good shape. You are in good shape."
@@ -170,9 +152,9 @@
       "skill": "zin-engels",
       "prompt": "Hoe zeg je 'Ik weet niet zeker of ik het kan.' in het Engels?",
       "options": [
-        "I don't want to do it.",
-        "I'm sure I can do it.",
-        "I can't do it.",
+        "Keep going!",
+        "challenge",
+        "power",
         "I'm not sure I can do it."
       ],
       "answer": 3,
@@ -196,71 +178,11 @@
       "explain": "Je bent = you are. Your betekent jouw."
     },
     {
-      "id": "bp-zi-009",
-      "type": "choice",
-      "level": "E6",
-      "skill": "zin-gebruiken",
-      "prompt": "Je vriendin is bang om van de hoge glijbaan te gaan. Wat zeg je?",
-      "options": [
-        "You are in good shape.",
-        "You just need the courage.",
-        "I'm not sure I can do it.",
-        "I want to try rafting."
-      ],
-      "answer": 1,
-      "explain": "Iemand is bang, dus je zegt dat ze alleen moed nodig heeft: You just need the courage."
-    },
-    {
-      "id": "bp-zi-010",
-      "type": "choice",
-      "level": "E6",
-      "skill": "zin-gebruiken",
-      "prompt": "Je wilt met een rubberboot over een wilde rivier. Wat zeg je?",
-      "options": [
-        "You are in good shape.",
-        "I want to try rafting.",
-        "You just need the courage.",
-        "I'm not sure I can do it."
-      ],
-      "answer": 1,
-      "explain": "Je wilt iets nieuws proberen: I want to try rafting."
-    },
-    {
-      "id": "bp-zi-011",
-      "type": "choice",
-      "level": "E6",
-      "skill": "zin-gebruiken",
-      "prompt": "Je twijfelt of je de hoge klimmuur op kunt. Wat zeg je?",
-      "options": [
-        "You just need the courage.",
-        "I want to try rafting.",
-        "You are in good shape.",
-        "I'm not sure I can do it."
-      ],
-      "answer": 3,
-      "explain": "Je twijfelt, je weet het niet zeker: I'm not sure I can do it."
-    },
-    {
-      "id": "bp-zi-012",
-      "type": "choice",
-      "level": "E6",
-      "skill": "zin-gebruiken",
-      "prompt": "Opa fietst elke dag twintig kilometer. Wat zeg je tegen hem?",
-      "options": [
-        "You are in good shape.",
-        "I'm not sure I can do it.",
-        "You just need the courage.",
-        "I want to try rafting."
-      ],
-      "answer": 0,
-      "explain": "Opa is fit en sterk, dus: You are in good shape."
-    },
-    {
       "id": "bp-zi-013",
       "type": "type",
       "level": "E6",
       "skill": "zin-afmaken",
-      "prompt": "Schrijf het woord dat mist. Het betekent: Je hebt alleen de moed nodig.",
+      "prompt": "Schrijf het woord dat ontbreekt. Het betekent: Je moet alleen de moed hebben.",
       "sentence": "You just need the ... .",
       "answer": [
         "courage",
@@ -273,7 +195,7 @@
       "type": "type",
       "level": "E6",
       "skill": "zin-afmaken",
-      "prompt": "Schrijf het woord dat mist. Het betekent: Je bent in goede conditie.",
+      "prompt": "Schrijf het woord dat ontbreekt. Het betekent: Je bent in goede conditie.",
       "sentence": "You are in good ... .",
       "answer": [
         "shape",
@@ -286,7 +208,7 @@
       "type": "type",
       "level": "E6",
       "skill": "zin-afmaken",
-      "prompt": "Schrijf het woord dat mist. Het betekent: Ik wil raften proberen.",
+      "prompt": "Schrijf het woord dat ontbreekt. Het betekent: Ik wil raften proberen.",
       "sentence": "I want to ... rafting.",
       "answer": [
         "try",
@@ -299,7 +221,7 @@
       "type": "type",
       "level": "E6",
       "skill": "zin-afmaken",
-      "prompt": "Schrijf het woord dat mist. Het betekent: Ik weet niet zeker of ik het kan.",
+      "prompt": "Schrijf het woord dat ontbreekt. Het betekent: Ik weet niet zeker of ik het kan.",
       "sentence": "I'm not ... I can do it.",
       "answer": [
         "sure",
@@ -342,6 +264,89 @@
       "answer": -1,
       "correction": null,
       "explain": "Geen fout. I'm is kort voor I am, met een apostrof."
+    },
+    {
+      "id": "bp-zi-019",
+      "type": "choice",
+      "level": "E6",
+      "skill": "zin-afmaken",
+      "prompt": "Welk woord past op de stippen? Het betekent: Je bent in goede conditie.",
+      "sentence": "You are in ... shape.",
+      "options": [
+        "good",
+        "in",
+        "need",
+        "can"
+      ],
+      "answer": 0,
+      "explain": "Het ontbrekende woord is good. Op het blad staat: You are in good shape. = Je bent in goede conditie."
+    },
+    {
+      "id": "bp-zi-020",
+      "type": "choice",
+      "level": "E6",
+      "skill": "zin-afmaken",
+      "prompt": "Welk woord past op de stippen? Het betekent: Ik wil raften proberen.",
+      "sentence": "I want to try ....",
+      "options": [
+        "try",
+        "just",
+        "it",
+        "rafting"
+      ],
+      "answer": 3,
+      "explain": "Het ontbrekende woord is rafting. Op het blad staat: I want to try rafting. = Ik wil raften proberen."
+    },
+    {
+      "id": "bp-zi-021",
+      "type": "find-error",
+      "level": "E6",
+      "skill": "zin-afmaken",
+      "prompt": "Welk Engels woord is fout geschreven?",
+      "words": [
+        "You",
+        "just",
+        "need",
+        "cuorage",
+        "courage."
+      ],
+      "answer": 3,
+      "correction": "the",
+      "explain": "Het goede woord is the. Op het blad staat: You just need the courage. = Je moet alleen de moed hebben."
+    },
+    {
+      "id": "bp-zi-022",
+      "type": "find-error",
+      "level": "E6",
+      "skill": "zin-afmaken",
+      "prompt": "Welk Engels woord is fout geschreven?",
+      "words": [
+        "You",
+        "are",
+        "in",
+        "good",
+        "shap."
+      ],
+      "answer": 4,
+      "correction": "shape.",
+      "explain": "Het goede woord is shape. Op het blad staat: You are in good shape. = Je bent in goede conditie."
+    },
+    {
+      "id": "bp-zi-023",
+      "type": "find-error",
+      "level": "E6",
+      "skill": "zin-afmaken",
+      "prompt": "Welk Engels woord is fout geschreven?",
+      "words": [
+        "I",
+        "want",
+        "to",
+        "try",
+        "rafting."
+      ],
+      "answer": -1,
+      "correction": null,
+      "explain": "In deze zin staat geen fout. Op het blad staat: I want to try rafting. = Ik wil raften proberen."
     }
   ]
 }

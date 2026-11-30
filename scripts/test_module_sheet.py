@@ -93,20 +93,104 @@ class BuildTest(Base):
         self.run_gen()
         items = {i["skill"]: i for i in self.load("dieren")["items"] if i["skill"].startswith("dier-")}
         gap = items["dier-invullen"]
-        self.assertTrue(gap["prompt"].endswith("Het betekent: De kat slaapt op de bank.") or "Het betekent:" in gap["prompt"])
+        self.assertTrue(gap["prompt"].endswith("Het betekent: Het is een kat."))
         errs = [i for i in self.load("dieren")["items"] if i["type"] == "find-error"]
         wrong = next(i for i in errs if i["answer"] >= 0)
         self.assertEqual(wrong["words"][wrong["answer"]], "hors")
         self.assertEqual(wrong["correction"], "horse")
+        self.assertEqual(wrong["prompt"], "Welk Engels woord is fout geschreven? Het betekent: paard")
         self.assertTrue(any(i["answer"] == -1 and i["correction"] is None for i in errs))
-        situation = next(i for i in self.load("zinnen")["items"] if i["skill"] == "zinnen-situatie")
-        self.assertEqual(situation["options"][situation["answer"]], "Good morning!")
+        gap = next(i for i in self.load("zinnen")["items"] if i["skill"] == "zinnen-invullen")
+        self.assertEqual(gap["options"][gap["answer"]], "morning")
+        self.assertTrue(gap["prompt"].startswith("Welk woord past op de stippen?"))
 
     def test_validator_says_ok(self):
         self.run_gen()
         r = subprocess.run([sys.executable, str(VALIDATOR), str(self.dir)], capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         self.assertIn("OK:", r.stdout)
+
+
+class ValidatorRuleTest(Base):
+    """validate.py: the sheet rule for every topic of a folder with BRON.md (decision 153)."""
+
+    def setUp(self):
+        super().setUp()
+        self.run_gen()
+        self.files = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in self.dir.glob("*.json") if p.stem != "ids"}
+
+    def save(self, topic):
+        (self.dir / f"{topic}.json").write_text(json.dumps(self.files[topic]), encoding="utf-8")
+
+    def validate(self):
+        r = subprocess.run([sys.executable, str(VALIDATOR), str(self.dir)], capture_output=True, text=True)
+        return r.returncode, r.stdout
+
+    def add(self, topic, item):
+        base = {"id": f"x-{len(self.files[topic]['items'])}", "level": "M6", "skill": "s", "explain": "e"}
+        self.files[topic]["items"].append({**base, **item})
+        self.save(topic)
+
+    def assert_rejected(self, topic, item, expect):
+        self.add(topic, item)
+        code, out = self.validate()
+        self.assertEqual(code, 1, out)
+        self.assertIn(expect, out)
+        self.assertIn(f"{topic}.json item x-", out)
+
+    def test_generated_module_passes(self):
+        self.assertEqual(self.validate()[0], 0)
+
+    def test_invented_option_in_a_normal_topic(self):
+        self.assert_rejected("dieren", {"type": "choice", "prompt": "Wat betekent 'cat'?",
+                                        "options": ["kat", "Wie is het?"], "answer": 0}, "'Wie is het?' is not a line side")
+
+    def test_invented_prompt(self):
+        self.assert_rejected("zinnen", {"type": "choice", "prompt": "Je wilt weten waar het vandaan komt. Wat vraag je?",
+                                        "options": ["Goedemorgen!", "Tot straks."], "answer": 0}, "not one of the fixed wrappers")
+
+    def test_prompt_quote_not_on_sheet(self):
+        self.assert_rejected("dieren", {"type": "choice", "prompt": "Wat betekent 'unicorn'?",
+                                        "options": ["kat", "hond"], "answer": 0}, "'unicorn' is not a line side")
+
+    def test_gap_sentence_must_fill_to_a_sheet_line(self):
+        self.assert_rejected("zinnen", {"type": "choice", "prompt": "Welk woord past op de stippen?",
+                                        "sentence": "Good ... to you!", "options": ["morning", "later"], "answer": 0}, "is not a line side")
+
+    def test_gap_sentence_on_the_sheet_is_fine(self):
+        self.add("zinnen", {"type": "choice", "prompt": "Welk woord past op de stippen?",
+                            "sentence": "Good ... !", "options": ["morning", "later"], "answer": 0})
+        code, out = self.validate()
+        self.assertEqual(code, 0, out)
+
+    def test_meaning_must_be_the_sheet_meaning(self):
+        self.assert_rejected("zinnen", {"type": "choice", "prompt": "Welk woord past op de stippen? Het betekent: Tot straks.",
+                                        "sentence": "Good ... !", "options": ["morning", "later"], "answer": 0}, "is not the sheet meaning")
+
+    def test_find_error_must_join_to_a_sheet_line_after_the_correction(self):
+        self.assert_rejected("zinnen", {"type": "find-error", "prompt": "Welk Engels woord is fout geschreven?",
+                                        "words": ["Good", "mornin"], "answer": 1, "correction": "evening"}, "is not a line side")
+        self.files["zinnen"]["items"].pop()
+        self.add("zinnen", {"type": "find-error", "prompt": "Welk Engels woord is fout geschreven?",
+                            "words": ["Good", "mornin!"], "answer": 1, "correction": "morning!"})
+        self.assertEqual(self.validate()[0], 0)
+
+    def test_typed_answer_must_be_a_line_side(self):
+        self.assert_rejected("dieren", {"type": "type", "prompt": "Typ het Engels van 'kat'.", "answer": ["cat", "kitten"]},
+                             "'kitten' is not a line side")
+
+    def test_lesson_example_must_be_sheet_text(self):
+        self.files["dieren"]["lesson"]["pages"][0]["examples"].append({"good": "The cat sits on the roof."})
+        self.save("dieren")
+        code, out = self.validate()
+        self.assertEqual(code, 1, out)
+        self.assertIn("dieren.json lesson page 0", out)
+        self.assertIn("The cat sits on the roof.", out)
+
+    def test_wrapper_list_is_explicit(self):
+        v = ms.load_validator()
+        self.assertIn("Wat betekent '{X}'?", v.PROMPT_WRAPPERS)
+        self.assertIn("Welk Engels woord is fout geschreven?", v.PROMPT_WRAPPERS)
 
 
 class IdTest(Base):
@@ -129,7 +213,7 @@ class IdTest(Base):
         (self.dir / "BRON.md").write_text(bron, encoding="utf-8")
         oefen = (self.dir / "OEFEN.txt").read_text(encoding="utf-8")
         lines = oefen.splitlines()
-        i = lines.index("f: The horse runs fast.")
+        i = lines.index("f: It’s a cat.")
         lines[i], lines[i - 1] = lines[i - 1], lines[i]  # swap two items
         (self.dir / "OEFEN.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
         self.run_gen()
@@ -141,16 +225,16 @@ class IdTest(Base):
 
     def test_refuses_to_drop_an_id(self):
         self.run_gen()
-        bron = (self.dir / "BRON.md").read_text(encoding="utf-8").replace("- dog = hond\n", "")
+        bron = (self.dir / "BRON.md").read_text(encoding="utf-8").replace("- bird = vogel\n", "")
         (self.dir / "BRON.md").write_text(bron, encoding="utf-8")
         with self.assertRaises(ms.SheetError) as cm:
             self.run_gen()
         self.assertIn("--drop", str(cm.exception))
-        self.assertIn("dog", str(cm.exception))
+        self.assertIn("bird", str(cm.exception))
         # on purpose: retire, and the number is never reused
         self.run_gen(drop=True)
         lock = json.loads((self.dir / "ids.json").read_text(encoding="utf-8"))
-        self.assertTrue(any("dog" in k for k in lock["retired"]))
+        self.assertTrue(any("bird" in k for k in lock["retired"]))
 
     def test_refuses_hand_written_module(self):
         (self.tmp / "hand").mkdir()
@@ -174,16 +258,35 @@ class ErrorTest(Base):
         self.bad("x: nonsense", "cannot read")
 
     def test_gap_without_dots(self):
-        self.bad("g: The cat sleeps. | De kat slaapt. | cat / dog", "'...'")
+        self.bad("g: It’s a cat. | Het is een kat. | cat / dog", "'...'")
 
     def test_gap_with_one_option(self):
-        self.bad("g: The ... sleeps. | De kat slaapt. | cat", "right answer then")
+        self.bad("g: It’s a ... . | Het is een kat. | cat", "right answer then")
 
     def test_unknown_level(self):
-        self.bad("t Z9: The ... sleeps. | De kat slaapt. | cat", "level 'Z9'")
+        self.bad("t Z9: It’s a ... . | Het is een kat. | cat", "level 'Z9'")
 
     def test_two_stars(self):
-        self.bad("f: The *hors* *runz* fast. | horse", "exactly one")
+        self.bad("f: *hors* *runz* | horse", "exactly one")
+
+    # AC (decision 153): nothing off the sheet. The situation kind is gone.
+    def test_situation_kind_is_gone(self):
+        self.bad("s: Je weet niet hoe je iets schrijft. Wat vraag je? | Good morning! / Thank you.", "cannot read")
+
+    def test_gap_sentence_not_on_sheet(self):
+        self.bad("g: The ... sleeps on the sofa. | De kat slaapt op de bank. | cat / dog", "not sheet text")
+
+    def test_typed_gap_sentence_not_on_sheet(self):
+        self.bad("t: The ... swims in the pond. | De vis zwemt in de vijver. | fish", "not sheet text")
+
+    def test_gap_wrong_meaning(self):
+        self.bad("g: It’s a ... . | De kat slaapt. | cat / dog", "not a line side")
+
+    def test_gap_option_not_on_sheet(self):
+        self.bad("g: It’s a ... . | Het is een kat. | cat / unicorn", "unicorn")
+
+    def test_find_error_sentence_not_on_sheet(self):
+        self.bad("f: The *hors* runs fast. | horse | Het paard rent snel.", "not sheet text")
 
     def test_cli_exit_code(self):
         path = self.dir / "OEFEN.txt"

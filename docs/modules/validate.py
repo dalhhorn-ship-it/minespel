@@ -2,11 +2,13 @@
 """Check a learning module against the format in docs/modules/README.md.
 
 Usage: python3 docs/modules/validate.py docs/modules/<module-id>
-A folder with a `blad` topic also needs BRON.md, and every option, typed
-answer and lesson example in that topic must be sheet text from it (decision 127).
+A folder with a BRON.md is a sheet module: in every topic every text a kid sees as
+content must be a line side of BRON.md, prompts may only be the fixed wrappers
+(decisions 127 and 153). A `blad` topic needs BRON.md.
 Prints every problem found and exits with 1 if there are any.
 """
 import json
+import re
 import sys
 from collections import Counter
 from pathlib import Path
@@ -138,9 +140,40 @@ def check_lesson(where, lesson):
             err(w, "'skill' must be a non empty string when present")
 
 
-# Decision 127: a sheet module keeps the sheet's text in BRON.md, and the
-# topic `blad` (Toets: precies van het blad) may only use that text.
+# Decisions 127 and 153: a sheet module (a folder with BRON.md) keeps the sheet's
+# text in BRON.md, and every English or Dutch text a kid sees as content, in every
+# topic, must be a line side of BRON.md. Only fixed prompt wrappers and free teacher
+# text (explain, lesson text, tip, title) may be anything else.
 SHEET_TOPIC = "blad"
+
+# The only prompt texts a sheet module may use. {X} is a quoted sheet text, in single
+# quotes, that must be a line side. A prompt may end with " Het betekent: <Dutch>",
+# which must be the Dutch side of the sentence the item shows.
+PROMPT_WRAPPERS = [
+    "Wat betekent '{X}'?",
+    "Hoe zeg je '{X}' in het Engels?",
+    "Wat is het Nederlands van '{X}'?",
+    "Wat is het Engels van '{X}'?",
+    "Typ het Engels van '{X}'.",
+    "Typ het Nederlands van '{X}'.",
+    "Schrijf in het Engels, precies zoals op het blad: '{X}'",
+    "Schrijf in het Engels: '{X}'",
+    "Schrijf in het Nederlands: '{X}'",
+    "Welk woord past op de stippen?",
+    "Schrijf het woord dat ontbreekt.",
+    "Welk Engels woord is fout geschreven?",
+]
+MEANING = " Het betekent: "
+
+
+def wrapper_regexes():
+    out = []
+    for w in PROMPT_WRAPPERS:
+        out.append(re.compile("^" + re.escape(w).replace(re.escape("{X}"), "(.+)") + "$"))
+    return out
+
+
+WRAPPER_RES = wrapper_regexes()
 
 
 def sheet_norm(text):
@@ -150,36 +183,162 @@ def sheet_norm(text):
     return t[:1].lower() + t[1:]
 
 
-def sheet_entries(folder):
-    """Both sides of every '- English = Nederlands' line in BRON.md."""
-    out = set()
+def sheet_lines(folder):
+    """[(english, dutch)] from every '- English = Nederlands' line in BRON.md."""
+    out = []
     for line in (folder / "BRON.md").read_text(encoding="utf-8").splitlines():
         if line.startswith("- ") and " = " in line:
             a, b = line[2:].split(" = ", 1)
-            out.add(sheet_norm(a))
-            out.add(sheet_norm(b))
+            out.append((a.strip(), b.strip()))
     return out
 
 
-def check_sheet_topic(folder, data):
-    if not (folder / "BRON.md").exists():
-        err(f"{SHEET_TOPIC}.json", "a blad topic needs a BRON.md with the sheet text (decision 127)")
-        return
-    sheet = sheet_entries(folder)
-    for page in (data.get("lesson") or {}).get("pages") or []:
+class Sheet:
+    def __init__(self, folder):
+        self.lines = sheet_lines(folder)
+        self.sides = {}  # normalised side -> set of normalised partner sides
+        text = []
+        for a, b in self.lines:
+            self.sides.setdefault(sheet_norm(a), set()).add(sheet_norm(b))
+            self.sides.setdefault(sheet_norm(b), set()).add(sheet_norm(a))
+            text += [sheet_norm(a), sheet_norm(b)]
+        self.text = text
+
+    def has(self, t):
+        return sheet_norm(t) in self.sides
+
+    def partners(self, t):
+        return self.sides.get(sheet_norm(t), set())
+
+    def has_fragment(self, t):
+        """A gap option: a line side, or whole words inside a line side."""
+        n = " " + re.sub(r"[.,!?]", "", sheet_norm(t)).lower() + " "
+        if n.strip() == "":
+            return False
+        return self.has(t) or any(n in " " + re.sub(r"[.,!?]", "", x).lower() + " " for x in self.text)
+
+
+def fill_gap(sentence, answer):
+    t = " ".join(sentence.replace("...", answer.strip()).split())
+    return re.sub(r"\s+([.,!?])", r"\1", t)
+
+
+def gap_fill_ok(sheet, sentence, answer):
+    """Filling the gap with the answer must give a sheet line side. A capital first
+    letter on the answer is ignored when the gap is not at the start."""
+    for a in (answer, answer[:1].lower() + answer[1:]):
+        if sheet.has(fill_gap(sentence, a)):
+            return fill_gap(sentence, a)
+    return None
+
+
+def shown_sentence(it):
+    """What the kid reads as a whole sentence, when the item has one: the gap sentence,
+    else the words with the correction applied."""
+    if is_text(it.get("sentence")):
+        return " ".join(it["sentence"].split())
+    w = it.get("words")
+    if isinstance(w, list) and w and all(isinstance(x, str) for x in w):
+        w = list(w)
+        a = it.get("answer")
+        if it.get("type") == "find-error" and isinstance(a, int) and 0 <= a < len(w) and is_text(it.get("correction")):
+            w[a] = it["correction"]
+        return " ".join(w)
+    return None
+
+
+def check_sheet_item(sheet, where, it):
+    """Every problem with one item of a sheet module, as 'where: message' strings."""
+    t = it.get("type")
+    problems = []
+    sentence = shown_sentence(it)
+    gap = sentence is not None and "..." in sentence
+    partner_of = None  # the sheet line the item is about, for 'Het betekent'
+
+    if sentence is not None and not gap:
+        if t == "punctuate":
+            a = it.get("answer") or []
+            w = list(it.get("words") or [])
+            for i in sorted(a, reverse=True):
+                if isinstance(i, int) and 0 <= i < len(w):
+                    w[i] += str(it.get("mark", ""))
+            sentence = " ".join(w)
+        if not sheet.has(sentence):
+            problems.append(f"sentence {sentence!r} is not a line side of BRON.md")
+        else:
+            partner_of = sentence
+    if gap:
+        if sentence.count("...") != 1:
+            problems.append(f"sentence {sentence!r} needs exactly one '...'")
+        else:
+            answers = []
+            if t == "choice" and isinstance(it.get("options"), list) and isinstance(it.get("answer"), int) \
+                    and 0 <= it["answer"] < len(it["options"]):
+                answers = [it["options"][it["answer"]]]
+            elif t == "type" and isinstance(it.get("answer"), list):
+                answers = [x for x in it["answer"] if isinstance(x, str)]
+            for ans in answers:
+                got = gap_fill_ok(sheet, sentence, ans)
+                if got is None:
+                    problems.append(f"{fill_gap(sentence, ans)!r} (the gap filled with {ans!r}) is not a line side of BRON.md")
+                else:
+                    partner_of = got
+
+    # Options and typed answers.
+    if t == "choice" and isinstance(it.get("options"), list):
+        for o in it["options"]:
+            if not isinstance(o, str):
+                continue
+            if gap:
+                if not sheet.has_fragment(o):
+                    problems.append(f"option {o!r} is not text from BRON.md")
+            elif not sheet.has(o):
+                problems.append(f"option {o!r} is not a line side of BRON.md")
+    if t == "type" and isinstance(it.get("answer"), list) and not gap:
+        for a in it["answer"]:
+            if isinstance(a, str) and not sheet.has(a):
+                problems.append(f"typed answer {a!r} is not a line side of BRON.md")
+
+    # The prompt: a fixed wrapper around sheet text.
+    prompt = it.get("prompt")
+    if is_text(prompt):
+        meaning = None
+        base = prompt
+        if MEANING in prompt:
+            base, meaning = prompt.split(MEANING, 1)
+        if not any(r.match(base) for r in WRAPPER_RES):
+            problems.append(f"prompt {prompt!r} is not one of the fixed wrappers (PROMPT_WRAPPERS in validate.py)")
+        else:
+            for r in WRAPPER_RES:
+                m = r.match(base)
+                if m and m.groups():
+                    q = m.group(1)
+                    if not sheet.has(q):
+                        problems.append(f"prompt text {q!r} is not a line side of BRON.md")
+                    break
+        if meaning is not None:
+            if not sheet.has(meaning):
+                problems.append(f"'Het betekent: {meaning}' is not a line side of BRON.md")
+            elif partner_of is not None and sheet_norm(meaning) not in sheet.partners(partner_of):
+                problems.append(f"'Het betekent: {meaning}' is not the sheet meaning of {partner_of!r}")
+    return [f"{where}: {p}" for p in problems]
+
+
+def check_sheet_lesson(sheet, where, lesson):
+    for n, page in enumerate((lesson or {}).get("pages") or []):
         for ex in page.get("examples") or []:
-            for side in str(ex.get("good", "")).split(" = "):
-                if sheet_norm(side) not in sheet:
-                    err(f"{SHEET_TOPIC}.json lesson", f"{side!r} is not in BRON.md")
+            for key in ("good", "bad"):
+                if key not in ex:
+                    continue
+                for side in str(ex.get(key, "")).split(" = "):
+                    if not sheet.has(side):
+                        err(f"{where} lesson page {n}", f"example {key} {side!r} is not a line side of BRON.md")
+
+
+def check_sheet_topic(folder, name, data, sheet):
     for it in data.get("items") or []:
-        texts = []
-        if isinstance(it.get("options"), list):
-            texts += it["options"]
-        if it.get("type") == "type" and isinstance(it.get("answer"), list):
-            texts += it["answer"]
-        for t in texts:
-            if sheet_norm(t) not in sheet:
-                err(f"{SHEET_TOPIC}.json item {it.get('id')}", f"{t!r} is not in BRON.md")
+        errors.extend(check_sheet_item(sheet, f"{name} item {it.get('id')}", it))
+    check_sheet_lesson(sheet, name, data.get("lesson"))
 
 
 def main(folder):
@@ -190,6 +349,7 @@ def main(folder):
         if not is_text(mod.get(key)):
             err("module.json", f"missing '{key}'")
 
+    sheet = Sheet(folder) if (folder / "BRON.md").exists() else None
     ids = Counter()
     module_seen = {}  # (prompt, sentence) -> where it first appeared
     pool = {}  # topic -> list of items
@@ -208,8 +368,10 @@ def main(folder):
         if not is_text(data.get("title")):
             err(path.name, "missing 'title'")
         check_lesson(path.name, data.get("lesson"))
-        if topic == SHEET_TOPIC:
-            check_sheet_topic(folder, data)
+        if sheet is not None:
+            check_sheet_topic(folder, path.name, data, sheet)
+        elif topic == SHEET_TOPIC:
+            err(path.name, "a blad topic needs a BRON.md with the sheet text (decision 127)")
         items = data.get("items") or []
         seen_q = set()
         for n, it in enumerate(items):
