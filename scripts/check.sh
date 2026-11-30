@@ -38,6 +38,9 @@ if [[ $found -eq 0 ]]; then
   exit 1
 fi
 
+# The sheet module generator (decision 151) has unit tests too.
+python3 -m unittest scripts/test_module_sheet.py
+
 # 2. The app. Task T1 creates package.json. Before that only the content is checked.
 if [[ -f package.json ]]; then
   # Skip the install when node_modules is newer than the lock file (saves about 10 seconds).

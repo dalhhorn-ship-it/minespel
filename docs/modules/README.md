@@ -28,6 +28,46 @@ For every module made from a school sheet, a workbook page or a test:
 * Practice topics may put sheet words in new sentences, so the kid learns to use them. The sheet words and meanings in them stay exact.
 * `validate.py` checks this: a folder with a `blad` topic needs `BRON.md`, and every option, typed answer and lesson example of `blad` must be a line side in `BRON.md`. It ignores only the straight or curly apostrophe, the end mark and a capital first letter. The app's `validate.ts` does not have this rule, because `BRON.md` is not part of a module bundle.
 
+## Making a sheet module with the script (decision 151)
+
+`python3 scripts/module_sheet.py docs/modules/<id>` builds the whole module from `BRON.md` and an optional `OEFEN.txt`. It writes `module.json`, `blad.json`, one topic file per `## ` part of `BRON.md`, and `ids.json`, then runs `validate.py`. Never edit those files by hand: change `BRON.md` or `OEFEN.txt` and run it again. A second run gives identical files.
+
+What it makes by itself:
+
+* `blad`: choice both ways at the first level (wrong options from the same part), typed English at the last level with every accepted variant (capital or not, straight or curly apostrophe, with or without end mark), one lesson page that lists the sheet.
+* One topic per part: choice both ways at the first level, typed English and typed Dutch at the last level, plus the `OEFEN.txt` items. One lesson page with every pair as an example.
+* Exams: one per part, one over all parts (when there are 2 or more), and "Toets: precies van het blad" (one question per sheet line, one minute each, pass 70).
+* `ids.json`: the lock file. Every item gets its number once (`hp-wo-001`) and keeps it when lines are added or reordered. If a line that shipped is removed or its first field is edited, the script stops and lists the ids. Put the line back, or run with `--drop` to retire them on purpose (the number is never reused). A folder with a `module.json` but no `ids.json` is refused unless `--force`.
+
+### OEFEN.txt
+
+Plain text, one thing per line. Blank lines and lines starting with `//` are ignored. Fields are split by ` | ` and options by ` / `.
+
+```
+@title Engels: H.A.P.P.Y          header, top of the file: @id @title @subject @prefix @levels @description @groups @sheet
+@subject engels                   (@id defaults to the folder name, @levels to "M6 E6", @groups to "5 6", @sheet to the title)
+@prefix hp                        the same keys can be passed as flags: --title "..." --prefix hp
+
+# Words to know = woorden | Words to know | wo | woord      a part: BRON.md heading = topic id | title | id prefix | skill name
+tip: Een truck is groot.          optional lesson tip; also text: and title: replace the lesson page text and title
+g: The cat sits on the ... of the van. | De kat zit op het dak van de bestelbus. | roof / bumper / windows
+t E6: The ... is on the side. | De ladder zit aan de zijkant. | ladder
+s: Je weet niet hoe je iets schrijft. Wat vraag je? | Can you spell it for me, please? / Where is it from?
+f: The *pasenger* is in the van. | passenger | De passagier zit in de bus.
+f: The passenger is in the van.
+```
+
+* The part line after `#` is only needed for the heading. `# Phrases` alone gives topic `phrases`, the heading as title, a 3 letter id prefix and the topic id as skill name.
+* `g`: gap sentence (`...` marks the gap), the Dutch meaning of the whole sentence, then the right answer first and 1 to 3 wrong ones. The prompt gets `Het betekent: ...` (decision 102). An optional 4th field replaces the explanation.
+* `t`: the same, but typed. Several accepted answers split by ` / `. Variants (capital, apostrophe) are added by the script.
+* `s`: a situation question in Dutch, then the right answer first and the wrong ones. An optional 3rd field is the explanation.
+* `f`: find the error. Put the wrong word between stars (`*pasenger*`, punctuation stays outside or inside as in the sentence), then the right spelling, then an optional Dutch meaning. No stars and no more fields means a sentence without a mistake (the kid taps "Geen fout").
+* Add a level after the letter (`t E6:`) to override the default: `g` at the first level, `t`, `s` and `f` at the last level.
+* An answer that is also a sheet word gets "Op het blad staat: ..." in its explanation by itself.
+* A bad line stops the script with `OEFEN.txt:<line>: ...`.
+
+The `engels-happy` module would need about 30 lines: 5 header lines, 2 part lines, and about 10 (words) plus 14 (phrases) creative items. With the recommended 6 to 10 per part it is about 20.
+
 ## Folder layout
 
 ```
@@ -35,6 +75,8 @@ docs/modules/<module-id>/
   module.json        about the module, its topics and its exams
   <topic-id>.json    one file per topic: the lesson plus the questions
   BRON.md            sheet modules only: the verbatim sheet text (decision 127)
+  OEFEN.txt          sheet modules made with scripts/module_sheet.py: the hand written items
+  ids.json           the id lock file written by the script
   COVERAGE.md        optional: which source parts map to which topics
 ```
 

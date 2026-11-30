@@ -22,6 +22,9 @@ if [[ $found -eq 0 ]]; then
   exit 1
 fi
 
+# The sheet module generator (decision 151) has unit tests too.
+python3 -m unittest scripts/test_module_sheet.py
+
 if [[ -f package-lock.json ]]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
 npx vitest run src/content src/learning src/app tests/unit
 npm run build
